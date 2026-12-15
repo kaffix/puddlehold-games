@@ -1,0 +1,108 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C4-fx-nostradamus.",
+ "map": {
+  "fx_doomMeteor_0": "fx_doomMeteor_0",
+  "fx_doomMeteor_1": "fx_doomMeteor_1",
+  "fx_doomMeteor_2": "fx_doomMeteor_2",
+  "fx_doomMeteor_3": "fx_doomMeteor_3",
+  "fx_doomMeteor_4": "fx_doomMeteor_4",
+  "fx_futureBanish_0": "fx_futureBanish_0",
+  "fx_futureBanish_1": "fx_futureBanish_1",
+  "fx_futureBanish_2": "fx_futureBanish_2",
+  "fx_futureBanish_3": "fx_futureBanish_3",
+  "fx_futureBanish_4": "fx_futureBanish_4",
+  "fx_plagueProphecy_0": "fx_plagueProphecy_0",
+  "fx_plagueProphecy_1": "fx_plagueProphecy_1",
+  "fx_plagueProphecy_2": "fx_plagueProphecy_2",
+  "fx_plagueProphecy_3": "fx_plagueProphecy_3",
+  "fx_plagueProphecy_4": "fx_plagueProphecy_4",
+  "fx_endOfDays_0": "fx_endOfDays_0",
+  "fx_endOfDays_1": "fx_endOfDays_1",
+  "fx_endOfDays_2": "fx_endOfDays_2",
+  "fx_endOfDays_3": "fx_endOfDays_3",
+  "fx_endOfDays_4": "fx_endOfDays_4"
+ },
+ "drop": [],
+ "anchor": {
+  "fx_doomMeteor_0": [
+   0.5,
+   0.75
+  ],
+  "fx_doomMeteor_1": [
+   0.5,
+   0.75
+  ],
+  "fx_doomMeteor_2": [
+   0.5,
+   0.75
+  ],
+  "fx_doomMeteor_3": [
+   0.5,
+   0.75
+  ],
+  "fx_doomMeteor_4": [
+   0.5,
+   0.75
+  ],
+  "fx_futureBanish_0": [
+   0.5,
+   0.75
+  ],
+  "fx_futureBanish_1": [
+   0.5,
+   0.75
+  ],
+  "fx_futureBanish_2": [
+   0.5,
+   0.75
+  ],
+  "fx_futureBanish_3": [
+   0.5,
+   0.75
+  ],
+  "fx_futureBanish_4": [
+   0.5,
+   0.75
+  ],
+  "fx_plagueProphecy_0": [
+   0.5,
+   0.75
+  ],
+  "fx_plagueProphecy_1": [
+   0.5,
+   0.75
+  ],
+  "fx_plagueProphecy_2": [
+   0.5,
+   0.75
+  ],
+  "fx_plagueProphecy_3": [
+   0.5,
+   0.75
+  ],
+  "fx_plagueProphecy_4": [
+   0.5,
+   0.75
+  ],
+  "fx_endOfDays_0": [
+   0.5,
+   0.75
+  ],
+  "fx_endOfDays_1": [
+   0.5,
+   0.75
+  ],
+  "fx_endOfDays_2": [
+   0.5,
+   0.75
+  ],
+  "fx_endOfDays_3": [
+   0.5,
+   0.75
+  ],
+  "fx_endOfDays_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://puddlehold-chronik.puddlehold.workers.dev http://127.0.0.1:9000 ws://127.0.0.1:9000; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#3a2210">
+<meta name="robots" content="noindex, nofollow">
+<title>Puddlehold: Gaul-Klau</title>
+<meta name="description" content="Ganz Mumpitz von oben: Gäule klauen, der Wache entkommen, umlackieren und beim Hehler verkaufen.">
+<link rel="stylesheet" href="vendor/puddlehold-hud/menu.css">
+<link rel="stylesheet" href="vendor/puddlehold-lobby/lobby.css">
+<link rel="stylesheet" href="css/gaul.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="atmosphere"></div>
+<div id="hurt-edge" aria-hidden="true"></div>
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="tb-item" id="forks"></div>
+    <div class="tb-item"><img src="assets/ui/tb_shoe.png" alt=""><b id="lives">3</b></div>
+    <div class="tb-item"><img src="assets/ui/tb_horse.png" alt=""><b id="sold">0</b></div>
+    <div class="tb-item"><img src="assets/ui/tb_gold.png" alt=""><b id="golds">0</b><span class="of">/20</span></div>
+    <div class="tb-item hidden" id="roomBox" role="button"><img src="assets/ui/tb_flag.png" alt=""><b id="roomN"></b></div>
+    <div class="tb-item hidden" id="runBox"><img src="assets/ui/tb_glass.png" alt=""><b id="runT">15:00</b></div>
+  </div>
+  <div id="clock" class="clock"></div>
+  <div id="news" class="slab"><b></b><span></span></div>
+  <!-- bottom bar as in Siege: portrait, name and bars, weapon slots, purse -->
+  <div id="bottom">
+    <div class="portrait-box"><canvas id="portrait" width="112" height="112"></canvas></div>
+    <div class="vitals">
+      <div class="hero-name" id="hName">Robin</div>
+      <div class="bar"><div id="hpFill" class="fill hp"></div><span id="hpTxt"></span></div>
+      <div class="bar thin" id="vestBar"><div id="vestFill" class="fill vest"></div></div>
+      <div class="bar" id="stam"><div class="fill st" id="stamFill"></div><span id="gait"></span></div>
+    </div>
+    <div class="abilities" id="weapons"></div>
+    <div class="side"><div class="gold"><img src="assets/ui/tb_coin.png" alt=""><b id="taler">0</b></div></div>
+  </div>
+  <div id="mini-corner"><canvas id="minimap" width="228" height="190"></canvas></div>
+  <div id="mission" class="slab hidden"><img id="mIcon" src="assets/ui/tb_flag.png" alt=""><span id="mText"></span><img src="assets/ui/tb_glass.png" alt=""><b id="mTime">0</b></div>
+  <div id="hint" class="slab hidden"></div>
+  <div id="banner" class="slab"></div>
+  <div id="stick" class="hidden"><div class="knob"></div></div>
+  <div id="touch">
+    <button type="button" id="tRun" class="tbtn"><span></span></button>
+    <button type="button" id="tFire" class="tbtn"><img alt="" src="assets/ui/tb_bow.png"><span></span></button>
+    <button type="button" id="tAct" class="tbtn"><img alt="" src="assets/ui/tb_horse.png"><span></span></button>
+  </div>
+  <button type="button" id="tMap" class="slab"><img src="assets/ui/tb_flag.png" alt=""><span id="tMapL"></span></button>
+</div>
+<div id="map" class="hidden">
+  <div class="box wood">
+    <canvas id="mapCv" width="2048" height="1152"></canvas>
+    <div class="row"><button type="button" id="mapMinus" class="wood" aria-label="−">−</button><button type="button" id="mapPlus" class="wood" aria-label="+">+</button><button type="button" id="mapBook" class="wood"></button><button type="button" id="mapClose" class="wood"></button></div>
+    <div id="gangs"></div>
+    <p id="mapLegend"></p>
+  </div>
+</div>
+<div id="stud" class="hidden">
+  <div class="box wood">
+    <div class="tabs"><b id="studT"></b><button type="button" data-tab="horses"></button><button type="button" data-tab="book"></button><button type="button" data-tab="legend"></button><button type="button" data-tab="craft"></button><button type="button" data-tab="band"></button><button type="button" id="studX" class="wood"></button></div>
+    <div id="studBody"></div>
+  </div>
+</div>
+<!-- the Fuhrhof: lands, goals, coups and travel (Drei Lande) -->
+<div id="lands" class="hidden">
+  <div class="box wood">
+    <div class="tabs"><b id="landsT"></b><button type="button" id="landsX" class="wood"></button></div>
+    <div id="landsBody"></div>
+  </div>
+</div>
+<!-- start: the shared Puddlehold lobby (alone or with others; rooms are opened and joined there) -->
+<div id="title" class="hidden"><div id="lobbyEl"></div></div>
+<div id="partyBoard" class="hidden">
+  <div class="box wood"><h2 id="pbT"></h2><ol id="pbList"></ol><p id="pbNext" class="keys"></p></div>
+</div>
+<div id="result" class="hidden">
+  <div class="box wood">
+    <h1 id="rTitle"></h1>
+    <p id="rScore"></p>
+    <p id="rLines" class="keys"></p>
+    <p id="rRank" class="hidden"></p>
+    <div id="rName" class="row hidden"><input id="rNick" type="text" maxlength="10" autocomplete="off" spellcheck="false"><button type="button" id="rSave" class="wood"></button></div>
+    <h2 id="rTopT"></h2>
+    <ol id="rTop"></ol>
+    <div class="row"><button type="button" id="rAgain" class="wood"></button><button type="button" id="rFree" class="wood"></button></div>
+  </div>
+</div>
+<div id="loading"><p class="out">Lädt … / Loading …</p></div>
+</body>
+</html>

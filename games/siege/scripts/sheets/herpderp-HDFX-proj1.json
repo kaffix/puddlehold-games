@@ -1,0 +1,20 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-proj1.",
+ "all": true,
+ "drop": [
+  "proj_arrow",
+  "proj_bottle",
+  "proj_boulder",
+  "proj_herb",
+  "proj_taxArrow"
+ ],
+ "anchor_all": [
+  0.5,
+  0.5
+ ],
+ "reuse": {
+  "robin_arrow_fly": {
+   "of": "proj_arrow_0"
+  }
+ }
+}

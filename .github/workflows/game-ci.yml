@@ -1,0 +1,43 @@
+name: Game CI
+
+# Tests and builds one game; called by ci-<game>.yml for pull requests touching that game.
+on:
+  workflow_call:
+    inputs:
+      game:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # QUE-23: games/<game>/art holds the raw sprite sheets (up to 280 MB), sources for the
+          # import scripts that no build reads; leave them out of the checkout
+          sparse-checkout: |
+            /*
+            !/*/
+            /games/${{ inputs.game }}/
+            !/games/${{ inputs.game }}/art/
+            /scripts/
+            /v6/
+            /assets/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: scripts/build-game.sh ${{ inputs.game }}
+        env:
+          CHECK_BUILD: '1'
+      # QUE-20: tests were green while Lords froze on placing a building; open the built game in a
+      # browser, start a match, do one action. The card game has no browser page worth testing.
+      - if: inputs.game != 'cards'
+        run: scripts/smoke-ci.sh ${{ inputs.game }}

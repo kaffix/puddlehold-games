@@ -1,0 +1,15 @@
+name: CI raid
+
+on:
+  pull_request:
+    paths: ['games/raid/**', 'scripts/build-game.sh', 'scripts/smoke.mjs', 'scripts/smoke-ci.sh', '.github/workflows/game-ci.yml', '.github/workflows/ci-raid.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/game-ci.yml
+    with:
+      game: raid

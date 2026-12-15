@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Angelpfütze</title>
+  <meta name="description" content="Fisch Karpfen, Stiefel und Seltsameres aus drei Pfützen und füll dein Fangbuch.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/angeln/">
+  <meta property="og:title" content="Puddlehold: Angelpfütze">
+  <meta property="og:description" content="Fisch Karpfen, Stiefel und Seltsameres aus drei Pfützen und füll dein Fangbuch.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-angeln.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="angeln.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <!-- HerpDerp v6 atmosphere over the world, plus the time-of-day wash (tint sprite) -->
+  <div id="tint"></div>
+  <div id="atmosphere"></div>
+
+  <div id="ahud">
+    <div id="atop">
+      <span class="tb"><img id="st-time" alt=""><span id="st-time-l"></span></span>
+      <span class="tb"><img src="sprites/icon_fish.png" alt=""><b id="st-stock"></b><span id="st-stock-max"></span></span>
+      <span class="tb"><img src="sprites/icon_book.png" alt=""><b id="st-book"></b><span id="st-book-max"></span></span>
+      <span class="today"><img src="sprites/icon_star.png" alt=""><span id="today-l"></span></span>
+    </div>
+
+    <div id="hint"></div>
+
+    <div id="reel" hidden>
+      <div class="bar-row"><span id="reel-t-l"></span><div class="bar"><div id="reel-t" class="fill"></div><div class="mark"></div></div></div>
+      <div class="bar-row"><span id="reel-d-l"></span><div class="bar"><div id="reel-d" class="fill water"></div></div></div>
+    </div>
+
+    <div id="bottom">
+      <button id="prev" class="btn arrow" type="button" aria-label="&lt;">&lsaquo;</button>
+      <div id="place"><b id="place-n"></b><span id="place-s"></span></div>
+      <button id="next" class="btn arrow" type="button" aria-label="&gt;">&rsaquo;</button>
+      <button id="bookbtn" class="btn" type="button"><img src="sprites/icon_book.png" alt=""><span id="book-l"></span></button>
+    </div>
+  </div>
+
+  <!-- start window: shown once per visit; result window: the catch card -->
+  <div id="start" class="screen">
+    <div class="panel hpanel">
+      <h2 id="start-t"></h2>
+      <p id="start-sub" class="hsub"></p>
+      <div class="hscroll">
+        <div class="hart"><img src="sprites/angler_1.png" width="115" height="126" alt=""></div>
+        <p id="start-how" class="hhow"></p>
+      </div>
+      <div class="hbtns"><button id="start-go" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+
+  <div id="card" class="screen" hidden>
+    <div class="panel hpanel">
+      <h2 id="card-h"></h2>
+      <p id="card-n" class="hsub"></p>
+      <div class="hscroll">
+        <div class="hart"><img id="card-img" alt=""></div>
+        <p id="card-size" class="hsub"></p>
+        <p id="card-d" class="hcard"></p>
+      </div>
+      <div class="hbtns"><button id="card-ok" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+
+  <div id="book" class="screen" hidden>
+    <div class="panel bpanel">
+      <div class="bk-head">
+        <h2 id="bk-title"></h2>
+        <span id="bk-count"></span>
+      </div>
+      <div class="tabs">
+        <button class="tab btn" data-tab="fish" type="button"></button>
+        <button class="tab btn" data-tab="junk" type="button"></button>
+      </div>
+      <div id="bk-grid"></div>
+      <div id="bk-detail" class="parch"></div>
+      <button id="bk-close" class="btn" type="button"></button>
+    </div>
+  </div>
+
+  <script type="module" src="angeln.js"></script>
+</body>
+</html>

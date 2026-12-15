@@ -1,0 +1,118 @@
+Decor sheets for PUDDLEHOLD: Raid - generated with ChatGPT on 2026-11-02, all in ONE chat:
+https://chatgpt.com/c/6ae90720-9b48-83ed-83a0-1687811d3fb9  ("Create Desert Sprite Sheet")
+Attached to the first prompt: sprites/sheets/herpderp/referenz.jpg, sprites/sheets/herpderp/roh3/hd5-lancelot.png
+tex_sand.png / tex_cobble.png do not exist on this PC; for prompts 6 and 9 the HerpDerp ground previews
+sprites/sheets/herpderp/sauber/boden/sand-vorschau-3x3.png and kopfstein-vorschau-3x3.png were attached instead.
+All PNGs are saved untouched as downloaded from ChatGPT (original bytes).
+
+Files (final):
+  sultanat.png 2172x724 (alpha)          shogunat.png 2172x724 (alpha)
+  shogunat_lantern_off.png 1312x1199 (alpha)
+  gates.png 1536x1024 (MAGENTA #FF00FF bg)
+  puzzle.png 2172x724 (alpha)            planks.png 1254x1254 (opaque)
+  walls.png 1536x1024 (opaque tiles on black: 3 cols, fronts top row, tops bottom row)
+  walls_merlons.png 1774x887 (alpha)     traps.png 1774x887 (alpha)
+  grounds.png 1536x1024 (opaque tiles on black)
+  walls_more.png 1536x1024 (opaque tiles on black: 4 cols, fronts top row, tops bottom row)
+Superseded first tries (kept for reference): gates_try1_white.png, walls_try1.png, walls_more_try1.png
+
+STYLE (prop sheets 1-5, 7b, 8):
+Use the attached reference images for the style: HerpDerp cartoon pixel art, thick near-black outlines, flat cel shading with one lit side (light from the top left), chunky readable shapes, slightly goofy. Isometric game props seen from the same 3/4 top-down angle as the references. Transparent background (real alpha, no checkerboard), no ground tiles, no cast shadows, no text, no labels. Every prop stands alone with wide empty space around it, all props at the same scale.
+
+STYLE FLAT (textures 6, 7, 9, 10):
+Use the attached reference images for the style: HerpDerp cartoon pixel art, thick near-black outlines, flat cel shading with one lit side (light from the top left), chunky readable shapes, slightly goofy. Seen straight from above/front, square, seamlessly tileable, fully opaque. No text, no labels.
+
+FINAL PROMPTS (each starts with the STYLE / STYLE FLAT block, then:)
+
+1) sultanat.png [STYLE]
+Draw ONE sprite sheet: one single row of 9 separate desert props (Sultanate theme), left to right:
+1. tall date palm: ringed trunk, drooping dusty olive fronds, orange date clusters
+2. date palm leaning to the right
+3. twin date palm, two trunks growing from one root
+4. dry saltbush in khaki/ochre/grey, NO green at all
+5. thorny camel-thorn bush, dry brown-grey twigs, tiny pale yellow flowers, NO green
+6. dead desert brushwood clump, pale tan, NO green
+7. sandstone rock, warm ochre/tan, wind-worn, no moss
+8. small sandstone boulder, same colours
+9. Egyptian-style stone obelisk on a small plinth, cream sandstone
+Scale: the palms are about twice the height of the obelisk, the shrubs are hip-high compared to a person.
+
+2) shogunat.png [STYLE]
+New sprite sheet (Shogunate theme): one single row of 7 separate props, left to right:
+1. cherry tree in full pink blossom, dark twisted trunk
+2. smaller leaning cherry tree with a few falling petals
+3. clump of green bamboo, 5 stalks
+4. charred dead tree from a volcano slope, black/grey with glowing ember spots
+5. black basalt rock with a faint red glow in its cracks
+6. small basalt boulder, same look
+7. Japanese stone lantern (toro), grey granite, lit warm inside
+
+3) shogunat_lantern_off.png [STYLE]
+New image: ONLY the same Japanese stone lantern (toro) from the previous sheet, identical shape, size, colours and angle, but UNLIT: the window openings are dark/empty, no warm glow. One single prop, centered.
+
+4) gates.png [STYLE]
+New sprite sheet: castle gates, 2 rows x 3 columns. Every gate stands in a plane running diagonally from upper left to lower right (like the edge of an isometric wall), all in the same isometric angle.
+Top row: ONLY the gate frame (two posts + lintel), empty opening, NO grille.
+Bottom row: ONLY the portcullis grille that fits exactly into the frame above it (same size, same angle), no frame.
+Columns:
+1. medieval European: rough timber posts and lintel with iron bands; grille of iron bars with spiked bottom ends
+2. Ottoman: sandstone posts with a turquoise tile band and a pointed arch; iron grille with spiked bottom, shaped to fit the pointed arch
+3. Japanese: black lacquered wood with bronze caps; dark wooden lattice grille with spiked bottom
+-> came back on white (gates_try1_white.png). Follow-up:
+"The background came out white instead of transparent. Please redraw exactly the same gates sheet (same 2 rows x 3 columns, same frames and grilles, same angle) on a flat solid magenta #FF00FF background. No shadows, nothing else changed."
+
+5) puzzle.png [STYLE]
+New sprite sheet: puzzle objects, 2 rows. Top row = OFF / idle state, bottom row = ON / active state; each object keeps exactly the same pose, size and position in both rows (bottom item directly below its top item). Columns, left to right:
+1. desert wind stone: upright sandstone slab with an ankh-like rune / bottom: the rune glows light blue
+2. darker tomb wind stone (same shape, darker old stone) / bottom: rune glows blue
+3. Japanese paper lantern hanging on a wooden post: unlit dull red-brown / bottom: lit warm orange
+4. crystal on a stone base: dull purple / bottom: glowing violet
+5. big iron cage: door open, empty / bottom: door closed with a sad medieval peasant standing fully INSIDE behind the bars, nothing sticking out of the cage
+6. golden sun disc on a sandstone pedestal (top row only, leave the bottom empty)
+7. bronze hand mirror on a wooden stand: facing lower left / bottom: same mirror facing lower right
+8. bronze temple bell in a small red wooden frame, white band on the bell rim: still / bottom: swinging
+9. banner on a pole with plain white cloth (top row only)
+10. parchment scroll with a red wax seal (top row only)
+If transparency is not possible, use a flat solid magenta #FF00FF background.
+(Note: prisoner is fully inside; he looks more surprised than sad.)
+
+6) planks.png [STYLE FLAT] + sand/kopfstein previews attached
+The two newly attached ground textures (sand, cobblestone) show the ground texture style to match.
+New image: ONE square, seamlessly tileable top-down texture of weathered wooden boardwalk planks running left-right, exactly 4 planks per tile, warm brown wood, dark gaps between planks, a few iron nails, slightly sun-bleached. The texture fills the whole square edge to edge, no border, no frame.
+
+7) walls.png [STYLE FLAT]
+New image: wall textures as a grid of square, seamlessly tileable tiles (each tile fills its square edge to edge, thin empty gap between tiles). Rows 1-3 are flat FRONT views of wall faces, row 4 holds the matching wall-TOP textures seen straight from above, one below each column:
+Column A: warm desert sandstone ashlar, big irregular blocks / top: matching sandstone wall top
+Column B: old dark weathered tomb sandstone with hieroglyph-like marks (decorative symbols, no real script) / top: matching dark tomb stone top
+Column C: white palace plaster with a horizontal band of turquoise/cobalt geometric tiles / top: matching white plaster top
+Layout: 3 columns (A, B, C); row 1 = front face texture, row 2 = matching wall-top texture seen from above.
+-> first result walls_try1.png (tomb not dark, tops were strips). Fix:
+"Close, please fix two things and redraw the whole sheet: (1) the middle tomb wall must be OLD, DARK, weathered sandstone (dark grey-brown, much darker than the desert sandstone), keep the hieroglyph-like marks; (2) the bottom row must be full SQUARE tiles (same size as the top row) showing the wall-top surface seen straight from above (flat capstones), seamlessly tileable, not a thin side strip. Keep everything else, black background between tiles."
+
+7b) walls_merlons.png [STYLE]
+New image: two separate isometric wall merlons (battlement teeth) side by side, same scale, matching the wall textures above: left = one blocky sandstone merlon (warm desert sandstone blocks); right = one rounded Ottoman merlon (white plaster, rounded/pointed top, small turquoise tile accent). Transparent background; if that is not possible use a flat solid magenta #FF00FF background.
+(Note: ChatGPT drew each as a short battlement piece with two teeth.)
+
+8) traps.png [STYLE]
+New sprite sheet: dungeon traps, isometric, each fits one floor tile. 2 rows: top row = idle state, bottom row = active state, each item keeps exactly the same size and position in both rows (bottom directly below top). Columns, left to right:
+1. stone pressure plate: raised / bottom: pressed down
+2. iron spike trap plate: spikes retracted (only holes) / bottom: sharp spikes out
+3. darker fire-vent trap plate: off (cold grate) / bottom: flames shooting up
+4. clear blue ice block, a cube the size of one tile (top row only, leave bottom empty)
+5. stone wall block (one tile cube) with an arrow slit on its LEFT visible face / bottom: same block with the arrow slit on its RIGHT visible face
+Transparent background; if that is not possible use a flat solid magenta #FF00FF background.
+
+9) grounds.png [STYLE FLAT] + sand/kopfstein previews attached
+The two newly attached ground textures (sand, cobblestone) show the ground texture style to match.
+New image: top-down ground tiles, each a square that fills its cell edge to edge, thin black gap between cells:
+Row 1: (a) seamless bubbling lava with dark cooled crust plates; (b) seamless quicksand with a soft swirl in the middle.
+Row 2: mine rail track pieces on brown dirt, seen straight from above, tracks running edge to edge so they connect to neighbouring tiles: (c) straight track; (d) 90-degree curve; (e) crossing of two tracks.
+
+10) walls_more.png [STYLE FLAT]
+New image: more wall textures, same layout as the earlier walls sheet: square, seamlessly tileable tiles that fill their cell edge to edge, thin black gap between cells. Top row = flat FRONT views of the wall faces, bottom row = the matching wall-TOP textures seen straight from above, one directly below each front (full square tiles, not strips). 4 columns:
+1. grey castle stone blocks / top: grey stone capstones
+2. wooden palisade of vertical logs / top: the log ends seen from above (row of round cut log tops)
+3. bamboo fence of vertical bamboo stalks tied with rope / top: bamboo stalk tops seen from above
+4. trimmed green hedge / top: flat clipped hedge top seen from above
+-> first result walls_more_try1.png (pointed palisade tips, tops half side view). Fix:
+"Please fix and redraw the whole sheet: (1) palisade front: logs run from the top edge to the bottom edge of the tile (no pointed tips inside the tile) so it tiles vertically; (2) the bottom row tiles for palisade and bamboo must be PURELY seen from straight above: a full square filled with tightly packed round cut log ends (palisade) and round hollow bamboo stalk ends (bamboo), no side view of trunks or stalks at all. Keep the stone and hedge tiles as they are."

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Bauernhaufen</title>
+  <meta name="description" content="Lenk deinen Haufen durch die richtigen Tore, wachs über dich hinaus und stürm die Burg.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/haufen/">
+  <meta property="og:title" content="Puddlehold: Bauernhaufen">
+  <meta property="og:description" content="Lenk deinen Haufen durch die richtigen Tore, wachs über dich hinaus und stürm die Burg.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-haufen.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="haufen.css">
+  <!-- the module graph starts in parallel, not one level per round trip -->
+  <link rel="modulepreload" href="haufen.js">
+  <link rel="modulepreload" href="levels.js">
+  <link rel="modulepreload" href="sprites.js">
+  <link rel="modulepreload" href="lod.js">
+  <link rel="modulepreload" href="../vendor/puddlehold-hud/menu.js">
+  <link rel="modulepreload" href="../js/music.js">
+  <link rel="modulepreload" href="../js/phone.js">
+  <link rel="modulepreload" href="../js/dpr.js">
+  <link rel="modulepreload" href="../vendor/puddlehold-music/tunes.js">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <!-- Survivor's HUD: progress strip on top, status tab, boss bar, banner -->
+  <div id="hud">
+    <div class="xpbar"><div id="xp-fill" class="fill"></div><span id="xp-text"></span></div>
+    <div id="topbar">
+      <span class="tb"><img id="icoMob" alt=""><b id="mobNum">0</b></span>
+      <span class="tb"><img id="icoStar" alt=""><b id="starNum">0</b></span>
+    </div>
+    <div id="bossbar" class="bossbar hidden">
+      <div id="boss-name"></div>
+      <div class="bar boss"><div id="boss-fill" class="fill hp"></div></div>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+    <div id="wait" class="banner hidden" role="status"></div>
+  </div>
+  <div id="start" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="startTitle"></h2>
+      <p id="startLvl" class="hsub"></p>
+      <div class="hscroll">
+        <div id="startArt" class="hart"></div>
+        <div id="startLevels" class="hcard hlevels hidden">
+          <h3 id="lvlTitle"></h3>
+          <div id="lvlGrid" class="lvgrid"></div>
+          <button id="lvlMore" class="phm-btn phm-quiet hidden" type="button"></button>
+          <p id="lvlLocal" class="hlocal"></p>
+        </div>
+        <p id="startHow" class="hhow"></p>
+      </div>
+      <div class="hbtns"><button id="btnGo" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+  <div id="result" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="resTitle"></h2>
+      <div class="hscroll">
+        <div id="resStars" class="hstars"></div>
+        <p id="resBody" class="hsub"></p>
+      </div>
+      <div class="hbtns">
+        <button id="btnAgain" class="phm-btn phm-quiet" type="button"></button>
+        <button id="btnNext" class="phm-btn phm-big" type="button"></button>
+        <button id="btnLevels" class="phm-btn phm-quiet" type="button"></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="haufen.js"></script>
+</body>
+</html>

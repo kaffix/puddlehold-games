@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service that serves the client and the
+# multiplayer WebSocket server. Frankfurt keeps latency low for players in Germany.
+services:
+  - type: web
+    name: feudal-rts
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/rts-rooms
+    autoDeploy: true

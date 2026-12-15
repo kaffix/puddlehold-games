@@ -1,0 +1,274 @@
+{
+ "stump": {
+  "w": 68,
+  "h": 47,
+  "ax": 32,
+  "ay": 38,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "emblem_kingdom": {
+  "w": 48,
+  "h": 48,
+  "ax": 24,
+  "ay": 48,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "emblem_kingdom.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "emblem_sultanate": {
+  "w": 48,
+  "h": 48,
+  "ax": 24,
+  "ay": 48,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "emblem_sultanate.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "emblem_shogunate": {
+  "w": 48,
+  "h": 48,
+  "ax": 24,
+  "ay": 48,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "emblem_shogunate.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "icon_move": {
+  "w": 50,
+  "h": 46,
+  "ax": 24,
+  "ay": 48,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_stop": {
+  "w": 48,
+  "h": 47,
+  "ax": 24,
+  "ay": 49,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_hold": {
+  "w": 39,
+  "h": 50,
+  "ax": 18,
+  "ay": 48,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_attack": {
+  "w": 46,
+  "h": 42,
+  "ax": 22,
+  "ay": 44,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_weapons": {
+  "w": 43,
+  "h": 39,
+  "ax": 20,
+  "ay": 42,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_armor": {
+  "w": 47,
+  "h": 48,
+  "ax": 22,
+  "ay": 48,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_back": {
+  "w": 50,
+  "h": 39,
+  "ax": 28,
+  "ay": 43,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_cancel": {
+  "w": 46,
+  "h": 45,
+  "ax": 22,
+  "ay": 47,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "proj_cannonball_0": {
+  "w": 28,
+  "h": 29,
+  "ax": 14,
+  "ay": 14,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "fx_smoke_0": {
+  "w": 44,
+  "h": 33,
+  "ax": 21,
+  "ay": 33,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "proj_cannonball_1": {
+  "w": 27,
+  "h": 29,
+  "ax": 14,
+  "ay": 14,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "fx_smoke_1": {
+  "w": 60,
+  "h": 44,
+  "ax": 29,
+  "ay": 44,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "proj_cannonball_2": {
+  "w": 29,
+  "h": 29,
+  "ax": 14,
+  "ay": 14,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "fx_smoke_2": {
+  "w": 77,
+  "h": 57,
+  "ax": 37,
+  "ay": 57,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "proj_cannonball_3": {
+  "w": 29,
+  "h": 29,
+  "ax": 14,
+  "ay": 14,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "fx_smoke_3": {
+  "w": 76,
+  "h": 60,
+  "ax": 25,
+  "ay": 65,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_gather": {
+  "w": 52,
+  "h": 49,
+  "ax": 24,
+  "ay": 47,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "icon_build": {
+  "w": 54,
+  "h": 51,
+  "ax": 26,
+  "ay": 51,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ },
+ "banner_kingdom": {
+  "w": 36,
+  "h": 68,
+  "ax": 6,
+  "ay": 65,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "banner_kingdom.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "banner_sultanate": {
+  "w": 36,
+  "h": 68,
+  "ax": 6,
+  "ay": 65,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "banner_sultanate.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "banner_shogunate": {
+  "w": 36,
+  "h": 68,
+  "ax": 6,
+  "ay": 65,
+  "left": false,
+  "ss": 2,
+  "ss0": 2,
+  "file": "banner_shogunate.png",
+  "own": "pixel",
+  "hq": true
+ },
+ "icon_repair": {
+  "w": 56,
+  "h": 54,
+  "ax": 27,
+  "ay": 52,
+  "left": false,
+  "ss": 2.0,
+  "ss0": 2,
+  "hq": true
+ }
+}

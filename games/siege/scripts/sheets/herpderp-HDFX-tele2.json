@@ -1,0 +1,19 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-tele2.",
+ "drop": [
+  "fx_tele_buff",
+  "campfire"
+ ],
+ "map": {
+  "fx_tele_buff_0": "fx_tele_buff_0",
+  "fx_tele_buff_1": "fx_tele_buff_1",
+  "fx_tele_buff_2": "fx_tele_buff_2",
+  "fx_tele_buff_3": "fx_tele_buff_3",
+  "fx_tele_buff_4": "fx_tele_buff_4",
+  "fx_campfire_0": "campfire_0",
+  "fx_campfire_1": "campfire_1",
+  "fx_campfire_2": "campfire_2",
+  "fx_campfire_3": "campfire_3",
+  "fx_campfire_4": "campfire_4"
+ }
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puddlehold – Cards</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Puddlehold: Cards – Kartenspiel-Prototyp.">
+<link rel="icon" type="image/png" href="assets/art/pfuetze_B.png">
+<link rel="stylesheet" href="css/karten.css?v=3">
+<link rel="stylesheet" href="vendor/puddlehold-hud/menu.css">
+<script src="js/errors.js?v=4"></script>
+<script type="module" src="js/ui.js?v=4"></script>
+</head>
+<body>
+
+<!-- Hauptmenü -->
+<section id="menu" class="screen">
+  <div class="menu-box panel">
+    <div class="logo-row">
+      <img src="assets/art/pfuetze_W.png" alt="" width="84" height="56">
+      <div>
+        <div class="series">Puddlehold:</div>
+        <h1 class="logo">Cards</h1>
+        <div class="tag">Das Kartenspiel. Fünf Farben, ein Matsch.</div>
+      </div>
+      <img src="assets/art/pfuetze_J.png" alt="" width="84" height="56">
+    </div>
+
+    <div class="menu-grid">
+    <div class="field f-mode">
+      <div class="label">Spielart</div>
+      <div class="seg" id="mode">
+        <button type="button" data-v="1v1" class="active">1 gegen 1</button>
+        <button type="button" data-v="2v2">2 gegen 2</button>
+      </div>
+      <div class="hint" id="mode-hint">Du gegen eine KI. Je 20 Leben.</div>
+    </div>
+    <div class="field f-deck">
+      <div class="label">Deck</div>
+      <div class="seg" id="decktype">
+        <button type="button" data-v="core" class="active">Stammdeck</button>
+        <button type="button" data-v="random">Wilde Mischung</button>
+        <button type="button" data-v="own">Eigenes Deck</button>
+      </div>
+      <div class="hint" id="deck-hint">40 Karten: 24 Zauber und 16 Länder. Die wilde Mischung zieht jedes Mal andere Karten.</div>
+      <div class="own-row" id="own-row" hidden>
+        <select id="own-deck"></select>
+        <button type="button" class="btn small" id="btn-build2">Deckbau</button>
+      </div>
+    </div>
+    <div class="field f-ed">
+      <div class="label">Edition</div>
+      <div class="seg" id="edition">
+        <button type="button" data-v="basis">Grundspiel</button>
+        <button type="button" data-v="reiche" class="active">Die drei Reiche</button>
+        <button type="button" data-v="alle">Beides</button>
+      </div>
+      <div class="hint" id="edition-hint"></div>
+    </div>
+    <div class="field f-colors">
+      <div class="label">Deine zwei Farben</div>
+      <div class="pips" id="colors"></div>
+      <div class="hint" id="color-hint"></div>
+    </div>
+    </div>
+
+    <div class="menu-bar">
+    <div class="menu-buttons">
+      <button type="button" class="btn big" id="btn-play">Partie beginnen</button>
+      <button type="button" class="btn" id="btn-rules">Regeln</button>
+      <button type="button" class="btn" id="btn-build">Deckbau</button>
+      <button type="button" class="btn" id="btn-cards">Alle Karten</button>
+    </div>
+    <div class="menu-side">
+      <div class="acct-line"><button type="button" class="linkish" id="btn-account">☁ Puddlehold-Konto: nicht angemeldet</button></div>
+      <a class="home" href="/">← puddlehold.com</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- Deckbau -->
+<section id="builder" class="screen" hidden>
+  <header class="bd-top">
+    <button type="button" class="btn small" id="bd-back" title="Zurück zum Menü">← Menü</button>
+    <select id="bd-decks" title="Gespeicherte Decks"></select>
+    <input id="bd-name" maxlength="40" placeholder="Deckname" aria-label="Deckname">
+    <button type="button" class="btn small gold" id="bd-save">Speichern</button>
+    <button type="button" class="btn small" id="bd-new">Neu</button>
+    <button type="button" class="btn small" id="bd-del">Löschen</button>
+    <select id="bd-template" title="Mit einem Stammdeck beginnen"></select>
+    <span id="bd-msg"></span>
+    <button type="button" class="linkish" id="bd-account"></button>
+  </header>
+  <div class="bd-tabs" role="tablist"><button type="button" data-t="pool" class="active">Karten</button><button type="button" data-t="deck">Deck <b id="bd-tabcount">0</b></button></div>
+  <div class="bd-main">
+    <section class="bd-poolwrap">
+      <div class="bd-filters">
+        <span id="bd-fcolors" class="bd-fcolors"></span>
+        <select id="bd-ftype" aria-label="Kartentyp"><option value="">Alle Typen</option><option value="figur">Kreatur</option><option value="kniff">Spontanzauber</option><option value="erlass">Hexerei</option><option value="bann">Verzauberung</option><option value="ramsch">Artefakt</option></select>
+        <select id="bd-fmv" aria-label="Manawert"><option value="">Manawert</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6">6+</option></select>
+        <select id="bd-fed" aria-label="Edition"><option value="">Alle Editionen</option><option value="basis">Grundspiel</option><option value="reiche">Die drei Reiche</option></select>
+        <input id="bd-fq" type="search" placeholder="Suche: Name, Text, Typ" aria-label="Suche">
+        <span id="bd-poolcount" class="hint"></span>
+      </div>
+      <div id="bd-pool"></div>
+    </section>
+    <aside class="bd-side">
+      <div id="bd-preview"><div class="placeholder">Klick auf eine Karte legt sie ins Deck. Rechtsklick oder langes Drücken zeigt sie groß.</div></div>
+      <div class="bd-stats">
+        <div id="bd-count"></div>
+        <div id="bd-colors"></div>
+        <div id="bd-curve" title="Manakurve"></div>
+        <ul id="bd-problems"></ul>
+        <button type="button" class="btn small" id="bd-fill" title="Fehlende Karten bis 60 mit passenden Standardländern auffüllen">Mit Ländern auf 60</button>
+      </div>
+      <div id="bd-list"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Spiel -->
+<section id="game" class="screen" hidden>
+  <header id="topbar">
+    <div id="turninfo"></div>
+    <ol id="steps"></ol>
+    <div class="tb-right">
+      <label class="chk" title="Bei jedem Schritt anhalten, auch wenn du nichts tun musst"><input type="checkbox" id="opt-stop"> Jeder Schritt</label>
+      <button type="button" class="btn small" id="btn-log" title="Chronik und Stapel">Chronik</button>
+      <button type="button" class="btn tiny" id="btn-help" title="Regeln">?</button>
+    </div>
+  </header>
+  <div id="table">
+    <div id="board">
+      <svg id="combat-lines" aria-hidden="true"></svg>
+      <div id="opp-side" class="side"></div>
+      <div id="midbar">
+        <div id="mstack"></div>
+        <div id="prompt"></div>
+        <div id="buttons"></div>
+      </div>
+      <div id="my-side" class="side"></div>
+      <div id="hand"></div>
+    </div>
+    <aside id="sidebar">
+      <div id="preview"></div>
+      <div id="stack-box"><div class="sb-title">Stapel</div><div id="stack"></div></div>
+      <div id="log-box"><div class="sb-title">Chronik</div><div id="log"></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Overlays -->
+<div id="overlay" hidden><div id="overlay-box" class="panel"></div></div>
+<div id="zoom" hidden></div>
+
+<template id="rules-tpl">
+  <h2>Regeln</h2>
+  <div class="rules">
+    <p><b>Ziel:</b> Bring das Leben deiner Gegner auf 0. Im 1 gegen 1 hat jeder 20 Leben. Im 2 gegen 2 teilt sich jedes Team 30 Leben und einen gemeinsamen Zug. Wer aus einer leeren Bibliothek ziehen müsste, verliert ebenfalls.</p>
+    <h3>Länder und Mana</h3>
+    <p>Du darfst in deinem Zug <b>ein</b> Land spielen. Jedes Land erzeugt beim Tappen ein Mana seiner Farbe: <span class="pip c-W">W</span> Weiß (Heilige Kurie), <span class="pip c-T">U</span> Blau (Hofkanzlei), <span class="pip c-J">B</span> Schwarz (Pestgilde), <span class="pip c-B">R</span> Rot (Bauernaufstand), <span class="pip c-M">G</span> Grün (Wildwald). Eine Zahl in den Kosten ist farbloses Mana beliebiger Farbe. Klickst du ein Land an, tappst du es und das Mana kommt in deinen <b>Manapool</b> (neben deinem Namen). Der Pool leert sich am Ende jedes Schritts. Fehlt beim Wirken noch Mana, tappt das Spiel passende Länder automatisch. Mana aus Quellen „beliebiger Farbe“ erscheint als ✶.</p>
+    <h3>Kartentypen</h3>
+    <ul>
+      <li><b>Kreatur</b> – kämpft für dich. Stärke/Widerstandskraft unten rechts. Neue Kreaturen haben <i>Einsatzverzögerung</i>: Sie dürfen erst in deinem nächsten Zug angreifen oder ↻-Fähigkeiten nutzen.</li>
+      <li><b>Spontanzauber</b> – jederzeit, auch im Zug des Gegners und als Antwort auf andere Zauber.</li>
+      <li><b>Hexerei</b> – nur in deiner Hauptphase, wenn der Stapel leer ist.</li>
+      <li><b>Verzauberung</b> – bleibt im Spiel und wirkt dauerhaft. Eine <i>Aura</i> hängt an einer Kreatur.</li>
+      <li><b>Artefakt</b> – Gegenstände. <i>Ausrüstung</i> legst du für die Ausrüstkosten an eine deiner Kreaturen an.</li>
+    </ul>
+    <p>↻ heißt: Tappe diese Karte.</p>
+    <h3>Ablauf eines Zuges</h3>
+    <ol>
+      <li><b>Enttappen:</b> Alle deine getappten Karten enttappen. Niemand erhält Priorität.</li>
+      <li><b>Versorgung:</b> Auslöser „zu Beginn deines Versorgungssegments“, dann Priorität.</li>
+      <li><b>Ziehen:</b> Eine Karte ziehen (wer die Partie beginnt, zieht im ersten Zug nicht).</li>
+      <li><b>Hauptphase:</b> Ein Land spielen, Kreaturen, Hexereien, Verzauberungen und Artefakte wirken.</li>
+      <li><b>Kampfbeginn:</b> Letzte Gelegenheit für Spontanzauber vor dem Angriff (z. B. eine Kreatur tappen).</li>
+      <li><b>Angreifer:</b> Angreifer wählen (sie werden getappt, außer mit Wachsamkeit). Ohne Angreifer geht es direkt zum Kampfende.</li>
+      <li><b>Blocker:</b> Der Verteidiger blockt. Jede Kreatur blockt höchstens einen Angreifer, mehrere Blocker dürfen denselben Angreifer blocken.</li>
+      <li><b>Kampfschaden:</b> Erst Erstschlag, dann alle anderen gleichzeitig. Ungeblockte Angreifer treffen den Gegner.</li>
+      <li><b>Kampfende</b>, <b>Zweite Hauptphase</b> und <b>Endsegment</b>, jeweils mit Priorität.</li>
+      <li><b>Aufräumen:</b> Mehr als 7 Handkarten abwerfen. Schaden an Kreaturen verschwindet, „bis zum Ende des Zuges“ endet.</li>
+    </ol>
+    <h3>Priorität und Stopps</h3>
+    <p>Wie bei Magic Online hält das Spiel nur an, wenn du sinnvoll etwas tun kannst. Klicke einen Schritt in der Leiste oben an, um dort immer anzuhalten (Stopp, markiert mit Punkt). Tasten: <b>Leertaste/F2</b> = Weiter, <b>F4</b> = Zug beenden, <b>F6</b> = bis zu deinem nächsten Zug passen.</p>
+    <h3>Der Stapel</h3>
+    <p>Zauber und Fähigkeiten landen erst auf dem Stapel. Alle Spieler dürfen der Reihe nach antworten; erst wenn alle passen, wird das Oberste verrechnet. Wer zuletzt kommt, wirkt zuerst.</p>
+    <h3>Die drei Reiche</h3>
+    <p>Die Erweiterung spielt im Königreich Puddlehold, im Sultanat Sandpfuhl und im Shogunat Nassreis. Das Reich steht in der Typzeile.</p>
+    <ul>
+      <li><b>Bonus</b> – Du darfst beim Wirken die Bonuskosten zusätzlich zahlen. Dann wirkt die Karte stärker. Hast du genug Mana, fragt das Spiel, ob du mit oder ohne Bonus wirkst.</li>
+      <li><b>Sage</b> – Eine Verzauberung mit Kapiteln (I, II, III). Beim Eintreten und zu Beginn jeder deiner Hauptphasen bekommt sie eine Kunde-Marke und das nächste Kapitel löst aus. Nach dem letzten Kapitel kommt sie auf den Friedhof.</li>
+      <li><b>Historisch</b> – Legenden, Artefakte und Sagen sind historisch. Manche Karten belohnen dich, wann immer du einen historischen Zauber wirkst.</li>
+      <li><b>Legendäre Hexerei</b> – Darfst du nur wirken, wenn du eine legendäre Kreatur kontrollierst.</li>
+      <li><b>Gefolge</b> – Die Kreatur wird stärker, solange du eine Legende (Kreatur oder Artefakt) kontrollierst.</li>
+    </ul>
+    <h3>Schlüsselwörter</h3>
+    <dl id="kw-list"></dl>
+    <h3>2 gegen 2</h3>
+    <p>Du spielst mit einem KI-Knappen gegen zwei KI-Gegner (wie „Zweiköpfiger Riese“). Ein Team hat gemeinsame 30 Leben und zieht gemeinsam: Beide spielen Länder, wirken Zauber und greifen im selben Zug an. Angreifer greifen das ganze gegnerische Team an; beide Verteidiger dürfen blocken. Das Team, das beginnt, zieht im ersten Zug nicht.</p>
+    <h3>Eigene Decks</h3>
+    <p>Im <b>Deckbau</b> stellst du Decks nach den Standard-Regeln zusammen: mindestens 60 Karten, von jeder Karte höchstens 4 Exemplare, Standardländer beliebig oft. Mit deinem <b>Puddlehold-Konto</b> (dasselbe wie in Raid: Name und Passwort, ohne E-Mail) liegen deine Decks auch auf anderen Geräten bereit. Bei der Anmeldung bekommst du einmalig einen Wiederherstellungscode: Er ist der einzige Weg zurück, wenn du dein Passwort vergisst.</p>
+    <h3>Vereinfachungen</h3>
+    <p>Bei mehreren Blockern verteilt der Angreifer den Schaden automatisch (schwächste zuerst). Mulligan: Du ziehst wieder sieben Karten und legst dann so viele davon unter deine Bibliothek, wie oft du neu gemischt hast.</p>
+  </div>
+</template>
+
+</body>
+</html>

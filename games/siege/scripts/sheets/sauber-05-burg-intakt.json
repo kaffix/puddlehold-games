@@ -1,0 +1,12 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 05-burg-intakt: frame name -> asset key.",
+ "map": {
+  "castle_intact": "keep"
+ },
+ "anchor": {
+  "keep": [
+   0.5,
+   0.97
+  ]
+ }
+}

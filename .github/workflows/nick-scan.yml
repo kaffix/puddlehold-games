@@ -1,0 +1,37 @@
+name: Nickname scan
+
+# Read-only: lists stored high score nicknames that the word filter in this branch refuses.
+on:
+  pull_request:
+    paths: ['worker/src/**', 'worker/scripts/scan-nicks.js', '.github/workflows/nick-scan.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER: npx --yes wrangler@4.20.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cloudflare secrets missing
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set, scan skipped"
+      - name: Scan stored nicknames
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          ID=$($WRANGLER d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));const d=l.find(x=>x.name==='puddlehold-chronik');process.stdout.write(d?d.uuid:'')")
+          test -n "$ID"
+          sed -i "s/__D1_ID__/$ID/" wrangler.toml
+          $WRANGLER d1 execute puddlehold-chronik --remote --json --command "SELECT id, game, score, nick FROM scores WHERE nick IS NOT NULL ORDER BY game, score DESC" > rows.json
+          node scripts/scan-nicks.js < rows.json

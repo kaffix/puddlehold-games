@@ -1,0 +1,31 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (magenta, full frame sets): B7-dorf1.",
+ "drop": [
+  "vill1",
+  "vill2",
+  "vill3"
+ ],
+ "map": {
+  "vill1_bauer_idle": "vill1",
+  "vill1_bauer_walk1": "vill1_walk1",
+  "vill1_bauer_walk2": "vill1_walk2",
+  "vill1_bauer_walk3": "vill1_walk3",
+  "vill1_bauer_walk4": "vill1_walk4",
+  "vill1_bauer_walk5": "vill1_walk5",
+  "vill1_bauer_walk6": "vill1_walk6",
+  "vill2_baeuerin_idle": "vill2",
+  "vill2_baeuerin_walk1": "vill2_walk1",
+  "vill2_baeuerin_walk2": "vill2_walk2",
+  "vill2_baeuerin_walk3": "vill2_walk3",
+  "vill2_baeuerin_walk4": "vill2_walk4",
+  "vill2_baeuerin_walk5": "vill2_walk5",
+  "vill2_baeuerin_walk6": "vill2_walk6",
+  "vill3_greis_idle": "vill3",
+  "vill3_greis_walk1": "vill3_walk1",
+  "vill3_greis_walk2": "vill3_walk2",
+  "vill3_greis_walk3": "vill3_walk3",
+  "vill3_greis_walk4": "vill3_walk4",
+  "vill3_greis_walk5": "vill3_walk5",
+  "vill3_greis_walk6": "vill3_walk6"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C2-fx-robin.",
+ "map": {
+  "fx_arrowRain_0": "fx_arrowRain_0",
+  "fx_arrowRain_1": "fx_arrowRain_1",
+  "fx_arrowRain_2": "fx_arrowRain_2",
+  "fx_arrowRain_3": "fx_arrowRain_3",
+  "fx_arrowRain_4": "fx_arrowRain_4",
+  "fx_taxShot_0": "fx_taxShot_0",
+  "fx_taxShot_1": "fx_taxShot_1",
+  "fx_taxShot_2": "fx_taxShot_2",
+  "fx_taxShot_3": "fx_taxShot_3",
+  "fx_taxShot_4": "fx_taxShot_4",
+  "fx_sherwoodLeap_0": "fx_sherwoodLeap_0",
+  "fx_sherwoodLeap_1": "fx_sherwoodLeap_1",
+  "fx_sherwoodLeap_2": "fx_sherwoodLeap_2",
+  "fx_sherwoodLeap_3": "fx_sherwoodLeap_3",
+  "fx_sherwoodLeap_4": "fx_sherwoodLeap_4",
+  "fx_redistribute_0": "fx_redistribute_0",
+  "fx_redistribute_1": "fx_redistribute_1",
+  "fx_redistribute_2": "fx_redistribute_2",
+  "fx_redistribute_3": "fx_redistribute_3",
+  "fx_redistribute_4": "fx_redistribute_4"
+ },
+ "drop": [],
+ "anchor": {
+  "fx_arrowRain_0": [
+   0.5,
+   0.75
+  ],
+  "fx_arrowRain_1": [
+   0.5,
+   0.75
+  ],
+  "fx_arrowRain_2": [
+   0.5,
+   0.75
+  ],
+  "fx_arrowRain_3": [
+   0.5,
+   0.75
+  ],
+  "fx_arrowRain_4": [
+   0.5,
+   0.75
+  ],
+  "fx_taxShot_0": [
+   0.5,
+   0.75
+  ],
+  "fx_taxShot_1": [
+   0.5,
+   0.75
+  ],
+  "fx_taxShot_2": [
+   0.5,
+   0.75
+  ],
+  "fx_taxShot_3": [
+   0.5,
+   0.75
+  ],
+  "fx_taxShot_4": [
+   0.5,
+   0.75
+  ],
+  "fx_sherwoodLeap_0": [
+   0.5,
+   0.75
+  ],
+  "fx_sherwoodLeap_1": [
+   0.5,
+   0.75
+  ],
+  "fx_sherwoodLeap_2": [
+   0.5,
+   0.75
+  ],
+  "fx_sherwoodLeap_3": [
+   0.5,
+   0.75
+  ],
+  "fx_sherwoodLeap_4": [
+   0.5,
+   0.75
+  ],
+  "fx_redistribute_0": [
+   0.5,
+   0.75
+  ],
+  "fx_redistribute_1": [
+   0.5,
+   0.75
+  ],
+  "fx_redistribute_2": [
+   0.5,
+   0.75
+  ],
+  "fx_redistribute_3": [
+   0.5,
+   0.75
+  ],
+  "fx_redistribute_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Puddlehold: Lords of the Puddle",
+  "short_name": "Lords",
+  "description": "Echtzeit-Strategie im Puddlehold-Universum, bis zu 8 Spieler im Browser.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2b1a0e",
+  "theme_color": "#2b1a0e",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "type": "image/png",
+      "sizes": "64x64"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}

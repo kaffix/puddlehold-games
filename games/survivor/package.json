@@ -1,0 +1,31 @@
+{
+  "name": "puddlehold-survivor",
+  "version": "0.1.0",
+  "description": "Puddlehold: Survivor - medieval-satire horde survival for the browser",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-syntax.js && node scripts/check-i18n.js && node scripts/check-sprites.js",
+    "sim": "node scripts/bot-sim.js",
+    "atlas": "python3 scripts/atlas.py herpderp",
+    "build:static": "node scripts/build-static.js",
+    "sprites:import": "node scripts/import-sprites.js ../siege ../dotp",
+    "sprites:clean": "python3 scripts/pixclean.py herpderp",
+    "lobby:import": "node scripts/import-lobby.js ../..",
+    "hud:import": "node scripts/import-hud.js ../..",
+    "sim:hops": "node scripts/hops-sim.js",
+    "hops:sprites": "python3 scripts/make-hops.py",
+    "hof:sprites": "python3 scripts/make-hof.py",
+    "sim:hof": "node scripts/hof-sim.js",
+    "sim:brunnen": "node scripts/brunnen-sim.js",
+    "brunnen:sprites": "python3 scripts/make-brunnen.py && python3 scripts/make-brunnen-digger.py",
+    "sim:kegeln": "node scripts/kegeln-sim.js",
+    "kegeln:sprites": "python3 scripts/make-kegeln.py",
+    "stau:sprites": "python3 scripts/make-stau.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

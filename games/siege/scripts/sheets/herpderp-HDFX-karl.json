@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-karl.",
+ "all": true,
+ "drop": [
+  "fx_baldGleam",
+  "fx_civilService",
+  "fx_lastShirt",
+  "fx_roar"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

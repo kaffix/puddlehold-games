@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Marktstau</title>
+  <meta name="description" content="Der Markt ist verstopft. Schick Tiere und Ochsenkarren in Pfeilrichtung hinaus, ohne Gedränge.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/stau/">
+  <meta property="og:title" content="Puddlehold: Marktstau">
+  <meta property="og:description" content="Der Markt ist verstopft. Schick Tiere und Ochsenkarren in Pfeilrichtung hinaus, ohne Gedränge.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-stau.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="stau.css">
+  <!-- always needed first: the list of frames (MS-02) -->
+  <link rel="preload" href="sprites/sheets.json" as="fetch" crossorigin>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="atmosphere"></div>
+  <div id="hurt-edge" aria-hidden="true"></div>
+  <div id="hud">
+    <div id="topbar">
+      <span class="tb"><img class="ico" src="sprites/icon_level.png" alt=""><b id="levelNum">1</b></span>
+      <span class="tb" id="hearts"></span>
+      <span class="tb"><span id="leftLbl"></span> <b id="leftNum">0</b></span>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+    <div id="bottom">
+      <button id="btnRestart" class="slot w tool" type="button"><img src="sprites/icon_restart.png" alt=""></button>
+      <div id="stars"></div>
+      <button id="btnHint" class="slot w tool" type="button"><img src="sprites/icon_hint.png" alt=""></button>
+    </div>
+  </div>
+  <!-- until the sheets are in (the script then sets the language) -->
+  <div id="loading"><p class="hcard">Lädt … / Loading …</p></div>
+  <div id="modal" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="modalTitle"></h2>
+      <div class="hscroll">
+        <div id="modalStars" class="hstars hidden"></div>
+        <p id="modalBody" class="hhow"></p>
+      </div>
+      <div class="hbtns">
+        <button id="modalOk" class="phm-btn phm-big" type="button"></button>
+        <button id="modalAlt" class="phm-btn phm-quiet hidden" type="button"></button>
+        <a id="modalHome" class="phm-btn phm-quiet hidden" href="https://puddlehold.com/"></a>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="stau.js"></script>
+</body>
+</html>

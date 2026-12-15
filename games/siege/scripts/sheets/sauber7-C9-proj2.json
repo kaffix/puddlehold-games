@@ -1,0 +1,93 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C9-proj2.",
+ "map": {
+  "proj_herb_0": "proj_herb_0",
+  "proj_herb_1": "proj_herb_1",
+  "proj_herb_2": "proj_herb_2",
+  "proj_herb_3": "proj_herb_3",
+  "proj_orb_0": "proj_orb_0",
+  "proj_orb_1": "proj_orb_1",
+  "proj_orb_2": "proj_orb_2",
+  "proj_orb_3": "proj_orb_3",
+  "proj_coin_0": "proj_coin_0",
+  "proj_coin_1": "proj_coin_1",
+  "proj_coin_2": "proj_coin_2",
+  "proj_coin_3": "proj_coin_3",
+  "proj_scroll_0": "proj_scroll_0",
+  "proj_scroll_1": "proj_scroll_1",
+  "proj_scroll_2": "proj_scroll_2",
+  "proj_scroll_3": "proj_scroll_3"
+ },
+ "drop": [
+  "proj_herb",
+  "proj_orb",
+  "proj_coin",
+  "proj_scroll"
+ ],
+ "anchor": {
+  "proj_herb_0": [
+   0.5,
+   0.5
+  ],
+  "proj_herb_1": [
+   0.5,
+   0.5
+  ],
+  "proj_herb_2": [
+   0.5,
+   0.5
+  ],
+  "proj_herb_3": [
+   0.5,
+   0.5
+  ],
+  "proj_orb_0": [
+   0.5,
+   0.5
+  ],
+  "proj_orb_1": [
+   0.5,
+   0.5
+  ],
+  "proj_orb_2": [
+   0.5,
+   0.5
+  ],
+  "proj_orb_3": [
+   0.5,
+   0.5
+  ],
+  "proj_coin_0": [
+   0.5,
+   0.5
+  ],
+  "proj_coin_1": [
+   0.5,
+   0.5
+  ],
+  "proj_coin_2": [
+   0.5,
+   0.5
+  ],
+  "proj_coin_3": [
+   0.5,
+   0.5
+  ],
+  "proj_scroll_0": [
+   0.5,
+   0.5
+  ],
+  "proj_scroll_1": [
+   0.5,
+   0.5
+  ],
+  "proj_scroll_2": [
+   0.5,
+   0.5
+  ],
+  "proj_scroll_3": [
+   0.5,
+   0.5
+  ]
+ }
+}

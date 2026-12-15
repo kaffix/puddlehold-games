@@ -1,0 +1,6 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (magenta, full frame sets): A2-ablass.",
+ "all": true,
+ "trim": true,
+ "drop": ["ablass"]
+}

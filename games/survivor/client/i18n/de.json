@@ -1,0 +1,659 @@
+{
+  "menu": {
+    "allGames": "← Alle Spiele",
+    "subtitle": "Ein Puddlehold-Spiel",
+    "tagline": "Burg Mumpitz wird angegriffen. Haltet stand bis zur Nacht, dann stellt euch Sir Trotzdem.",
+    "pick": "Wähle deinen Helden",
+    "start": "Los geht’s",
+    "controls": "Steuerung: WASD oder Pfeiltasten laufen, am Handy mit dem Daumen ziehen. Waffen feuern von selbst. 1–3 wählt eine Karte, Esc pausiert, M schaltet den Ton.",
+    "best": "Deine Bestleistung: {score} Punkte",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "chatRules": "Chat-Regeln",
+    "loading": "Lade Grafiken …",
+    "name": "Name",
+    "namePh": "Held",
+    "connecting": "Verbinde …",
+    "giftHint": "Nur dieser Held, aufrüstbar bis Stufe 10.",
+    "nameHint": "Mit Namen (3–10 Zeichen) kommt eine Top-10-Runde automatisch in die Bestenliste auf puddlehold.com."
+  },
+  "hero": {
+    "karl": {
+      "name": "Kaiser Karl der Kahle",
+      "role": "Stärke · Tank",
+      "perk": "Dicke Haut: +40 Leben und 1 Rüstung, aber etwas langsamer."
+    },
+    "robin": {
+      "name": "Robin von Loxley",
+      "role": "Geschick · Fernkampf",
+      "perk": "Leichtfuß: läuft schneller, hält weniger aus."
+    },
+    "hildegard": {
+      "name": "Hildegard von Bingen",
+      "role": "Intelligenz · Heilerin",
+      "perk": "Klosterkräuter: heilt 0,5 Leben pro Sekunde, auch alle Mitspieler im grünen Kreis um sie."
+    },
+    "jeanne": {
+      "name": "Jeanne d'Arc",
+      "role": "Stärke · Kämpferin",
+      "perk": "Feuereifer: +10 % Fläche für alle Waffen."
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligenz · Magier",
+      "perk": "Schwarzseher: wenig Leben, dafür kommen seine Meteore von Anfang an."
+    },
+    "lancelot": {
+      "name": "Sir Lancelot der Rostige",
+      "role": "Stärke · Tank",
+      "perk": "Rostige Platte: 150 Leben und 2 Rüstung, dafür langsam."
+    },
+    "glyphosat": {
+      "name": "Alchemist Paracelsus",
+      "role": "Intelligenz · Gift",
+      "perk": "Giftmischer: seine Pfützen treffen alles, was hindurchläuft."
+    },
+    "papst": {
+      "name": "Papst Johannes der Gierige",
+      "role": "Intelligenz · Gold-Support",
+      "perk": "Klingelbeutel: Münzen kreisen schon ab der ersten Minute um ihn."
+    },
+    "barde": {
+      "name": "Barde Falschgesang",
+      "role": "Geschick · Kontrolle",
+      "perk": "Fahrender Sänger: flink, aber zerbrechlich."
+    },
+    "kuschelbaer": {
+      "name": "Folterknecht Kuschelbaer",
+      "role": "Stärke · Störer",
+      "perk": "Dickes Fell: 160 Leben und 1 Rüstung, etwas langsamer."
+    },
+    "rostam": {
+      "name": "Rostam der Zu-Starke",
+      "role": "Stärke · Tank",
+      "perk": "Heldenkraft: +35 Leben und 1 Rüstung, dafür etwas langsamer."
+    },
+    "kaveh": {
+      "name": "Kaveh der Schmied",
+      "role": "Stärke · Anführer",
+      "perk": "Schmiedeschürze: +45 Leben und 2 Rüstung, dafür langsam."
+    },
+    "sindbad": {
+      "name": "Sindbad der Seefahrer",
+      "role": "Stärke · Kämpfer",
+      "perk": "Seebär: +15 Leben und +5 % Fläche für alle Waffen."
+    },
+    "alibaba": {
+      "name": "Ali Baba",
+      "role": "Geschick · Meuchler",
+      "perk": "Flinke Finger: läuft schneller, hält weniger aus."
+    },
+    "antara": {
+      "name": "Antara der Reimschütze",
+      "role": "Geschick · Fernkampf",
+      "perk": "Dichterauge: flink, aber zerbrechlich."
+    },
+    "ibnsina": {
+      "name": "Ibn Sina der Leibarzt",
+      "role": "Intelligenz · Heiler",
+      "perk": "Arzttasche: heilt 0,4 Leben pro Sekunde, auch alle Mitspieler im grünen Kreis um ihn."
+    },
+    "dschinn": {
+      "name": "Schwafelbart der Dschinn",
+      "role": "Intelligenz · Magier",
+      "perk": "Heiße Luft: 92 Leben, etwas langsamer."
+    },
+    "dschasari": {
+      "name": "Al-Dschasari der Tüftler",
+      "role": "Intelligenz · Tüftler",
+      "perk": "Werkstatt: seine Wasserstrahlen durchbohren ganze Reihen."
+    },
+    "harun": {
+      "name": "Kalif Harun der Unerkannte",
+      "role": "Intelligenz · Gold-Support",
+      "perk": "Inkognito: 105 Leben, langsam in den feinen Gewändern."
+    },
+    "scheherazade": {
+      "name": "Scheherazade",
+      "role": "Intelligenz · Störerin",
+      "perk": "Erzählerin: flink, aber zerbrechlich."
+    }
+  },
+  "weapon": {
+    "glatze": {
+      "name": "Glatzenspiegel",
+      "desc": "Die Glatze blendet alle Gegner in einem Kegel vor dir."
+    },
+    "pfeil": {
+      "name": "Steuerflucht-Schuss",
+      "desc": "Pfeile auf die nächsten Gegner. Sie durchbohren die Steuerschuldner der Reihe nach."
+    },
+    "kraeuter": {
+      "name": "Dinkelsegen",
+      "desc": "Ein Fläschchen Bingener Tinktur, das beim Aufprall platzt."
+    },
+    "flamme": {
+      "name": "Heilige Flamme",
+      "desc": "Ein brennender Kreis um dich. Fromm, aber heiß."
+    },
+    "muenzen": {
+      "name": "Klingelbeutel-Wurf",
+      "desc": "Kreisende Münzen. Wer getroffen wird, ist um eine Spende ärmer."
+    },
+    "meteor": {
+      "name": "Vorhergesagter Einschlag",
+      "desc": "Nostradamus hat es kommen sehen: ein Meteor auf einen Gegner in der Nähe."
+    },
+    "quietschen": {
+      "name": "Quietschen und Scheppern",
+      "desc": "Die Rüstung quietscht unerträglich: Schaden im Umkreis, Getroffene laufen kurz langsamer."
+    },
+    "unkraut": {
+      "name": "Unkrautvernichter",
+      "desc": "Eine Giftphiole hinterlässt eine Pfütze, die alles darin über Zeit verätzt."
+    },
+    "laute": {
+      "name": "Schiefes c-Moll",
+      "desc": "Schiefe Noten durchbohren mehrere Gegner, wer sie hört, läuft langsamer."
+    },
+    "klaps": {
+      "name": "Teddy-Klaps",
+      "desc": "Ein harter Klaps auf den nächsten Gegner, die Menge drumherum fliegt weg."
+    },
+    "maceSmash": {
+      "name": "Keulenhieb",
+      "desc": "Ein Schlag mit der Stierkopfkeule: Schaden und Verlangsamung im Fächer nach vorn, ab Stufe 5 auch nach hinten."
+    },
+    "hammerThrow": {
+      "name": "Hammerwurf",
+      "desc": "Der Schmiedehammer fällt auf den nächsten Gegner und schleudert die Menge drumherum weg."
+    },
+    "anchorHook": {
+      "name": "Ankerwurf",
+      "desc": "Anker kreisen um dich und treffen alles in der Nähe."
+    },
+    "pickpocket": {
+      "name": "Griff in die Tasche",
+      "desc": "Schnelle Stiche im schmalen Fächer, ab Stufe 5 auch nach hinten."
+    },
+    "mockingVerse": {
+      "name": "Spottvers",
+      "desc": "Schriftrollen mit gemeinem Gedicht fliegen auf die nächsten Gegner und durchbohren sie."
+    },
+    "honeyDraught": {
+      "name": "Honigtrank",
+      "desc": "Ein Honigtopf fällt vom Himmel und zerplatzt auf den Gegnern."
+    },
+    "literalWish": {
+      "name": "Falsch verstanden",
+      "desc": "Er wünschte sich eine Ziege und bekam eine: sie fällt nach kurzer Warnung auf einen Gegner in der Nähe."
+    },
+    "waterPump": {
+      "name": "Wasserpumpe",
+      "desc": "Ein Wasserstrahl durchbohrt die Linie, stößt Gegner zurück und verlangsamt sie."
+    },
+    "goldPurse": {
+      "name": "Goldbeutel",
+      "desc": "Ein schwerer Beutel fliegt auf einen Gegner in der Nähe und zerplatzt zu Münzen."
+    },
+    "thrillingTale": {
+      "name": "Spannende Geschichte",
+      "desc": "Eine Geschichte im Ring um dich: wer drin steht, nimmt Schaden und bleibt zum Zuhören stehen (verlangsamt)."
+    }
+  },
+  "passive": {
+    "wurstbrot": {
+      "name": "Wurstbrot der Völlerei",
+      "desc": "+25 % maximale Lebenspunkte"
+    },
+    "pantoffel": {
+      "name": "Pantoffel der Flucht",
+      "desc": "+10 % Lauftempo"
+    },
+    "zahnstocher": {
+      "name": "Zahnstocher des Zorns",
+      "desc": "+20 % Schaden"
+    },
+    "ente": {
+      "name": "Quietsche-Ente der Gelassenheit",
+      "desc": "−10 % Abklingzeit aller Waffen, zusammen mit der Heldengabe höchstens −50 %"
+    },
+    "kerze": {
+      "name": "Tropfende Opferkerze",
+      "desc": "+15 % Fläche und Reichweite"
+    },
+    "hufeisen": {
+      "name": "Hufeisen ohne Glück",
+      "desc": "+50 % Sammelradius"
+    },
+    "topfdeckel": {
+      "name": "Topfdeckel des Bauernritters",
+      "desc": "+1,5 Rüstung"
+    },
+    "weihwasser": {
+      "name": "Verdünntes Weihwasser",
+      "desc": "+0,6 Leben pro Sekunde"
+    }
+  },
+  "gift": {
+    "karl": {
+      "name": "Kaiserliche Würde",
+      "desc": "+20 % Leben und +1 Rüstung je Stufe."
+    },
+    "robin": {
+      "name": "Busch-Tarnung",
+      "desc": "+8 % Lauftempo und −7 % Abklingzeit je Stufe."
+    },
+    "hildegard": {
+      "name": "Kamillenaura",
+      "desc": "Je Stufe: +0,8 Leben pro Sekunde sowie +10 % Leben. Ihre ganze Heilung wirkt auch auf alle Mitspieler im grünen Kreis (6 Felder)."
+    },
+    "jeanne": {
+      "name": "Eiserner Glaube",
+      "desc": "+12 % Schaden und +10 % Fläche je Stufe."
+    },
+    "nostradamus": {
+      "name": "Sternendeutung",
+      "desc": "−8 % Abklingzeit und +10 % Fläche je Stufe."
+    },
+    "lancelot": {
+      "name": "Rostlöser-Fett",
+      "desc": "+1,5 Rüstung und +5 % Lauftempo je Stufe."
+    },
+    "glyphosat": {
+      "name": "Ätzender Nebel",
+      "desc": "+15 % Fläche und +10 % Schaden je Stufe."
+    },
+    "papst": {
+      "name": "Aura der Gier",
+      "desc": "+40 % Sammelradius und +10 % Schaden je Stufe."
+    },
+    "barde": {
+      "name": "Fluchtballade",
+      "desc": "+8 % Lauftempo und +20 % Sammelradius je Stufe."
+    },
+    "kuschelbaer": {
+      "name": "Flauschrüstung",
+      "desc": "+20 % Leben und +0,4 Leben pro Sekunde je Stufe."
+    },
+    "rostam": {
+      "name": "Leopardenfell",
+      "desc": "+20 % Leben und +0,8 Rüstung je Stufe."
+    },
+    "kaveh": {
+      "name": "Schurzenbanner",
+      "desc": "+1,2 Rüstung und +10 % Leben je Stufe."
+    },
+    "sindbad": {
+      "name": "Seebeine",
+      "desc": "+10 % Schaden und +5 % Lauftempo je Stufe."
+    },
+    "alibaba": {
+      "name": "Ölkrug",
+      "desc": "+6 % Lauftempo und +0,5 Leben pro Sekunde je Stufe."
+    },
+    "antara": {
+      "name": "Loblied auf mich",
+      "desc": "−8 % Abklingzeit und +8 % Schaden je Stufe."
+    },
+    "ibnsina": {
+      "name": "Große Visite",
+      "desc": "Je Stufe: +0,7 Leben pro Sekunde sowie +10 % Leben. Seine ganze Heilung wirkt auch auf alle Mitspieler im grünen Kreis (4 Felder)."
+    },
+    "dschinn": {
+      "name": "Rauchwolke",
+      "desc": "−7 % Abklingzeit und +12 % Fläche je Stufe."
+    },
+    "dschasari": {
+      "name": "Zahnradfalle",
+      "desc": "+10 % Schaden und +12 % Fläche je Stufe."
+    },
+    "harun": {
+      "name": "Gnade des Kalifen",
+      "desc": "+35 % Sammelradius und +10 % Schaden je Stufe."
+    },
+    "scheherazade": {
+      "name": "Cliffhanger",
+      "desc": "−6 % Abklingzeit und +5 % Lauftempo je Stufe."
+    }
+  },
+  "card": {
+    "title": "Stufe {level}! Wähle eine Karte",
+    "go": "Weiter!",
+    "new": "Neu",
+    "lv": "Stufe {lv}",
+    "heal": "Brotzeit",
+    "healDesc": "Heilt 30 % deiner Lebenspunkte.",
+    "half": "Ab Stufe 6 wirkt jede Stufe halb so stark.",
+    "respec": "Alles neu wählen",
+    "respecDesc": "Nimmt alle Verbesserungen zurück. Du wählst sie sofort neu, Karte für Karte.",
+    "redo": "Neu wählen: noch {n} übrig",
+    "safe": "Du bist kurz unverwundbar, solange du wählst.",
+    "held": "Das Spiel ruht, bis du wählst.",
+    "stat": {
+      "dmg": "Schaden",
+      "cd": "Abklingzeit",
+      "range": "Reichweite",
+      "arc": "Kegelbreite",
+      "back": "Glänzt auch nach hinten",
+      "count": "Anzahl",
+      "pierce": "Durchschlag",
+      "radius": "Fläche",
+      "tick": "Takt",
+      "dur": "Dauer"
+    },
+    "gift": "Heldengabe · Stufe {lv}",
+    "respecFrom": "Neu wählen ab Stufe {lv}",
+    "respecFromDesc": "Nimmt die Verbesserungen seit Stufe {lv} zurück, alles davor bleibt. Du wählst sie sofort neu.",
+    "evolve": "Entwicklung",
+    "evoHint": "Entwicklung: auf Stufe 10 mit dem Relikt {relic}.",
+    "evoHave": "Entwicklung: auf Stufe 10, {relic} hast du schon.",
+    "evoRelic": "Entwickelt {weapon} auf Stufe 10."
+  },
+  "creep": {
+    "rat": "Pest-Ratte",
+    "peasant": "Wütender Bauer",
+    "monk": "Betrunkener Mönch",
+    "wolf": "Räudiger Wolf",
+    "goose": "Wütende Gans",
+    "landsknecht": "Ungewaschener Landsknecht",
+    "poacher": "Wilddieb",
+    "raubritter": "Raubritter",
+    "barbarossa": "Barbarossa der Bartlose",
+    "johann": "König Johann Ohneland",
+    "ablass": "Der Ablasskrämer",
+    "blackKnight": "Sir Trotzdem, der Sture Ritter",
+    "pig": "Wildgewordene Sau",
+    "oxram": "Ochsenkarren",
+    "sheep": "Verirrtes Schaf",
+    "cavetroll": "Der Höhlentroll",
+    "battleChicken": "Das Riesenhuhn",
+    "titheCount": "Der Zehntgraf"
+  },
+  "hud": {
+    "kills": "Kills",
+    "level": "Stufe",
+    "dawn": "Nachtanbruch in {t}",
+    "limit": "Endkampf: noch {t}",
+    "buddy": "Seite an Seite: +10 % Schaden",
+    "left": "weg",
+    "phase": "Phase {n}/3",
+    "evo": {
+      "pair": "{weapon}: Relikt da, auf Stufe 10 kommt die Entwicklung.",
+      "ready": "{weapon}: Entwicklung bereit, die Karte kommt beim nächsten Stufenaufstieg."
+    }
+  },
+  "msg": {
+    "boss": "{type|creep} ist da!",
+    "ring": "Rattenplage! Sie kommen von allen Seiten.",
+    "mob": "Ein Mob aus {type|creep} zieht heran!",
+    "chest": "Truhe geöffnet: {list}",
+    "heal": "Brotzeit! Lebenspunkte aufgefüllt.",
+    "ghost": "Gefallen! Dein Grab ist grün markiert: Ein Mitstreiter belebt dich, wenn er 3 s dort steht. Als Geist kannst du solange herumschweben.",
+    "fallen": "{name} ist gefallen! Stell dich 3 s an das grüne Grab, um wiederzubeleben.",
+    "revived": "Wiederbelebt!",
+    "revivedOther": "{name} ist wieder auf den Beinen!",
+    "flock": "Verirrte Schafe! Jedes bringt viel Erfahrung.",
+    "stampede": "Achtung: {type|creep} stürmt quer durchs Feld!",
+    "barrage": "Katapultbeschuss! Weicht den Schatten aus.",
+    "knight1": "Sir Trotzdem: „Aufgeben? Kenne ich nicht. Steht nicht in meinem Wappen.“",
+    "knight2": "„Arme sind was für Leute, die winken wollen. Ich will nicht winken.“",
+    "knight3": "„Ich bin nicht kleiner geworden. Ihr steht nur zu hoch.“",
+    "evolve": "Entwicklung: {name}!",
+    "limit2": "Noch 2 Minuten! Besiegt Sir Trotzdem, sonst ist die Nacht verloren."
+  },
+  "pause": {
+    "quit": "Aufgeben",
+    "leave": "Raum verlassen"
+  },
+  "end": {
+    "win": "Sieg!",
+    "winText": "Sir Trotzdem liegt am Boden und behauptet, das sei alles Teil seines Plans. Die Burg hält.",
+    "loss": "Gefallen",
+    "lossText": "Der Angriff war stärker als du. Morgen ist ein neuer Tag.",
+    "timeUp": "Die Zeit ist um",
+    "timeUpText": "Sir Trotzdem hat bis zum Schluss durchgehalten, und die Nacht ist vorbei. Morgen ist ein neuer Tag.",
+    "cut": "Abgebrochen",
+    "cutText": "Das hat eure Gruppe bis dahin geschafft. Auf die Bestenliste kommt diese Nacht nicht.",
+    "time": "Überlebt",
+    "kills": "Kills",
+    "bosses": "Bosse",
+    "level": "Stufe",
+    "score": "Punkte",
+    "newBest": "Neue Bestleistung!",
+    "again": "Noch ein Tag",
+    "menu": "Zum Menü",
+    "lobby": "Zur Lobby",
+    "lossGroup": "Alle sind gefallen. Morgen ist ein neuer Tag.",
+    "groupScore": "Gruppenpunkte",
+    "player": "Spieler",
+    "dmg": "Schaden",
+    "rank": "Platz {rank} in der Bestenliste, eingetragen als {name}!",
+    "rankNoName": "Platz {rank} in der Bestenliste! Trag beim nächsten Mal einen Namen ein, dann stehst du dort.",
+    "rankBadName": "Platz {rank} in der Bestenliste, aber der Name passt nicht (3–10 Buchstaben oder Ziffern, nichts Anstößiges).",
+    "dailyRank": "Platz {rank} im Tagesauftrag, eingetragen als {name}!",
+    "dailyRankNoName": "Platz {rank} im Tagesauftrag! Trag beim nächsten Mal einen Namen ein, dann stehst du dort.",
+    "dailyRankBadName": "Platz {rank} im Tagesauftrag, aber der Name passt nicht (3–10 Buchstaben oder Ziffern, nichts Anstößiges).",
+    "tempo": "Boss-Tempo",
+    "winBonus": "Sieg",
+    "dmgDone": "Schaden verursacht",
+    "taken": "Schaden erhalten",
+    "takenShort": "Erhalten",
+    "evos": "Entwicklungen",
+    "scoreHint": "Zeit zählt bis 20:00, der Endkampf bringt keine Zeitpunkte mehr. Jeder Boss gibt bis zu 3.000 Tempo-Bonus, je schneller er fällt. Erhaltener Schaden zählt nicht, XP-Edelsteine nur indirekt über Stufen.",
+    "syncFail": "Ergebnis konnte nicht gemeldet werden"
+  },
+  "lobby": {
+    "title": "Warteraum · {room}",
+    "copy": "Link kopieren",
+    "copied": "Kopiert!",
+    "hero": "Dein Held",
+    "go": "Los geht’s",
+    "leave": "Verlassen",
+    "you": "du",
+    "hostHint": "Du bist Gastgeber: Die Runde läuft in deinem Browser. Starte, sobald alle da sind.",
+    "wait": "Warte, bis der Gastgeber die Schlacht beginnt …",
+    "running": "Die Runde läuft noch. Warte auf die nächste.",
+    "locked": "mit Passwort"
+  },
+  "err": {
+    "room": "Raumcode: nur Buchstaben, Ziffern und Bindestrich.",
+    "connect": "Verbindung fehlgeschlagen. Bitte erneut versuchen.",
+    "full": "Der Raum ist voll (8 Spieler).",
+    "running": "In diesem Raum läuft gerade eine Runde. Versuch es gleich noch einmal.",
+    "hostLeft": "Die Verbindung zum Gastgeber ist weg.",
+    "elsewhere": "Du spielst jetzt in einem anderen Tab weiter.",
+    "crash": "Beim Gastgeber ist ein Fehler aufgetreten.",
+    "password": "Falsches Passwort.",
+    "gameGone": "Dieses Spiel gibt es nicht mehr."
+  },
+  "chat": {
+    "send": "Senden",
+    "ph": "Nachricht …",
+    "quick": {
+      "help": "Hilfe!",
+      "here": "Hierher!",
+      "thanks": "Danke!",
+      "revive": "Belebt mich wieder!"
+    }
+  },
+  "games": {
+    "open": "Offene Spiele",
+    "openHint": "Klick auf ein Spiel und du bist dabei. Mit Schloss fragt es nach dem Passwort.",
+    "none": "Gerade ist kein Spiel offen. Eröffne rechts eins, andere sehen es sofort.",
+    "noList": "Die Liste ist gerade nicht erreichbar. Eröffne einfach ein Spiel und teile den Einladungslink.",
+    "new": "Neues Spiel",
+    "gameName": "Spielname",
+    "reroll": "Neuen Namen würfeln",
+    "password": "Passwort (optional)",
+    "pwPlaceholder": "leer = offen für alle",
+    "pwHint": "Mit Passwort ist dein Spiel privat: Es steht mit Schloss in der Liste, und nur wer das Passwort kennt, kommt rein.",
+    "create": "Spiel eröffnen",
+    "solo": "Allein spielen",
+    "players": "Spieler",
+    "lobby": "Lager",
+    "running": "Läuft",
+    "full": "voll",
+    "join": "Beitreten",
+    "pwAsk": "Passwort",
+    "online": "{n} Spieler gerade in Puddlehold",
+    "back": "‹ Zurück",
+    "nameRefused": "Dieser Spielname ist nicht erlaubt. Dein Spiel heißt jetzt „{room}“.",
+    "renamed": "Das Spiel heißt jetzt „{room}“."
+  },
+  "evolve": {
+    "glatze": {
+      "name": "Heiligenschein-Glatze",
+      "desc": "Der Glanz ist jetzt so heilig, dass er nach vorn und hinten blendet."
+    },
+    "pfeil": {
+      "name": "Steuerbescheid-Salve",
+      "desc": "Eine ganze Salve, die durch viele Gegner hindurchschlägt."
+    },
+    "kraeuter": {
+      "name": "Dinkelwunder",
+      "desc": "Mehr und größere Fläschchen voller Segen."
+    },
+    "flamme": {
+      "name": "Scheiterhaufen",
+      "desc": "Ein weiter, glühender Ring, der viel heißer brennt."
+    },
+    "muenzen": {
+      "name": "Ablass-Wirbel",
+      "desc": "Ein Sturm aus Münzen kreist um dich."
+    },
+    "meteor": {
+      "name": "Weltuntergang",
+      "desc": "Es regnet Meteore, wie vorhergesagt."
+    },
+    "quietschen": {
+      "name": "Rüstungslawine",
+      "desc": "Ein ohrenbetäubendes Scheppern, das alle fast erstarren lässt."
+    },
+    "unkraut": {
+      "name": "Giftsumpf",
+      "desc": "Riesige Pfützen, die lange bleiben."
+    },
+    "laute": {
+      "name": "Höllenkonzert",
+      "desc": "So schief, dass niemand mehr laufen mag."
+    },
+    "klaps": {
+      "name": "Bärenprankenhieb",
+      "desc": "Ein Hieb, der die halbe Horde wegfegt."
+    },
+    "maceSmash": {
+      "name": "Ochsenkopf-Donner",
+      "desc": "Donnert nach vorn und hinten und lähmt."
+    },
+    "hammerThrow": {
+      "name": "Schmiedesturm",
+      "desc": "Ein riesiger Hammer, der alles wegschleudert."
+    },
+    "anchorHook": {
+      "name": "Kraken-Anker",
+      "desc": "Schwere Anker in weitem Kreis."
+    },
+    "pickpocket": {
+      "name": "Basar-Raubzug",
+      "desc": "Flinke Finger in alle Richtungen."
+    },
+    "mockingVerse": {
+      "name": "Spottepos",
+      "desc": "Ein ganzes Epos, das durch die Reihen fährt."
+    },
+    "honeyDraught": {
+      "name": "Honigflut",
+      "desc": "Ganze Honigtöpfe fallen vom Himmel."
+    },
+    "literalWish": {
+      "name": "Ziegenregen",
+      "desc": "Du wolltest viele Ziegen? Bitte sehr."
+    },
+    "waterPump": {
+      "name": "Sintflut",
+      "desc": "Wasserstrahlen, die alles zurückspülen."
+    },
+    "goldPurse": {
+      "name": "Schatzkammer",
+      "desc": "Mehr und schwerere Goldbeutel."
+    },
+    "thrillingTale": {
+      "name": "Tausendundeine Nacht",
+      "desc": "Eine Geschichte, bei der alle stehen bleiben."
+    }
+  },
+  "daily": {
+    "title": "Tagesauftrag",
+    "line": "Heute: {hero} · {mod}",
+    "start": "Tagesauftrag spielen",
+    "banner": "Tagesauftrag: {mod}. {desc}",
+    "mod": {
+      "horde": {
+        "name": "Horde",
+        "desc": "Viel mehr Gegner als sonst."
+      },
+      "tough": {
+        "name": "Dickhäuter",
+        "desc": "Gegner halten anderthalbmal so viel aus."
+      },
+      "swift": {
+        "name": "Eilmarsch",
+        "desc": "Gegner laufen schneller."
+      },
+      "fragile": {
+        "name": "Glaskinn",
+        "desc": "Du hast deutlich weniger Leben."
+      },
+      "famine": {
+        "name": "Hungersnot",
+        "desc": "Keine Brotzeit und keine Heilung."
+      }
+    },
+    "group": "Tagesauftrag: {mod}. {desc} Jeder spielt seinen eigenen Helden.",
+    "groupStart": "Mit einer Gruppe spielen"
+  },
+  "gm": {
+    "title": "Survivor",
+    "sub": "{hero}, Stufe {lvl}",
+    "time": "Zeit",
+    "soloHint": "Die Nacht endet als Niederlage und erscheint in der Auswertung.",
+    "groupHint": "Du verlässt den Raum, die anderen kämpfen weiter.",
+    "touch": {
+      "drag": {
+        "k": "Daumen ziehen",
+        "d": "Laufen"
+      },
+      "tap": {
+        "k": "Tippen",
+        "d": "Karte wählen"
+      }
+    },
+    "keys": {
+      "move": {
+        "k": "WASD / Pfeile",
+        "d": "Laufen, Waffen feuern selbst"
+      },
+      "card": {
+        "k": "1 – 4",
+        "d": "Karte wählen"
+      },
+      "pause": {
+        "k": "Esc / P",
+        "d": "Menü, Pause allein"
+      },
+      "sound": {
+        "k": "M",
+        "d": "Ton an/aus"
+      },
+      "music": {
+        "k": "N",
+        "d": "Musik an/aus"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Chat (Gruppe)"
+      }
+    }
+  }
+}

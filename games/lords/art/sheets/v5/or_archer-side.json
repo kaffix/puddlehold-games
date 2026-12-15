@@ -1,0 +1,224 @@
+{
+ "source": "HD3-lords-or_archer-side",
+ "scale": "1x = Spielpixel; 2x = nearest neighbor (ss 2). ax/ay = Fuss Mitte (ay = h-2)",
+ "colors": 86,
+ "edgeShare": 0.803,
+ "frames": [
+  {
+   "name": "or_archer_idle1",
+   "x": 6,
+   "y": 7,
+   "w": 56,
+   "h": 56,
+   "ax": 28,
+   "ay": 54
+  },
+  {
+   "name": "or_archer_idle2",
+   "x": 68,
+   "y": 6,
+   "w": 56,
+   "h": 57,
+   "ax": 28,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_idle3",
+   "x": 130,
+   "y": 6,
+   "w": 56,
+   "h": 57,
+   "ax": 28,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_idle4",
+   "x": 192,
+   "y": 6,
+   "w": 56,
+   "h": 57,
+   "ax": 28,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_walk1",
+   "x": 6,
+   "y": 70,
+   "w": 57,
+   "h": 58,
+   "ax": 29,
+   "ay": 56
+  },
+  {
+   "name": "or_archer_walk2",
+   "x": 69,
+   "y": 70,
+   "w": 57,
+   "h": 58,
+   "ax": 29,
+   "ay": 56
+  },
+  {
+   "name": "or_archer_walk3",
+   "x": 132,
+   "y": 70,
+   "w": 60,
+   "h": 58,
+   "ax": 30,
+   "ay": 56
+  },
+  {
+   "name": "or_archer_walk4",
+   "x": 198,
+   "y": 71,
+   "w": 59,
+   "h": 57,
+   "ax": 30,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_walk5",
+   "x": 263,
+   "y": 71,
+   "w": 59,
+   "h": 57,
+   "ax": 30,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_walk6",
+   "x": 328,
+   "y": 71,
+   "w": 59,
+   "h": 57,
+   "ax": 30,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_walk7",
+   "x": 393,
+   "y": 69,
+   "w": 60,
+   "h": 59,
+   "ax": 30,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_walk8",
+   "x": 459,
+   "y": 69,
+   "w": 60,
+   "h": 59,
+   "ax": 30,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_attack1",
+   "x": 6,
+   "y": 136,
+   "w": 58,
+   "h": 57,
+   "ax": 29,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_attack2",
+   "x": 70,
+   "y": 135,
+   "w": 72,
+   "h": 58,
+   "ax": 36,
+   "ay": 56
+  },
+  {
+   "name": "or_archer_attack3",
+   "x": 148,
+   "y": 136,
+   "w": 69,
+   "h": 57,
+   "ax": 35,
+   "ay": 55
+  },
+  {
+   "name": "or_archer_attack4",
+   "x": 223,
+   "y": 134,
+   "w": 68,
+   "h": 59,
+   "ax": 34,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_attack5",
+   "x": 297,
+   "y": 134,
+   "w": 72,
+   "h": 59,
+   "ax": 36,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_attack6",
+   "x": 375,
+   "y": 134,
+   "w": 60,
+   "h": 59,
+   "ax": 30,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_hit1",
+   "x": 6,
+   "y": 203,
+   "w": 66,
+   "h": 55,
+   "ax": 33,
+   "ay": 53
+  },
+  {
+   "name": "or_archer_hit2",
+   "x": 78,
+   "y": 199,
+   "w": 67,
+   "h": 59,
+   "ax": 34,
+   "ay": 57
+  },
+  {
+   "name": "or_archer_dead1",
+   "x": 151,
+   "y": 207,
+   "w": 68,
+   "h": 51,
+   "ax": 34,
+   "ay": 49
+  },
+  {
+   "name": "or_archer_dead2",
+   "x": 225,
+   "y": 215,
+   "w": 88,
+   "h": 43,
+   "ax": 44,
+   "ay": 41
+  },
+  {
+   "name": "or_archer_dead3",
+   "x": 319,
+   "y": 221,
+   "w": 112,
+   "h": 37,
+   "ax": 56,
+   "ay": 35
+  },
+  {
+   "name": "or_archer_dead4",
+   "x": 437,
+   "y": 220,
+   "w": 105,
+   "h": 38,
+   "ax": 53,
+   "ay": 36
+  }
+ ]
+}

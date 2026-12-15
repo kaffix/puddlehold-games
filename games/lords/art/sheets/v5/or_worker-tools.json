@@ -1,0 +1,170 @@
+﻿{
+    "source":  "HD3-lords-or_worker-tools",
+    "scale":  "1x = Spielpixel; 2x = nearest neighbor (ss 2). ax/ay = Fuss Mitte (ay = h-2)",
+    "colors":  85,
+    "edgeShare":  0.828,
+    "frames":  [
+                   {
+                       "name":  "or_worker_chop1",
+                       "x":  6,
+                       "y":  13,
+                       "w":  76,
+                       "h":  58,
+                       "ax":  38,
+                       "ay":  56
+                   },
+                   {
+                       "name":  "or_worker_chop2",
+                       "x":  88,
+                       "y":  12,
+                       "w":  71,
+                       "h":  59,
+                       "ax":  36,
+                       "ay":  57
+                   },
+                   {
+                       "name":  "or_worker_chop3",
+                       "x":  165,
+                       "y":  6,
+                       "w":  65,
+                       "h":  65,
+                       "ax":  33,
+                       "ay":  63
+                   },
+                   {
+                       "name":  "or_worker_chop4",
+                       "x":  236,
+                       "y":  16,
+                       "w":  75,
+                       "h":  55,
+                       "ax":  38,
+                       "ay":  53
+                   },
+                   {
+                       "name":  "or_worker_chop5",
+                       "x":  317,
+                       "y":  15,
+                       "w":  70,
+                       "h":  56,
+                       "ax":  35,
+                       "ay":  54
+                   },
+                   {
+                       "name":  "or_worker_chop6",
+                       "x":  393,
+                       "y":  14,
+                       "w":  78,
+                       "h":  57,
+                       "ax":  39,
+                       "ay":  55
+                   },
+                   {
+                       "name":  "or_worker_mine1",
+                       "x":  6,
+                       "y":  86,
+                       "w":  70,
+                       "h":  57,
+                       "ax":  35,
+                       "ay":  55
+                   },
+                   {
+                       "name":  "or_worker_mine2",
+                       "x":  82,
+                       "y":  79,
+                       "w":  70,
+                       "h":  64,
+                       "ax":  35,
+                       "ay":  62
+                   },
+                   {
+                       "name":  "or_worker_mine3",
+                       "x":  158,
+                       "y":  77,
+                       "w":  70,
+                       "h":  66,
+                       "ax":  35,
+                       "ay":  64
+                   },
+                   {
+                       "name":  "or_worker_mine4",
+                       "x":  234,
+                       "y":  89,
+                       "w":  75,
+                       "h":  54,
+                       "ax":  38,
+                       "ay":  52
+                   },
+                   {
+                       "name":  "or_worker_mine5",
+                       "x":  315,
+                       "y":  90,
+                       "w":  77,
+                       "h":  53,
+                       "ax":  39,
+                       "ay":  51
+                   },
+                   {
+                       "name":  "or_worker_mine6",
+                       "x":  398,
+                       "y":  85,
+                       "w":  73,
+                       "h":  58,
+                       "ax":  37,
+                       "ay":  56
+                   },
+                   {
+                       "name":  "or_worker_build1",
+                       "x":  6,
+                       "y":  156,
+                       "w":  74,
+                       "h":  60,
+                       "ax":  37,
+                       "ay":  58
+                   },
+                   {
+                       "name":  "or_worker_build2",
+                       "x":  86,
+                       "y":  150,
+                       "w":  63,
+                       "h":  66,
+                       "ax":  32,
+                       "ay":  64
+                   },
+                   {
+                       "name":  "or_worker_build3",
+                       "x":  155,
+                       "y":  149,
+                       "w":  65,
+                       "h":  67,
+                       "ax":  33,
+                       "ay":  65
+                   },
+                   {
+                       "name":  "or_worker_build4",
+                       "x":  226,
+                       "y":  159,
+                       "w":  77,
+                       "h":  57,
+                       "ax":  39,
+                       "ay":  55
+                   },
+                   {
+                       "name":  "or_worker_build5",
+                       "x":  309,
+                       "y":  161,
+                       "w":  82,
+                       "h":  55,
+                       "ax":  41,
+                       "ay":  53
+                   },
+                   {
+                       "name":  "or_worker_build6",
+                       "x":  397,
+                       "y":  158,
+                       "w":  77,
+                       "h":  58,
+                       "ax":  39,
+                       "ay":  56
+                   }
+               ]
+}

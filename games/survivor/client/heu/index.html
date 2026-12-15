@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Heuballen</title>
+  <meta name="description" content="Leg Heuballen auf den Heuboden. Volle Reihen und Spalten werden abgeholt, bis nichts mehr passt.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/heu/">
+  <meta property="og:title" content="Puddlehold: Heuballen">
+  <meta property="og:description" content="Leg Heuballen auf den Heuboden. Volle Reihen und Spalten werden abgeholt, bis nichts mehr passt.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-heu.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="heu.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="atmosphere"></div>
+  <div id="hurt-edge" aria-hidden="true"></div>
+  <div id="hud">
+    <div id="topbar">
+      <span class="tb"><img class="ico" src="sprites/mini_0.png" alt=""><b id="scoreNum">0</b></span>
+      <span class="tb"><span id="bestLbl"></span> <b id="bestNum">0</b></span>
+      <span class="tb streak hidden" id="streakBox"><span id="streakLbl"></span> <b id="streakNum">×2</b></span>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+  </div>
+  <div id="start" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="startTitle"></h2>
+      <p id="startSub" class="hsub"></p>
+      <div class="hscroll">
+        <div id="startArt" class="hart"></div>
+        <p id="startHow" class="hhow"></p>
+      </div>
+      <div class="hbtns"><button id="btnGo" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+  <div id="result" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="resTitle"></h2>
+      <p id="resRecord" class="hsub"></p>
+      <div class="hscroll">
+        <div id="resStats" class="hcard"></div>
+        <p id="resNote" class="hsub"></p>
+      </div>
+      <div class="hbtns">
+        <button id="btnAgain" class="phm-btn phm-big" type="button"></button>
+        <a id="btnHome" class="phm-btn phm-quiet" href="https://puddlehold.com/"></a>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="heu.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+ "_comment": "Second sheet: the five heroes with round medallion portraits. Boxes measured at 1/1.72 of the sheet size.",
+ "coord_scale": 1.72,
+ "default_size": 0.2,
+ "boxes": {
+  "karl_idle": [
+   60,
+   40,
+   320,
+   445
+  ],
+  "hildegard_idle": [
+   400,
+   60,
+   640,
+   445
+  ],
+  "robin_idle": [
+   690,
+   70,
+   980,
+   445
+  ],
+  "jeanne_idle": [
+   1010,
+   60,
+   1240,
+   445
+  ],
+  "nostradamus_idle": [
+   1300,
+   40,
+   1560,
+   445
+  ]
+ },
+ "rects": {
+  "portrait_karl": [
+   60,
+   560,
+   335,
+   845
+  ],
+  "portrait_hildegard": [
+   375,
+   560,
+   650,
+   845
+  ],
+  "portrait_robin": [
+   685,
+   560,
+   960,
+   845
+  ],
+  "portrait_jeanne": [
+   990,
+   560,
+   1265,
+   845
+  ],
+  "portrait_nostradamus": [
+   1295,
+   560,
+   1570,
+   845
+  ]
+ },
+ "meta": {
+  "portrait_karl": {
+   "size": [
+    224,
+    224
+   ],
+   "circle": true
+  },
+  "portrait_hildegard": {
+   "size": [
+    224,
+    224
+   ],
+   "circle": true
+  },
+  "portrait_robin": {
+   "size": [
+    224,
+    224
+   ],
+   "circle": true
+  },
+  "portrait_jeanne": {
+   "size": [
+    224,
+    224
+   ],
+   "circle": true
+  },
+  "portrait_nostradamus": {
+   "size": [
+    224,
+    224
+   ],
+   "circle": true
+  }
+ }
+}

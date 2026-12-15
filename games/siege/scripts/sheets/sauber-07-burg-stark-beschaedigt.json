@@ -1,0 +1,12 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 07-burg-stark-beschaedigt: frame name -> asset key.",
+ "map": {
+  "castle_ruined": "keep_ruin"
+ },
+ "anchor": {
+  "keep_ruin": [
+   0.5,
+   0.97
+  ]
+ }
+}

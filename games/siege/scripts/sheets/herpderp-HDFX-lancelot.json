@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-lancelot.",
+ "all": true,
+ "drop": [
+  "fx_creakClatter",
+  "fx_loadingStop",
+  "fx_rustGrease",
+  "fx_rustKick"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

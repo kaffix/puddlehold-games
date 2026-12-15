@@ -1,0 +1,7 @@
+# Game build output and dependencies (see scripts/build-game.sh)
+games/*/dist/
+node_modules/
+
+# Python bytecode from the sprite and icon scripts
+__pycache__/
+*.pyc

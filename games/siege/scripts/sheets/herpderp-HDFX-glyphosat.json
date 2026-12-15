@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-glyphosat.",
+ "all": true,
+ "drop": [
+  "fx_clearCutting",
+  "fx_corrosiveFog",
+  "fx_fertilizerBlast",
+  "fx_weedKiller"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

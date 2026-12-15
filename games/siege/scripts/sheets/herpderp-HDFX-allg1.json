@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-allg1.",
+ "all": true,
+ "drop": [
+  "fx_heal",
+  "fx_hit",
+  "fx_levelup",
+  "fx_teleport"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

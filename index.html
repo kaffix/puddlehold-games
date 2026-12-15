@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puddlehold – Mittelalter-Spiele im Browser</title>
+<meta name="title-de" content="Puddlehold – Mittelalter-Spiele im Browser">
+<meta name="title-en" content="Puddlehold – Medieval games in your browser">
+<meta name="description" content="Satirische Mittelalter-Spiele für Handy und PC: kostenlos im Browser, ohne Anmeldung. Gaul-Klau, Survivor, Siege Happens, Lande unter, Zaunwacht und mehr.">
+<link rel="canonical" href="https://puddlehold.com/">
+<meta name="theme-color" content="#241307">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Puddlehold">
+<meta property="og:url" content="https://puddlehold.com/">
+<meta property="og:title" content="Puddlehold – Mittelalter-Spiele im Browser">
+<meta property="og:description" content="Satirische Mittelalter-Spiele für Handy und PC, kostenlos im Browser und ohne Anmeldung.">
+<meta property="og:image" content="https://puddlehold.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="live.js" defer></script>
+<script src="chronik.js" defer></script>
+<script src="v6/preload.js" defer></script>
+<script src="offline.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 class="logo">PUDDLEHOLD</h1>
+    <div class="tag"><span class="de">Das Mittelalter, wie es wirklich war: matschig.</span><span class="en">The Middle Ages as they really were: muddy.</span></div>
+  </div>
+  <nav class="lang" aria-label="Sprache / Language">
+    <button type="button" data-l="de" aria-pressed="true">DE</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </nav>
+  <div class="live" id="live" hidden></div>
+</header>
+
+<section class="panel tithe">
+  <img loading="lazy" decoding="async" class="coin" src="assets/coins.png" width="61" height="38" alt="">
+  <div class="txt">
+    <h3><span class="de">Unterstütze Puddlehold</span><span class="en">Support Puddlehold</span></h3>
+    <p><span class="de">Die Hühner wollen Lohn, der Hofnarr will Met. Wenn dir die Spiele gefallen, wirf ein paar Münzen per PayPal in die Pfütze.</span><span class="en">The chickens want wages, the jester wants mead. If you enjoy the games, toss a few coins into the puddle via PayPal.</span></p>
+    <p class="fine"><span class="de">Freiwillig und ohne Gegenleistung. Die Spiele bleiben kostenlos. <a href="datenschutz.html#paypal">Datenschutz</a></span><span class="en">Voluntary, nothing in return. The games stay free. <a href="datenschutz.html#paypal-en">Privacy</a></span></p>
+  </div>
+  <a class="btn" href="https://paypal.me/puddlehold" rel="noopener" target="_blank"><span class="de">Münzen werfen</span><span class="en">Toss coins</span> <small>(PayPal)</small></a>
+</section>
+
+<main class="shelves">
+<section class="shelf" id="games">
+  <div class="shelf-head"><h2 class="ink"><span class="de">Alle Spiele</span><span class="en">All games</span></h2><p><span class="de">Die meistgespielten zuerst.</span><span class="en">Most played first.</span></p></div>
+  <!-- Order = most played over the last 30 days (19.11.2026). live.js sorts by the Chronik play
+       counter once it has enough plays; until then this order stands (Chronik matches 11/2026). -->
+  <div class="tiles"><a class="panel tile" href="/survivor/" data-play="survivor">
+    <img src="assets/tile-survivor.webp" width="300" height="300" alt="Szene aus dem Spiel: der Kuschelbär mitten in einer Horde aus Ratten, Bauern und Raubrittern" loading="lazy">
+    <span class="name ink">Survivor</span>
+    <span class="genre"><span class="de">Horden-Überleben</span><span class="en">Horde survival</span></span>
+    <span class="txt"><span class="de">Überlebt die Nacht gegen Hunderte Bauern, Gänse und Raubritter, bis der Morgen graut.</span><span class="en">Survive the night against hundreds of peasants, geese and robber knights until dawn.</span></span>
+    <span class="players"><span class="de">Bis zu 8 zusammen oder allein</span><span class="en">Up to 8 together or solo</span></span>
+    <span class="now" data-game="survivor" hidden></span>
+  </a><a class="panel tile" href="/zaun/" data-play="zaun">
+    <img src="assets/tile-zaun.webp" width="390" height="390" alt="Szene aus dem Spiel: Zäune lenken drei Raubritter über den Feldweg, an den Zäunen stehen Bogenschütze, Mönch, Barde, Giftmischer und Landsknecht auf Holzpodesten" loading="lazy">
+    <span class="name ink"><span class="de">Zaunwacht</span><span class="en">Fence Watch</span></span>
+    <span class="genre"><span class="de">Turmverteidigung</span><span class="en">Tower defense</span></span>
+    <span class="txt"><span class="de">Bau Zäune zum Irrgarten, stell Wachen an den Weg und wähl nach jeder Welle eine Karte. 15 Wellen auf 4 Schlachtfeldern.</span><span class="en">Build fences into a maze, post guards along the path and pick a card after every wave. 15 waves on 4 battlefields.</span></span>
+    <span class="players"><span class="de">Allein, klassisch auch 1 gegen 1</span><span class="en">Solo, classic also 1 vs 1</span></span>
+  </a><a class="panel tile" href="/lords/" data-play="lords">
+    <img src="assets/tile-lords.webp" width="400" height="400" alt="Szene aus dem Spiel: Burg, Kaserne und Werkstatt, davor kämpfen zwei Armeen mit Katapult" loading="lazy">
+    <span class="name ink">Lords of the Puddle</span>
+    <span class="genre"><span class="de">Echtzeitstrategie</span><span class="en">Real-time strategy</span></span>
+    <span class="txt"><span class="de">Bau dein Lehen auf, heb Landsknechte aus und erobere die Pfütze.</span><span class="en">Build your fief, raise mercenaries and conquer the puddle.</span></span>
+    <span class="players"><span class="de">Allein oder gegen Freunde</span><span class="en">Solo or against friends</span></span>
+    <span class="now" data-game="lords" hidden></span>
+  </a><a class="panel tile" href="/siege/" data-play="siege">
+    <img src="assets/tile-siege.webp" width="400" height="400" alt="Szene aus dem Spiel: vier Helden verteidigen das Burgtor gegen Bauern, Mönche und Raubritter" loading="lazy">
+    <span class="name ink">Siege Happens</span>
+    <span class="genre"><span class="de">Helden-Verteidigung</span><span class="en">Hero defense</span></span>
+    <span class="txt"><span class="de">Helden verteidigen gemeinsam die Burg gegen Wellen aus Gänsen, Hühnern und Raubrittern.</span><span class="en">Heroes defend the castle together against waves of geese, chickens and robber knights.</span></span>
+    <span class="players"><span class="de">Koop bis zu 8 oder allein</span><span class="en">Co-op up to 8 or solo</span></span>
+    <span class="now" data-game="siege" hidden></span>
+  </a><a class="panel tile" href="/moba/" data-play="moba">
+    <img src="assets/tile-moba.webp" width="400" height="400" alt="Szene aus dem Spiel: Türme an der mittleren Lane, Creep-Wellen prallen am Fluss aufeinander, im Wald ein Schwarzmarkt" loading="lazy">
+    <span class="name ink">Schlammschlacht</span>
+    <span class="genre"><span class="de">Team-Kampf 4 gegen 4</span><span class="en">4 vs 4 team battle</span></span>
+    <span class="txt"><span class="de">Burg Mumpitz gegen Burg Morast auf drei Lanes. Letzter Schlag, Türme stürzen, Burg schleifen.</span><span class="en">Castle Mumpitz against Castle Morast on three lanes. Last hits, topple towers, raze the castle.</span></span>
+    <span class="players"><span class="de">4 gegen 4, freie Plätze spielen Bots</span><span class="en">4 vs 4, bots fill empty seats</span></span>
+    <span class="now" data-game="dotp" hidden></span>
+  </a><a class="panel tile" href="/gaul/" data-play="gaul">
+    <img src="assets/tile-gaul.webp" width="390" height="390" alt="Szene aus dem Spiel: Robin reitet durch die Altstadt, daneben stehen Pferde" loading="lazy">
+    <span class="name ink">Gaul-Klau</span>
+    <span class="genre"><span class="de">Pferdediebe, offene Welt</span><span class="en">Horse thieves, open world</span></span>
+    <span class="txt"><span class="de">Klau Gäule, Kutschen und Ochsenkarren, häng die Wache ab und mach dir in drei Ländern einen Namen als Pferdedieb.</span><span class="en">Steal horses, coaches and ox carts, shake off the watch and make a name as a horse thief in three lands.</span></span>
+    <span class="players"><span class="de">Allein oder bis zu 8 in einer Stadt</span><span class="en">Solo or up to 8 in one town</span></span>
+    <span class="now" data-game="gaul" hidden></span>
+  </a><a class="panel tile" href="/landeunter/" data-play="landeunter">
+    <img src="assets/tile-landeunter.webp" width="400" height="400" alt="Szene aus dem Spiel: ein Geselle kämpft auf einem Feldweg in den Matschauen gegen Ratten, ringsum Bauern mit Mistgabeln" loading="lazy">
+    <span class="name ink">Lande unter</span>
+    <span class="genre"><span class="de">Hack &amp; Slay-Rollenspiel</span><span class="en">Hack &amp; slay RPG</span></span>
+    <span class="txt"><span class="de">Zieh als Geselle durch eine offene Welt, entscheide, wer das Wasser bekommt, und hol Burg Mumpitz zurück.</span><span class="en">Roam an open world as a journeyman, decide who gets the water and take back Castle Mumpitz.</span></span>
+    <span class="players"><span class="de">Allein oder bis zu 4 im Koop, für den PC gemacht</span><span class="en">Solo or up to 4 in co-op, made for PC</span></span>
+    <span class="now" data-game="raid" hidden></span>
+  </a><a class="panel tile" href="/brunnen/" data-play="brunnen">
+    <img src="assets/tile-brunnen.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Bauer gräbt unter dem Dorfbrunnen einen Schacht durch Erde voller Kupfererz und Kristalle" loading="lazy">
+    <span class="name ink"><span class="de">Brunnengräber</span><span class="en">Well Digger</span></span>
+    <span class="genre"><span class="de">Graben und Aufrüsten</span><span class="en">Dig and upgrade</span></span>
+    <span class="txt"><span class="de">Grab den Dorfbrunnen bis zur Wasserader, sammle Erz und Kristalle und kauf bessere Hacken.</span><span class="en">Dig the village well down to the water vein, collect ore and crystals and buy better pickaxes.</span></span>
+    <span class="players"><span class="de">Allein, in kurzen Schichten</span><span class="en">Solo, in short shifts</span></span>
+  </a><a class="panel tile" href="/kegeln/" data-play="kegeln">
+    <img src="assets/tile-kegeln.webp" width="390" height="390" alt="Szene aus dem Spiel: Matschkugeln fliegen durch Reihen von Holzkegeln mit Zahlen, in der Mitte der Kegelkönig mit Krone" loading="lazy">
+    <span class="name ink"><span class="de">Matschkegeln</span><span class="en">Mud Pins</span></span>
+    <span class="genre"><span class="de">Kugelwurf-Roguelite</span><span class="en">Ball-bounce roguelite</span></span>
+    <span class="txt"><span class="de">Ziel, lass los, und eine Salve Matschkugeln prallt durch die Kegel. Alle fünf Runden ein Extra, alle zehn der Kegelkönig.</span><span class="en">Aim, let go, and a volley of mud balls bounces through the pins. A perk every five rounds, the Pin King every ten.</span></span>
+    <span class="players"><span class="de">Allein, bis die Kegel dich überrollen</span><span class="en">Solo, until the pins roll over you</span></span>
+  </a><a class="panel tile" href="/hof/" data-play="hof">
+    <img src="assets/tile-hof.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Feld voller Eier, Brote, Bretter und Äpfel zwischen Hühnerstall, Kornfeld, Hackklotz und Apfelbaum" loading="lazy">
+    <span class="name ink"><span class="de">Hofgeschichte</span><span class="en">Farm Story</span></span>
+    <span class="genre"><span class="de">Verschmelzen und Aufbau</span><span class="en">Merge and build</span></span>
+    <span class="txt"><span class="de">Zieh Gleiches aufeinander, erfülle die Wünsche der Leute und bau den verwilderten Hof wieder auf.</span><span class="en">Merge alike things, fill people's orders and rebuild the overgrown farm.</span></span>
+    <span class="players"><span class="de">Allein, die Kraft füllt sich auch, wenn du weg bist</span><span class="en">Solo, strength refills while you are away</span></span>
+  </a><a class="panel tile" href="/stau/" data-play="stau">
+    <img src="assets/tile-stau.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Marktplatz voller Gänse, Schweine, Schafe, Bauern und Ochsenkarren, jeder mit einem Pfeil" loading="lazy">
+    <span class="name ink"><span class="de">Marktstau</span><span class="en">Market Jam</span></span>
+    <span class="genre"><span class="de">Stau-Rätsel</span><span class="en">Jam puzzle</span></span>
+    <span class="txt"><span class="de">Der Markt ist verstopft. Schick Tiere und Ochsenkarren in Pfeilrichtung hinaus, ohne Gedränge.</span><span class="en">The market is jammed. Send animals and ox carts out the way they face, without a crush.</span></span>
+    <span class="players"><span class="de">Allein, Level für Level</span><span class="en">Solo, level by level</span></span>
+  </a><a class="panel tile" href="/sort/" data-play="sort">
+    <img src="assets/tile-sort.webp" width="390" height="390" alt="Szene aus dem Spiel: zwei Reihen Ställe mit Hühnern, Gänsen, Kühen, Schweinen und Ratten, manche unter Heu versteckt" loading="lazy">
+    <span class="name ink"><span class="de">Sortierstall</span><span class="en">Barn Sort</span></span>
+    <span class="genre"><span class="de">Sortieren</span><span class="en">Sorting puzzle</span></span>
+    <span class="txt"><span class="de">Bring Ordnung in den Stall: Am Ende stehen in jedem Stall vier gleiche Tiere.</span><span class="en">Tidy up the barn: in the end every pen holds four animals of one kind.</span></span>
+    <span class="players"><span class="de">Allein, Level für Level</span><span class="en">Solo, level by level</span></span>
+  </a><a class="panel tile" href="/heu/" data-play="heu">
+    <img src="assets/tile-heu.webp" width="390" height="390" alt="Szene aus dem Spiel: bunte Heuballen auf einem Heuboden aus Brettern, darunter ein Strohlager mit dem nächsten Ballen" loading="lazy">
+    <span class="name ink"><span class="de">Heuballen</span><span class="en">Hay Bales</span></span>
+    <span class="genre"><span class="de">Blockpuzzle</span><span class="en">Block puzzle</span></span>
+    <span class="txt"><span class="de">Leg Heuballen auf den Heuboden. Volle Reihen und Spalten werden abgeholt, bis nichts mehr passt.</span><span class="en">Stack hay bales on the loft. Full rows and columns are carted off, until nothing fits.</span></span>
+    <span class="players"><span class="de">Allein, Runden so lang, wie du Platz findest</span><span class="en">Solo, a round lasts as long as you find room</span></span>
+  </a><a class="panel tile" href="/stall/" data-play="stall">
+    <img src="assets/tile-stall.webp" width="390" height="390" alt="Szene aus dem Spiel: im Stall stapeln sich Ochse, Kuh, Gänse und ein Küken neben einem Planwagen" loading="lazy">
+    <span class="name ink"><span class="de">Stall-Merge</span><span class="en">Barn Merge</span></span>
+    <span class="genre"><span class="de">Fallen und Verschmelzen</span><span class="en">Drop and merge</span></span>
+    <span class="txt"><span class="de">Lass Tiere in den Stall fallen. Zwei gleiche werden eins, vom Küken bis zum Stalltroll.</span><span class="en">Drop animals into the barn. Two alike become one, from chick to barn troll.</span></span>
+    <span class="players"><span class="de">Allein, bis der Stall überläuft</span><span class="en">Solo, until the barn overflows</span></span>
+  </a><a class="panel tile" href="/village/" data-play="village">
+    <img src="assets/tile-village.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Dorf mit Burg, Markt, Rübenfeld und Bergwerk, dazwischen Dorfleute" loading="lazy">
+    <span class="name ink"><span class="de">Idle-Dorf</span><span class="en">Idle Village</span></span>
+    <span class="genre"><span class="de">Aufbau</span><span class="en">Idle builder</span></span>
+    <span class="txt"><span class="de">Bau dein Dorf vom Rübenfeld bis zur Burg aus. Die Speicher füllen sich auch, wenn du weg bist.</span><span class="en">Grow your village from a turnip field to a castle. The stores keep filling while you are away.</span></span>
+    <span class="players"><span class="de">Allein, kurz reinschauen reicht</span><span class="en">Solo, a quick visit is enough</span></span>
+  </a><a class="panel tile" href="/rumpel/" data-play="rumpel">
+    <img src="assets/tile-rumpel.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Rucksack voller Krempel, darunter kämpft ein Bauer gegen eine Königin" loading="lazy">
+    <span class="name ink"><span class="de">Rucksack-Rumpel</span><span class="en">Backpack Rumble</span></span>
+    <span class="genre"><span class="de">Auto-Kampf</span><span class="en">Auto battler</span></span>
+    <span class="txt"><span class="de">Kauf Krempel, pack ihn klug in den Rucksack und lass ihn von allein kämpfen.</span><span class="en">Buy junk, pack your backpack wisely and let it fight on its own.</span></span>
+    <span class="players"><span class="de">Allein gegen Bots und geteilte Rucksäcke</span><span class="en">Solo against bots and shared backpacks</span></span>
+  </a><a class="panel tile" href="/angeln/" data-play="angeln">
+    <img src="assets/tile-angeln.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Bauer mit Angel steht vor einer Pfütze, daneben eine Gans" loading="lazy">
+    <span class="name ink"><span class="de">Angelpfütze</span><span class="en">Puddle Angler</span></span>
+    <span class="genre"><span class="de">Angeln</span><span class="en">Fishing</span></span>
+    <span class="txt"><span class="de">Fisch Karpfen, Stiefel und Seltsameres aus drei Pfützen und füll dein Fangbuch.</span><span class="en">Fish carp, boots and stranger things out of three puddles and fill your catch book.</span></span>
+    <span class="players"><span class="de">Allein, jeden Tag ein neuer Tagesfang</span><span class="en">Solo, a new catch of the day every day</span></span>
+  </a><a class="panel tile" href="/haufen/" data-play="haufen">
+    <img src="assets/tile-haufen.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Bauernhaufen läuft auf zwei Tore mit Plus- und Mal-Zahlen zu" loading="lazy">
+    <span class="name ink"><span class="de">Bauernhaufen</span><span class="en">Peasant Mob</span></span>
+    <span class="genre"><span class="de">Haufen-Lauf</span><span class="en">Mob runner</span></span>
+    <span class="txt"><span class="de">Lenk deinen Haufen durch die richtigen Tore, wachs über dich hinaus und stürm die Burg.</span><span class="en">Steer your mob through the right gates, grow beyond yourself and storm the castle.</span></span>
+    <span class="players"><span class="de">Allein, ein Daumen reicht</span><span class="en">Solo, one thumb is enough</span></span>
+  </a><a class="panel tile" href="/gulp/" data-play="gulp">
+    <img src="assets/tile-gulp.webp" width="390" height="390" alt="Szene aus dem Spiel: eine Pfütze mit Gesicht wandert durch ein Dorf und schluckt Hühner und Fässer" loading="lazy">
+    <span class="name ink"><span class="de">Pfützenschlucker</span><span class="en">Puddle Gulp</span></span>
+    <span class="genre"><span class="de">Schlucken</span><span class="en">Gulping</span></span>
+    <span class="txt"><span class="de">Deine Pfütze schluckt Hühner, Fässer und am Ende ganze Häuser. Wer ist nach zwei Minuten die größte?</span><span class="en">Your puddle swallows chickens, barrels and finally whole houses. Who is biggest after two minutes?</span></span>
+    <span class="players"><span class="de">Online mit anderen oder allein gegen Bots</span><span class="en">Online with others or solo against bots</span></span>
+  </a><a class="panel tile" href="/stack/" data-play="stack">
+    <img src="assets/tile-stack.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Turm aus Steinblöcken zwischen einem Bauern und einem Schwein" loading="lazy">
+    <span class="name ink"><span class="de">Turmstapler</span><span class="en">Tower Stacker</span></span>
+    <span class="genre"><span class="de">Stapeln</span><span class="en">Stacking</span></span>
+    <span class="txt"><span class="de">Tippen, und der Kran lässt los: stapel den Burgturm so hoch, wie er hält.</span><span class="en">Tap and the crane lets go: stack the castle tower as high as it holds.</span></span>
+    <span class="players"><span class="de">Allein, ein Tippen pro Stockwerk</span><span class="en">Solo, one tap per floor</span></span>
+  </a><a class="panel tile" href="/hops/" data-play="hops">
+    <img src="assets/tile-hops.webp" width="390" height="390" alt="Szene aus dem Spiel: ein Bauer springt über Pfützen, dahinter Bäume und Hügel" loading="lazy">
+    <span class="name ink"><span class="de">Pfützenhüpfer</span><span class="en">Puddle Hopper</span></span>
+    <span class="genre"><span class="de">Geschick</span><span class="en">Skill</span></span>
+    <span class="txt"><span class="de">Halten, zielen, loslassen: hüpf von Pfütze zu Pfütze, bevor die Zeit abläuft.</span><span class="en">Hold, aim, release: hop from puddle to puddle before time runs out.</span></span>
+    <span class="players"><span class="de">Allein, Runden von 45 Sekunden</span><span class="en">Solo, 45-second rounds</span></span>
+  </a></div>
+</section>
+<section class="panel world">
+  <div class="faces">
+    <img loading="lazy" decoding="async" src="assets/portrait-jeanne.png" alt="Jeanne"><img loading="lazy" decoding="async" src="assets/portrait-robin.png" alt="Robin"><img loading="lazy" decoding="async" src="assets/portrait-papst.png" alt="Papst"><img loading="lazy" decoding="async" src="assets/portrait-karl.png" alt="Karl"><img loading="lazy" decoding="async" src="assets/portrait-nostradamus.png" alt="Nostradamus"><img loading="lazy" decoding="async" src="assets/portrait-kuschelbaer.png" alt="Kuschelbär">
+  </div>
+  <div class="txt">
+    <h3><span class="de">Viele Spiele, eine Pfütze</span><span class="en">Many games, one puddle</span></h3>
+    <p><span class="de">Dasselbe Matsch-Mittelalter, dieselben Helden, Hühner und Halunken. Puddlehold ist ein Hobby und kein Geschäft, deshalb gilt hier:</span><span class="en">The same muddy Middle Ages, the same heroes, chickens and scoundrels. Puddlehold is a hobby, not a business, so here's the deal:</span></p>
+    <ul class="promises">
+      <li><b><span class="de">Alles kostenlos.</span><span class="en">Everything is free.</span></b> <span class="more"><span class="de">Jedes Spiel, jede Figur, jede Welle. Für immer. Der Kämmerer hat geweint, aber der hat hier nichts zu melden.</span><span class="en">Every game, every hero, every wave. Forever. The treasurer cried, but he has no say here.</span></span></li>
+      <li><b><span class="de">Keine In-App-Käufe.</span><span class="en">No in-app purchases.</span></b> <span class="more"><span class="de">Keine Edelsteine, keine Glückstruhen, kein „Nur heute: 3 Leben für 4,99 €“. Leben gibt es hier gratis, Matsch auch.</span><span class="en">No gems, no loot chests, no “Today only: 3 lives for €4.99”. Lives are free here, and so is the mud.</span></span></li>
+      <li><b><span class="de">Keine Werbung.</span><span class="en">No ads.</span></b> <span class="more"><span class="de">Kein Video vor dem Neustart, kein Banner überm Burgtor. Der einzige Marktschreier ist das Huhn, und das schreit umsonst.</span><span class="en">No video before the restart, no banner over the castle gate. The only town crier is the chicken, and it shouts for free.</span></span></li>
+      <li><b><span class="de">Kein Zwang.</span><span class="en">No strings.</span></b> <span class="more"><span class="de">Kein Konto nötig, keine Anmeldung, keine Erinnerungen, die dich zurück in die Pfütze quengeln. Komm, wann du willst, geh, wann du willst.</span><span class="en">No account needed, no sign-up, no reminders nagging you back into the puddle. Come when you like, leave when you like.</span></span></li>
+      <li><b><span class="de">Kein Schnüffeln.</span><span class="en">No snooping.</span></b> <span class="more"><span class="de">Keine Tracking-Cookies. Wir zählen nur anonym, welches Spiel gespielt wird, damit die beliebtesten oben stehen.</span><span class="en">No tracking cookies. We only count anonymously which game gets played, so the favourites come first.</span></span></li>
+      <li><b><span class="de">Nichts zu installieren.</span><span class="en">Nothing to install.</span></b> <span class="more"><span class="de">Läuft im Browser auf Handy und PC. Wer mag, speichert Spiele im Menü für unterwegs ohne Netz.</span><span class="en">Runs in the browser on phone and PC. If you like, save games from the menu for trips without a signal.</span></span></li>
+    </ul>
+    <p class="fine"><span class="de">Und die Münzen oben? Reine Freiwilligkeit. Wer nichts wirft, spielt genauso weiter, und das Huhn ist nicht nachtragend.</span><span class="en">And the coins up top? Purely voluntary. Toss nothing and you play on just the same. The chicken holds no grudges.</span></p>
+  </div>
+</section>
+</main>
+
+</div>
+
+<div class="meadow" aria-hidden="true">
+  <div class="puddle"></div>
+  <div class="chest"></div>
+  <div class="sign"></div>
+</div>
+
+<footer>
+  <a href="impressum.html"><span class="de">Impressum</span><span class="en">Imprint</span></a>
+  <a href="datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
+  <a href="chatregeln.html"><span class="de">Chat-Regeln</span><span class="en">Chat rules</span></a>
+  <a href="credits.html">Credits</a>
+  <span>© 2026 Puddlehold</span>
+</footer>
+<script src="scene.js" defer></script>
+</body>
+</html>

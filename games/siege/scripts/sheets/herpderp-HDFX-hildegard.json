@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-hildegard.",
+ "all": true,
+ "drop": [
+  "fx_chamomileAura",
+  "fx_herbHeal",
+  "fx_nettleField",
+  "fx_revelation"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

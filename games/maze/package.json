@@ -1,0 +1,36 @@
+{
+  "name": "maze",
+  "version": "11.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 8765",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:app": "tsc --noEmit && vite build --mode app",
+    "cap:sync": "npm run build:app && cap sync android",
+    "android:assets": "node scripts/make-android-assets.mjs",
+    "check:sprites": "vitest run src/render/sprites.test.ts",
+    "check:legal": "node scripts/check-legal.mjs",
+    "gen:licenses": "node scripts/gen-licenses.mjs",
+    "lobby:import": "node scripts/import-lobby.mjs ../..",
+    "hud:import": "node scripts/import-hud.mjs ../.."
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.3",
+    "phaser": "4.2.1",
+    "trystero": "0.26.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3",
+    "@types/node": "^26.6.5",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}

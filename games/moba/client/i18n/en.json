@@ -1,0 +1,920 @@
+{
+  "menu": {
+    "allGames": "← All games",
+    "logo": "Schlammschlacht",
+    "subtitle": "A Puddlehold game",
+    "tagline": "Four against four on three roads. Tear down their castle before they tear down yours.",
+    "name": "Your name",
+    "team": "Side",
+    "teamAny": "Any",
+    "difficulty": "Bots",
+    "join": "Join",
+    "defaultName": "Knight",
+    "p2pConnecting": "Connecting …",
+    "privacy": "Privacy",
+    "loading": "Loading artwork …",
+    "imprint": "Imprint",
+    "chatRules": "Chat rules",
+    "nameHint": "After a top-ten match we ask whether, and under which name (3–10 characters), it goes on the public leaderboard. Please no real name.",
+    "pcBest": "Playable on a phone, best on a PC with mouse and keyboard."
+  },
+  "team": {
+    "0": "Mumpitz",
+    "1": "Morast"
+  },
+  "select": {
+    "pick": "Pick a hero to see their abilities here.",
+    "title": "Choose your hero",
+    "back": "‹ Back",
+    "start": "Let’s go"
+  },
+  "lobby": {
+    "title": "Waiting room",
+    "bot": "Bot",
+    "pick": "Pick a hero (a bot playing it swaps with you):",
+    "switch": "Switch side",
+    "bots": "Bots",
+    "start": "Let’s go",
+    "wait": "Waiting for the host …",
+    "chatHint": "Message everyone …",
+    "chatEmpty": "No messages yet.",
+    "open": "Open games",
+    "openHint": "Click a game to join. A lock asks for the password.",
+    "none": "No open games right now. Start one on the right, others see it right away.",
+    "noList": "The list is not available right now. Just start a game and share the invite link.",
+    "new": "New game",
+    "gameName": "Game name",
+    "reroll": "Roll a new name",
+    "password": "Password (optional)",
+    "pwPlaceholder": "empty = open to everyone",
+    "pwHint": "With a password your game is private: it is listed with a lock, and only people who know the password can join.",
+    "create": "Start game",
+    "solo": "Play alone",
+    "players": "Players",
+    "lobby": "Camp",
+    "running": "Running",
+    "full": "full",
+    "join": "Join",
+    "pwAsk": "Password",
+    "online": "{n} players in Puddlehold right now",
+    "status": "Status"
+  },
+  "hud": {
+    "kda": "K/D/A",
+    "lhdn": "LH/DN",
+    "chickenBuff": "Chicken blessing",
+    "shop": "Shop (B)",
+    "lvl": "Level",
+    "dmg": "Damage",
+    "armor": "Armor",
+    "as": "Atk/s",
+    "respawn": "You fell. Respawn in {s} s …",
+    "goldShort": "gold",
+    "room": "Game",
+    "roomSolo": "Solo",
+    "roomCopy": "Click to copy the invite link",
+    "musicOn": "Music on",
+    "musicOff": "Music off",
+    "lockOn": "Keep the mouse in the game window",
+    "lockOff": "Release the mouse (Esc)",
+    "chatEmpty": "No messages yet.",
+    "chatAll": "All",
+    "learn": "Learn ability (Shift+{k})",
+    "skillPt": "1 skill point",
+    "skillPts": "{n} skill points",
+    "skillHow": "Shift+{k} or click the green +",
+    "skillAuto": "auto-learned in {s} s",
+    "center": "Hero",
+    "stop": "Stop",
+    "amove": "Attack",
+    "hidden": "Hidden"
+  },
+  "shop": {
+    "title": "Shop",
+    "basics": "Basics",
+    "gear": "Gear",
+    "hint": "Click: buy · Shift+click: 5 consumables · Right click in the inventory or “Sell”: sell.",
+    "tooFar": "Too far: the shop is at your castle (black market goods only in the woods).",
+    "atMarket": "Black market: everything is sold here, the pricey pieces too.",
+    "marketOnly": "black market in the woods only",
+    "sellHint": "With the shop open: right click or “Sell” for 50 %",
+    "useHint": "Click or key {n}: use",
+    "sell": "Sell",
+    "sellWhere": "Selling only works at the open shop.",
+    "sellPick": "Pick an item in the inventory: it sells for 50 %."
+  },
+  "end": {
+    "again": "Main menu",
+    "victory": "Victory!",
+    "defeat": "Defeat",
+    "victoryText": "The enemy castle lies in ruins. {side} celebrates after {time} minutes.",
+    "defeatText": "Your castle has fallen. After {time} minutes it is time to lick your wounds.",
+    "player": "Player",
+    "hero": "Hero",
+    "record": "New record! Place {r} in the high score list.",
+    "enter": "Enter",
+    "nickHint": "Nickname, 3–10 characters. No real name: the entry is public on puddlehold.com.",
+    "nickBad": "Nickname invalid or not allowed.",
+    "nickExpired": "Too late, the place has been taken.",
+    "nickNetwork": "The chronicle cannot be reached right now.",
+    "top": "High scores",
+    "kills": "kills",
+    "win": "Win",
+    "loss": "Loss",
+    "recordSaved": "Place {r} in the high score list, entered as {name}!"
+  },
+  "err": {
+    "noTarget": "No target near the mouse pointer.",
+    "tooFar": "The shop is at the castle.",
+    "gold": "Not enough gold.",
+    "full": "Inventory full.",
+    "roomFull": "The room is full (8 players).",
+    "room": "Invalid room.",
+    "connect": "No connection to the game. Please try again later.",
+    "noServer": "Server unreachable: single player only.",
+    "disconnected": "Connection to the server lost.",
+    "crash": "The room was closed because of an error.",
+    "hostLeft": "The host left the game.",
+    "teamFull": "No free seat on the other side.",
+    "heroTaken": "Someone already plays this hero.",
+    "notLearned": "Not learned yet (Shift+key or +).",
+    "market": "Only sold at the black market in the woods.",
+    "tpCancel": "Teleport cancelled.",
+    "silenced": "Silenced: no abilities right now.",
+    "wrongPassword": "Wrong password.",
+    "version": "Your version differs from the host's. Reload the page; if that does not help, the host has to reload.",
+    "gameGone": "That game is gone.",
+    "hostCut": "The connection to the room broke off; the others play on with the new host."
+  },
+  "msg": {
+    "start": "The battle begins! The first soldiers march in 15 s.",
+    "joined": "{name} fights for {side}.",
+    "left": "{name} ran off. A bot takes over.",
+    "firstBlood": "First blood! {name} ({side}) opens the hunt.",
+    "streak3": "{name} is on a rampage! (3)",
+    "streak4": "{name} is unstoppable! (4)",
+    "streak5": "{name} is raging! (5)",
+    "streak6": "{name} is a force of nature! (6)",
+    "streak7": "{name} is practically immortal! (7)",
+    "streak8": "{name} is BEYOND GOOD AND EVIL! (8+)",
+    "streakEnded": "The streak of {name} is over.",
+    "aegis": "{name} ({side}) now carries the letter of indulgence: one sin will be forgiven.",
+    "aegisUsed": "{name} dies, but the letter of indulgence saves the soul. Back to life!",
+    "trollGold": "{name} ({side}) slays the cave troll!",
+    "trollAwake": "The cave troll woke up on the river bank.",
+    "chickenAwake": "The giant battle chicken scratches in the river.",
+    "chickenDown": "{side} beats the battle chicken: chicken blessing ×{n}!",
+    "rune": "A puddle flask floats in the river.",
+    "rune_haste": "{name} drinks the flask of haste.",
+    "rune_double": "{name} drinks the flask of double damage.",
+    "rune_invis": "{name} drinks the flask of invisibility.",
+    "rune_regen": "{name} opens the spring flask: a healing spring bubbles there for the team for a moment.",
+    "towerDown": "A tower of {side} on the {lane|lane} has fallen!",
+    "barracksDown": "The barracks of {side} on the {lane|lane} is destroyed: elite soldiers march there now!",
+    "blessed": "Camp cleared: {bless|bless}!",
+    "welcomeSingle": "Welcome! You fight with three bots against four bots.",
+    "welcomeMulti": "Joined game “{room}”. Enter opens the chat (Shift+Enter: to all).",
+    "helpHint": "H shows the controls. Shift+Q/W/E/R learns abilities, Tab shows the scoreboard.",
+    "p2pHost": "You host “{room}”. Keep this tab open or the game ends for everyone.",
+    "soundHint": "M toggles sound, N the music. Volume in the pause menu (Esc).",
+    "soundOn": "Sound on.",
+    "soundOff": "Sound off (M turns it back on).",
+    "musicOn": "Music on.",
+    "musicOff": "Music off (N turns it back on).",
+    "pickTarget": "Pick a target: left click casts, right click or Esc cancels.",
+    "mouseLocked": "The mouse now stays in the game window. Esc or ⌖ releases it.",
+    "mouseFree": "Mouse released.",
+    "mouseLockFailed": "The browser does not allow locking the mouse right now.",
+    "skillPoint": "Level {l}! New skill point: Shift+Q/W/E/R or the green + on an ability.",
+    "hostMigrating": "The host left. Handing the game over …",
+    "hostMigrated": "Back in: another player is the host now.",
+    "hostMigratedYou": "Back in: you are the host now.",
+    "nameRefused": "That game name is not allowed. Your game is now called “{room}”.",
+    "nameChanged": "The game is now called “{name}”.",
+    "roomCopied": "Invite link for “{room}” copied.",
+    "lateHero": "Your hero is taken already. You take over {name} from a bot.",
+    "wish0": "{name} wishes for fire from the sky!",
+    "wish1": "{name} wishes everyone a speedy recovery!",
+    "wish2": "{name} wishes to be unbreakable and draws every eye!",
+    "pickTargetTouch": "Tap the target. Tap the ability again to cancel.",
+    "amove": "Attack-move: left click the spot, Esc cancels.",
+    "amoveTouch": "Attack-move: tap the spot on the map."
+  },
+  "help": {
+    "title": "Controls",
+    "move": {
+      "k": "Left/Right click",
+      "d": "Move or attack enemies"
+    },
+    "attack": {
+      "k": "Click an enemy",
+      "d": "Attack; landing the last hit earns gold"
+    },
+    "deny": {
+      "k": "Click own soldier",
+      "d": "Below 50 % health: finish it yourself (snatch), the enemy gets nothing"
+    },
+    "amove": {
+      "k": "A, then click",
+      "d": "Attack-move: attack everything on the way"
+    },
+    "q": {
+      "k": "Q / W / E / R",
+      "d": "Abilities. Area spells: hold to aim, release to cast"
+    },
+    "cast": {
+      "k": "Click an ability",
+      "d": "Pick the ability, then left click on the map"
+    },
+    "learn": {
+      "k": "Shift+Q / Shift+W / Shift+E / Shift+R",
+      "d": "Learn or rank up an ability (one point per level, ultimate at 6/11/16)"
+    },
+    "items": {
+      "k": "1 – 6",
+      "d": "Use an item (potion, scarecrow, scroll)"
+    },
+    "stop": {
+      "k": "S / X",
+      "d": "Stop / hold position"
+    },
+    "shop": {
+      "k": "B",
+      "d": "Shop (at your castle; black market in the woods)"
+    },
+    "buy": {
+      "k": "Shift+Click",
+      "d": "Buy 5 consumables"
+    },
+    "tp": {
+      "k": "Scroll",
+      "d": "Travel home to the fountain (3 s, moving cancels)"
+    },
+    "ward": {
+      "k": "Scarecrow",
+      "d": "Vision in the fog of war"
+    },
+    "camera": {
+      "k": "Arrows / screen edge / Space",
+      "d": "Pan the camera / center on hero"
+    },
+    "zoom": {
+      "k": "Mouse wheel / + and −",
+      "d": "Zoom"
+    },
+    "score": {
+      "k": "Tab",
+      "d": "Scoreboard (hold)"
+    },
+    "chat": {
+      "k": "Enter",
+      "d": "Team chat (multiplayer)"
+    },
+    "sound": {
+      "k": "M / N",
+      "d": "Sound on/off · music on/off"
+    },
+    "help": {
+      "k": "H",
+      "d": "This help"
+    },
+    "pause": {
+      "k": "Esc",
+      "d": "Menu / pause (single player)"
+    },
+    "goal": "Goal: destroy the enemy castle. Towers fall in order (outer, inner, barracks, castle guards). Last hits earn gold; the woods hold camps, a black market, the cave troll (letter of indulgence) and the battle chicken.",
+    "sec": {
+      "hero": "Hero",
+      "shop": "Shop and items",
+      "misc": "Camera and misc",
+      "touch": "On a phone"
+    },
+    "touch": {
+      "tap": {
+        "k": "Tap",
+        "d": "Move, attack enemies, snatch an own soldier below 50 %"
+      },
+      "drag": {
+        "k": "Drag",
+        "d": "Move the map"
+      },
+      "pinch": {
+        "k": "Two fingers",
+        "d": "Zoom"
+      },
+      "abil": {
+        "k": "Tap an ability",
+        "d": "Self spells fire at once, else tap the target next; tap again to cancel"
+      },
+      "info": {
+        "k": "First tap",
+        "d": "In the shop and on gear the first tap shows the description, the second buys"
+      },
+      "buttons": {
+        "k": "Hero · Stop · Attack",
+        "d": "Camera to the hero (also a tap on the portrait), stand still, attack-move"
+      },
+      "sell": {
+        "k": "Shop: Sell",
+        "d": "Then tap the item in the inventory"
+      }
+    }
+  },
+  "lane": {
+    "top": "top lane",
+    "mid": "middle",
+    "bot": "bottom lane",
+    "base": "castle"
+  },
+  "map": {
+    "market": "Black market"
+  },
+  "rune": {
+    "haste": "Haste",
+    "double": "Double damage",
+    "invis": "Invisible",
+    "regen": "Spring"
+  },
+  "creep": {
+    "peasant": "Angry peasant",
+    "monk": "Drunken monk",
+    "catapult": "Heavy catapult",
+    "landsknecht": "Unwashed mercenary",
+    "poacher": "Poacher",
+    "oxram": "Ox battering ram",
+    "wolf": "Mangy wolf",
+    "rat": "Plague rat",
+    "goose": "Angry goose",
+    "pig": "Prize pig",
+    "raubritter": "Robber knight",
+    "cavetroll": "Cave troll",
+    "battleChicken": "Giant battle chicken",
+    "tower": "Tower",
+    "barracks": "Barracks",
+    "burg": "Castle",
+    "ward": "Scarecrow",
+    "palaceGuard": "Vain Palace Guard",
+    "bazaarArcher": "Bazaar Archer",
+    "camelRam": "Camel Ram"
+  },
+  "item": {
+    "potHealth": "Healing potion",
+    "potMana": "Mana potion",
+    "scarecrow": "Scarecrow",
+    "tpScroll": "Scroll of homecoming",
+    "boots": "Peasant boots",
+    "mail": "Second-hand chain mail",
+    "dagger": "Blood tithe dagger",
+    "cowl": "Monk's cowl",
+    "gauntlets": "Smith's gauntlets",
+    "slippers": "Dancing shoes",
+    "amulet": "Holy water amulet",
+    "chainSword": "Chain lightning sword",
+    "guardShield": "Town guard shield",
+    "pilgrimStaff": "Pilgrim's staff",
+    "spyglass": "Court astronomer's spyglass",
+    "greatsword": "Greatsword of doubt",
+    "tyrantCrown": "Tyrant's crown",
+    "ablass": "Letter of indulgence"
+  },
+  "itemd": {
+    "scarecrow": "Plant it (at the mouse pointer, up to 6 tiles): watches the area for 6 minutes, invisible units too",
+    "tpScroll": "Channel 3 s, then back to the fountain",
+    "ablass": "Revive at once on your next death (used up)"
+  },
+  "hero": {
+    "karl": {
+      "name": "Emperor Charles the Bald",
+      "role": "Strength · Tank"
+    },
+    "hildegard": {
+      "name": "Hildegard of Bingen",
+      "role": "Intelligence · Healer"
+    },
+    "robin": {
+      "name": "Robin of Loxley",
+      "role": "Agility · Ranged"
+    },
+    "jeanne": {
+      "name": "Joan of Arc",
+      "role": "Strength · Bruiser"
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligence · Mage"
+    },
+    "lancelot": {
+      "name": "Sir Lancelot the Rusty",
+      "role": "Strength · Tank"
+    },
+    "glyphosat": {
+      "name": "Paracelsus the Alchemist",
+      "role": "Intelligence · Poison"
+    },
+    "papst": {
+      "name": "Pope John the Greedy",
+      "role": "Intelligence · Gold support"
+    },
+    "barde": {
+      "name": "Falsetto the Bard",
+      "role": "Agility · Crowd control"
+    },
+    "kuschelbaer": {
+      "name": "Cuddlebear the Torturer",
+      "role": "Strength · Disrupter"
+    },
+    "rostam": {
+      "name": "Rostam the Too-Strong",
+      "role": "Strength · Tank"
+    },
+    "kaveh": {
+      "name": "Kaveh the Blacksmith",
+      "role": "Strength · Initiator"
+    },
+    "sindbad": {
+      "name": "Sinbad the Sailor",
+      "role": "Strength · Bruiser"
+    },
+    "alibaba": {
+      "name": "Ali Baba",
+      "role": "Agility · Assassin"
+    },
+    "antara": {
+      "name": "Antara the Rhyming Archer",
+      "role": "Agility · Ranged"
+    },
+    "ibnsina": {
+      "name": "Ibn Sina the Physician",
+      "role": "Intelligence · Healer"
+    },
+    "dschinn": {
+      "name": "Blatherbeard the Genie",
+      "role": "Intelligence · Mage"
+    },
+    "dschasari": {
+      "name": "Al-Jazari the Tinkerer",
+      "role": "Intelligence · Inventor"
+    },
+    "harun": {
+      "name": "Caliph Harun the Unrecognised",
+      "role": "Intelligence · Gold support"
+    },
+    "scheherazade": {
+      "name": "Scheherazade",
+      "role": "Intelligence · Disabler"
+    }
+  },
+  "ability": {
+    "roar": {
+      "name": "Imperial Taunt",
+      "desc": "Every enemy nearby must attack Charles for 4 s, and he gains bonus armor."
+    },
+    "herbHeal": {
+      "name": "Spelt Blessing",
+      "desc": "Heals all allies nearby (scales with INT) and patches up some castle wall."
+    },
+    "arrowRain": {
+      "name": "Justice Arrow Rain (Ultimate)",
+      "desc": "Four volleys of arrows over 3 s on a wide area (scales with AGI)."
+    },
+    "taxShot": {
+      "name": "Tax Evasion Shot",
+      "desc": "A powerful shot with a tax notice. If the target dies, it drops fourfold loot plus a bonus."
+    },
+    "holyAura": {
+      "name": "Holy Aura",
+      "desc": "Passive: nearby allies gain armor and regeneration."
+    },
+    "divineShield": {
+      "name": "Iron Faith",
+      "desc": "Invulnerable for 4 s."
+    },
+    "doomMeteor": {
+      "name": "Predicted Impact",
+      "desc": "After 1 s a meteor strikes: heavy area damage and a brief stun."
+    },
+    "baldGleam": {
+      "name": "Bald Reflection",
+      "desc": "The sun flashes off the imperial scalp: nearby enemies take damage and are briefly blinded (stunned)."
+    },
+    "nettleField": {
+      "name": "Bitter Root",
+      "desc": "Bitter roots burst from the ground for 5 s: damage over time, and enemies inside are slowed."
+    },
+    "revelation": {
+      "name": "Vision of Harmony (Ultimate)",
+      "desc": "Every allied hero on the map regains 30% of their life and 50% mana and is freed from stuns."
+    },
+    "bannerCharge": {
+      "name": "Banner of Courage",
+      "desc": "Jeanne charges the target with her banner, stuns it and hits everything around it. Nearby allies move and strike faster for 4 s."
+    },
+    "blazingFaith": {
+      "name": "Orleans Purge (Ultimate)",
+      "desc": "Holy fire hits and stuns every enemy around Jeanne. Allied heroes nearby are healed by 30% and attack faster for 8 s. For 8 s fire burns around Jeanne every second, wherever she goes."
+    },
+    "plagueProphecy": {
+      "name": "Curse of Misfortune",
+      "desc": "Curses an area for 5 s: the damage grows every second, and the cursed often miss."
+    },
+    "endOfDays": {
+      "name": "1599 Apocalypse (Ultimate)",
+      "desc": "After a 2 s warning, a cataclysm strikes a huge area and stuns every survivor."
+    },
+    "civilService": {
+      "name": "Heavy Civil Service",
+      "desc": "A pile of files lands: enemies inside wade through paperwork for 4 s (heavily slowed), then the stamp comes down: damage and a stun."
+    },
+    "lastShirt": {
+      "name": "The Last Shirt (Ultimate)",
+      "desc": "Charles gives it all: heals 30%, cannot die for 6 s, attacks faster and forces every enemy in a wide radius to attack him."
+    },
+    "chamomileAura": {
+      "name": "Chamomile Aura",
+      "desc": "A chamomile field for 6 s: allies inside regenerate health and mana and shake off stuns."
+    },
+    "bushCamo": {
+      "name": "Bush Camouflage",
+      "desc": "Robin turns into a shrub for 4 s: enemies lose sight of him, he moves faster, and his first shot after it deals double damage."
+    },
+    "smugMockery": {
+      "name": "Smug Mockery",
+      "desc": "Robin mocks everyone in the target area: for 6 s they take 25% more damage and deal 25% less."
+    },
+    "holyFlame": {
+      "name": "Holy Flame",
+      "desc": "A burst of flame in a cone ahead. The ground keeps burning for 3 s."
+    },
+    "astroShield": {
+      "name": "Astrological Shield",
+      "desc": "All allies nearby gain a shield for 6 s that absorbs damage (scales with INT)."
+    },
+    "creakClatter": {
+      "name": "Creak & Clatter",
+      "desc": "The armor creaks unbearably: damage around Lancelot, enemies are slowed for 3 s."
+    },
+    "rustKick": {
+      "name": "Rust Kick",
+      "desc": "A kick that flakes off rust: damage, knockback and lower armor on the target for 6 s."
+    },
+    "rustGrease": {
+      "name": "Anti-Rust Grease",
+      "desc": "Freshly oiled: much faster for 6 s, takes 30% less damage, and slows wear off."
+    },
+    "loadingStop": {
+      "name": "Total Loading Stoppage (Ultimate)",
+      "desc": "The armor jams: for 6 s Lancelot is stuck, takes almost no damage, forces every enemy around to attack him and puffs out rust clouds every second."
+    },
+    "weedKiller": {
+      "name": "Weed Killer",
+      "desc": "A poison vial: the target and enemies next to it are poisoned for 5 s."
+    },
+    "fertilizerBlast": {
+      "name": "Fertilizer Explosion",
+      "desc": "After 1 s a sack of fertilizer explodes: heavy area damage and knockback."
+    },
+    "corrosiveFog": {
+      "name": "Corrosive Fog",
+      "desc": "A poison fog for 6 s: damage over time, and enemies inside lose armor."
+    },
+    "clearCutting": {
+      "name": "Clear-Cutting 2.0 (Ultimate)",
+      "desc": "A huge poison field for 8 s with rising damage. Regular enemies below 15% health die instantly."
+    },
+    "bagThrow": {
+      "name": "Collection Bag Throw",
+      "desc": "The collection bag bounces between up to 3 enemies, dealing damage and collecting gold on every hit."
+    },
+    "indulgenceShield": {
+      "name": "Indulgence Shield",
+      "desc": "Costs 15 gold: all allies nearby gain a thick shield for 6 s."
+    },
+    "greedAura": {
+      "name": "Greed Aura",
+      "desc": "For 10 s, heroes near the Pope get 30% more gold per kill and attack faster."
+    },
+    "greatAbsolution": {
+      "name": "The Great Absolution (Ultimate)",
+      "desc": "Regular enemies below 40% health in a large radius are absolved (they die, loot goes to the Pope); all others take damage. Allies are healed by 25%."
+    },
+    "offKey": {
+      "name": "Off-Key C-Minor",
+      "desc": "An off-key sound wave in a cone: damage, and enemies hit cannot attack for 2.5 s."
+    },
+    "snappedString": {
+      "name": "Snapped String",
+      "desc": "The string whips the target and jumps to up to 3 more enemies, briefly stunning each."
+    },
+    "escapeBallad": {
+      "name": "Escape Ballad",
+      "desc": "The bard and nearby allies are much faster for 4 s; enemies lose sight of the bard."
+    },
+    "concert": {
+      "name": "Unbearable Concert (Ultimate)",
+      "desc": "A 6 s concert on the spot: enemies around are slowed, take damage every second and flee in panic every 2 s."
+    },
+    "teddySlap": {
+      "name": "Teddy Slap",
+      "desc": "A hard slap: damage, a short stun, and the target deals 30% less damage for 4 s."
+    },
+    "bearHug": {
+      "name": "Bear Hug",
+      "desc": "Pulls the target in and holds it for 2.5 s (bosses 1 s), dealing damage every half second."
+    },
+    "fluffyArmor": {
+      "name": "Fluffy Armor",
+      "desc": "A shield worth 25% of max health for 6 s; anyone who hits Cuddlebear is slowed."
+    },
+    "deadlyLove": {
+      "name": "Deadly Love (Ultimate)",
+      "desc": "Marks the target for 6 s: it takes 50% more damage from everyone. At the end the love bursts for a quarter of the damage taken, and Cuddlebear heals from it."
+    },
+    "maceSmash": {
+      "name": "Mace Smash",
+      "desc": "A swing of the ox-head mace: damage and a slow in a cone ahead."
+    },
+    "rakhshKick": {
+      "name": "Rakhsh, Help!",
+      "desc": "His horse kicks out: nearby enemies take damage and are knocked back."
+    },
+    "leopardHide": {
+      "name": "Leopard Hide",
+      "desc": "The hide takes a beating: lots of armor for 6 s."
+    },
+    "tooHardStomp": {
+      "name": "Stomped Too Hard",
+      "desc": "He stamps: every enemy in a wide radius takes damage and is stunned for 2.5 s. Rostam is stuck in the ground for 1 s."
+    },
+    "hammerThrow": {
+      "name": "Hammer Throw",
+      "desc": "Throws the smithing hammer: damage and a short stun."
+    },
+    "apronBanner": {
+      "name": "Apron Banner",
+      "desc": "The leather apron as a banner: nearby allies gain armor for 6 s."
+    },
+    "anvilDrop": {
+      "name": "Anvil Drop",
+      "desc": "An anvil falls from the sky after 1 s: heavy damage and a stun."
+    },
+    "uprising": {
+      "name": "Uprising",
+      "desc": "Five angry peasants fight along for 12 s, nearby allies speed up."
+    },
+    "anchorHook": {
+      "name": "Anchor Hook",
+      "desc": "The anchor drags an enemy in, damage and a short stun."
+    },
+    "seaLegs": {
+      "name": "Sea Legs",
+      "desc": "He sways so much that blows miss: 45 % less damage and faster for 4 s."
+    },
+    "shipwreck": {
+      "name": "Shipwreck",
+      "desc": "A wave rolls over the spot: damage, knockback and a slow."
+    },
+    "rocAttack": {
+      "name": "The Roc",
+      "desc": "The giant bird drops three boulders on an area; the first one stuns."
+    },
+    "pickpocket": {
+      "name": "Pickpocket",
+      "desc": "A blow that walks off with gold; from heroes, their own gold."
+    },
+    "oilJar": {
+      "name": "Oil Jar",
+      "desc": "Hides in a jar, invisible for 4 s, heals a little; the first blow after hits hard."
+    },
+    "openSesame": {
+      "name": "Open Sesame",
+      "desc": "Leaps through the rock wall to the target spot and hits everyone there."
+    },
+    "fortyThieves": {
+      "name": "The Forty Thieves",
+      "desc": "Six thieves (nearly forty) fight along for 10 s, nearby enemies slow down."
+    },
+    "mockingVerse": {
+      "name": "Mocking Verse",
+      "desc": "An arrow with a poem: damage, a hero hit is silenced for 2 s."
+    },
+    "selfPraise": {
+      "name": "Ode to Me",
+      "desc": "He sings his own praise: faster and faster attacks for 6 s."
+    },
+    "camelLeap": {
+      "name": "Camel Leap",
+      "desc": "Leaps away from the target and shoots the nearest enemy there."
+    },
+    "victoryOde": {
+      "name": "Ode to Victory",
+      "desc": "An arrow across the whole map: hits the first enemy hero on its line and stuns."
+    },
+    "honeyDraught": {
+      "name": "Honey Draught",
+      "desc": "Heals the weakest allied hero nearby."
+    },
+    "bloodletting": {
+      "name": "Bloodletting",
+      "desc": "Damages the target, Ibn Sina heals by part of it."
+    },
+    "canonThrow": {
+      "name": "Canon of Medicine",
+      "desc": "Throws the thick book: damage and a stun."
+    },
+    "grandRounds": {
+      "name": "Grand Rounds",
+      "desc": "For 5 s he heals every ally in a wide radius and wakes the stunned."
+    },
+    "literalWish": {
+      "name": "Taken Literally",
+      "desc": "The wish comes true word for word: the target stands still as a goat for 1.8 s and takes more damage."
+    },
+    "smokeCloud": {
+      "name": "Smoke Cloud",
+      "desc": "Enemies in the cloud miss a lot and take damage."
+    },
+    "backToLamp": {
+      "name": "Back to the Lamp",
+      "desc": "Leaves the lamp behind, rushes off and is sucked back after 4 s, a little healed."
+    },
+    "threeWishes": {
+      "name": "Three Wishes",
+      "desc": "Every wish hits the foes around; on top comes one of three at random: a rain of fire, healing for everyone nearby, or a huge, tough genie."
+    },
+    "waterPump": {
+      "name": "Water Pump",
+      "desc": "A jet of water: damage and knockback in a narrow line."
+    },
+    "automaton": {
+      "name": "Clockwork Servant",
+      "desc": "An automaton guards a spot for 40 s and reveals it."
+    },
+    "gearTrap": {
+      "name": "Gear Trap",
+      "desc": "The trap snaps shut on the first enemy: damage and held for 2 s."
+    },
+    "elephantClock": {
+      "name": "Elephant Clock",
+      "desc": "The giant clock ticks for 2 s (enemies slowed), then strikes: heavy damage and a stun."
+    },
+    "goldPurse": {
+      "name": "Gold Purse",
+      "desc": "Throws a heavy purse: damage and a slow."
+    },
+    "disguise": {
+      "name": "Disguise",
+      "desc": "Invisible and faster for 5 s, until someone recognises him."
+    },
+    "caliphGrace": {
+      "name": "Caliph's Grace",
+      "desc": "Nearby allies speed up and get 20 gold each."
+    },
+    "treasury": {
+      "name": "Treasury",
+      "desc": "The whole team gets gold and faster attacks for 8 s."
+    },
+    "thrillingTale": {
+      "name": "Thrilling Tale",
+      "desc": "Nearby enemies take light damage, stop and listen; a hit wakes them."
+    },
+    "flyingCarpet": {
+      "name": "Flying Carpet",
+      "desc": "Flies a short way to the target spot."
+    },
+    "cliffhanger": {
+      "name": "Cliffhanger",
+      "desc": "The target is slowed for 3 s, the end of the story hits hard."
+    },
+    "thousandNights": {
+      "name": "A Thousand and One Nights",
+      "desc": "Every enemy in a wide radius takes damage and falls asleep for 3.5 s; a hit wakes them."
+    }
+  },
+  "attr": {
+    "str": "STR",
+    "agi": "AGI",
+    "int": "INT",
+    "strLong": "Strength",
+    "agiLong": "Agility",
+    "intLong": "Intelligence"
+  },
+  "ab": {
+    "passive": "Passive",
+    "mana": "Mana",
+    "cd": "Cooldown",
+    "ult": "Ultimate",
+    "rank": "Rank {r}/{m}"
+  },
+  "stat": {
+    "str": "+{v} Strength",
+    "agi": "+{v} Agility",
+    "int": "+{v} Intelligence",
+    "dmg": "+{v} Damage",
+    "armor": "+{v} Armor",
+    "hp": "+{v} Health",
+    "hpRegen": "+{v} Health/s",
+    "mpRegen": "+{v} Mana/s",
+    "speed": "+{v} Speed",
+    "atkSpeed": "+{v} Attack speed",
+    "lifesteal": "{v} Lifesteal",
+    "chain": "{c} % chance: Chain lightning {d} damage, {j} jumps",
+    "spellAmp": "+{v} ability damage",
+    "cdr": "-{v} cooldowns",
+    "heal": "Heals {v} health",
+    "mana": "Restores {v} mana",
+    "stack": "stacks up to {v}",
+    "range": "+{v} attack range"
+  },
+  "diff": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard"
+  },
+  "fx": {
+    "level": "Level up!"
+  },
+  "bless": {
+    "pack": {
+      "name": "Pack Blessing",
+      "d": "+{v} % move speed"
+    },
+    "hunt": {
+      "name": "Poacher's Blessing",
+      "d": "+{v} % attack speed"
+    },
+    "cave": {
+      "name": "Cave Blessing",
+      "d": "+{v} % damage"
+    }
+  },
+  "migrate": {
+    "title": "The host left the game",
+    "text": "The game is being handed over to the next host. Please wait …"
+  },
+  "gm": {
+    "title": "Schlammschlacht",
+    "sub": "{hero}, level {lvl} · {team}",
+    "time": "Time",
+    "score": "Score",
+    "soloLeave": "End match",
+    "soloHint": "The match ends here and this run's progress is lost.",
+    "groupLeave": "End match",
+    "groupHint": "A bot takes over your hero; the others play on.",
+    "touch": {
+      "tap": {
+        "k": "Tap",
+        "d": "Move, attack enemies"
+      }
+    },
+    "keys": {
+      "click": {
+        "k": "Click",
+        "d": "Move, attack enemies"
+      },
+      "amove": {
+        "k": "A, then click",
+        "d": "Attack-move"
+      },
+      "abil": {
+        "k": "Q W E R",
+        "d": "Abilities (Shift: learn)"
+      },
+      "item": {
+        "k": "1 – 6",
+        "d": "Use item"
+      },
+      "stop": {
+        "k": "S / X",
+        "d": "Stop / hold position"
+      },
+      "shop": {
+        "k": "B",
+        "d": "Shop"
+      },
+      "cam": {
+        "k": "Arrows / Space",
+        "d": "Pan camera / center hero"
+      },
+      "score": {
+        "k": "Tab",
+        "d": "Scoreboard (hold)"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Team chat"
+      },
+      "help": {
+        "k": "H",
+        "d": "Help"
+      },
+      "snd": {
+        "k": "M / N",
+        "d": "Sound / music"
+      },
+      "esc": {
+        "k": "Esc",
+        "d": "Menu, pause when alone"
+      }
+    }
+  }
+}

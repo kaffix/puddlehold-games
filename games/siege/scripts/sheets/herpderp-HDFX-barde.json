@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-barde.",
+ "all": true,
+ "drop": [
+  "fx_concert",
+  "fx_escapeBallad",
+  "fx_offKey",
+  "fx_snappedString"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

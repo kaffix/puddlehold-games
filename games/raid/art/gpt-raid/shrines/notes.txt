@@ -1,0 +1,5 @@
+Shrines from ChatGPT (2026-11-02), chat "Create Game Props Image"
+https://chatgpt.com/c/6ae8a96c-4c28-83eb-a1d4-66149f59c6a7
+Refs: sprites/sheets/herpderp/referenz.jpg, roh3/hd5-lancelot.png
+raw/ = untouched ChatGPT sheets (active, used), hd/ = cut-outs, cut.py makes src/assets/shrines.
+Prompts: 1) three isometric props (Bildstock, Ottoman sebil, Shinto hokora) in HerpDerp style, 2) same props used/depleted, 3) redo of 2 with transparent background.

@@ -1,0 +1,928 @@
+{
+  "menu": {
+    "allGames": "← All games",
+    "subtitle": "A Puddlehold game",
+    "tagline": "Defend Castle Mumpitz against pitchforks, monks and mediocrity.",
+    "name": "Your name",
+    "difficulty": "Difficulty",
+    "style": "Graphics style",
+    "defaultName": "Knight",
+    "p2pConnecting": "Connecting …",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "chatRules": "Chat rules",
+    "loading": "Loading artwork…",
+    "rejoin": "Join again",
+    "rejoinNote": "You were last in “{room}”.",
+    "pcHint": "Siege Happens is made for the PC. It works on a phone, but plays best with mouse and keyboard."
+  },
+  "style": {
+    "herpderp": "HerpDerp"
+  },
+  "diff": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard"
+  },
+  "select": {
+    "pick": "Pick a hero to see their abilities here.",
+    "title": "Choose your hero",
+    "back": "‹ Back",
+    "start": "Let’s go",
+    "loading": "Loading graphics … {p} %"
+  },
+  "hud": {
+    "wave": "Wave",
+    "next": "Next in",
+    "castle": "Castle Mumpitz",
+    "barracks": "Barracks",
+    "kills": "Kills",
+    "shop": "Village Shop (B)",
+    "lvl": "Level",
+    "killsShort": "kills",
+    "dmg": "Damage",
+    "armor": "Armor",
+    "as": "Att./s",
+    "respawn": "You have fallen. Revived in {s} s …",
+    "goldShort": "Gold",
+    "room": "Room",
+    "roomSolo": "solo",
+    "roomCopy": "Click to copy the invite link",
+    "musicOn": "Music on",
+    "musicOff": "Music off",
+    "lockOn": "Keep the mouse inside the game window",
+    "lockOff": "Release the mouse (Esc)",
+    "chatEmpty": "No messages yet.",
+    "ablass": "Indulgence",
+    "bless": "{name}: {d}, {s} s left"
+  },
+  "phase": {
+    "final": "The Final Wave breaks out!",
+    "portal": "The portal is open: {zone|zone} awaits (P)"
+  },
+  "shop": {
+    "title": "Village Shop",
+    "tomes": "Scrolls",
+    "gear": "Gear",
+    "castle": "Castle",
+    "hint": "Click: 1 · Shift+Click: 10 scrolls / 5 potions · Ctrl+Click: 100 scrolls / 20 potions. Right-click an inventory item: sell.",
+    "rise": "Price rises by {p} % of the base price per copy bought. Bought so far: {n}. Next: {next} gold.",
+    "tooFar": "Too far away: the shop is at the castle.",
+    "sellHint": "Right-click at the castle: sell for 50%",
+    "useHint": "Click or key {n}: drink",
+    "stackHint": "Buying duplicates: each extra copy of the same item counts half as much.",
+    "sellMode": "Sell",
+    "sellModeHint": "Tap an inventory slot to sell it for 50%."
+  },
+  "tp": {
+    "farm": "Farm",
+    "duel": "Guild",
+    "portal": "Portal",
+    "castle": "Castle",
+    "farmDesc": "Teleport to the Farm arena (XP and gold). From {n} kills.",
+    "duelDesc": "Teleport to the Guild arena: 10 bosses in a row, each stronger. Heroes may duel there (Shift+click). From {n} kills.",
+    "portalDesc": "Opens after the Final Wave: boss gardens leading to the final boss hall.",
+    "castleDesc": "Back to Castle Mumpitz."
+  },
+  "end": {
+    "again": "Main menu",
+    "victory": "Victory!",
+    "defeat": "Defeat",
+    "victoryText": "Sir Nevertheless lies on the ground and insists this was all part of his plan. Mumpitz is saved.",
+    "defeatText": "Castle Mumpitz has fallen. The peasants celebrate with pitchforks and lukewarm beer.",
+    "summary": "Wave reached: {w} · Total kills: {k}",
+    "player": "Player",
+    "hero": "Hero",
+    "record": "New record! Place {r} in the high score list.",
+    "enter": "Enter",
+    "nickHint": "Nickname, 3–10 characters. No real name: the entry is public on puddlehold.com.",
+    "nickBad": "Nickname invalid or not allowed.",
+    "nickExpired": "Too late, the place has been taken.",
+    "nickNetwork": "The chronicle cannot be reached right now.",
+    "top": "High scores",
+    "wave": "Wave",
+    "win": "Win",
+    "loss": "Loss"
+  },
+  "attr": {
+    "str": "STR",
+    "agi": "AGI",
+    "int": "INT",
+    "strLong": "Strength",
+    "agiLong": "Agility",
+    "intLong": "Intelligence"
+  },
+  "hero": {
+    "karl": {
+      "name": "Emperor Charles the Bald",
+      "role": "Strength · Tank"
+    },
+    "hildegard": {
+      "name": "Hildegard of Bingen",
+      "role": "Intelligence · Healer"
+    },
+    "robin": {
+      "name": "Robin of Loxley",
+      "role": "Agility · Ranged"
+    },
+    "jeanne": {
+      "name": "Joan of Arc",
+      "role": "Strength · Bruiser"
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligence · Mage"
+    },
+    "lancelot": {
+      "name": "Sir Lancelot the Rusty",
+      "role": "Strength · Tank"
+    },
+    "glyphosat": {
+      "name": "Paracelsus the Alchemist",
+      "role": "Intelligence · Poison"
+    },
+    "papst": {
+      "name": "Pope John the Greedy",
+      "role": "Intelligence · Gold support"
+    },
+    "barde": {
+      "name": "Falsetto the Bard",
+      "role": "Agility · Crowd control"
+    },
+    "kuschelbaer": {
+      "name": "Cuddlebear the Torturer",
+      "role": "Strength · Disrupter"
+    },
+    "partyTag": "Party hero: strong in a team, harder alone",
+    "partyShort": "Party"
+  },
+  "ability": {
+    "roar": {
+      "name": "Imperial Taunt",
+      "desc": "Every enemy nearby must attack Charles for 4 s, and he gains bonus armor."
+    },
+    "herbHeal": {
+      "name": "Spelt Blessing",
+      "desc": "Heals all allies nearby (scales with INT) and patches up some castle wall."
+    },
+    "arrowRain": {
+      "name": "Justice Arrow Rain (Ultimate)",
+      "desc": "Four volleys of arrows over 3 s on a wide area (scales with AGI)."
+    },
+    "taxShot": {
+      "name": "Tax Evasion Shot",
+      "desc": "A powerful shot with a tax notice. If a normal enemy dies, it drops fourfold loot plus a bonus; bosses give at most 500 gold extra."
+    },
+    "holyAura": {
+      "name": "Holy Aura",
+      "desc": "Passive: nearby allies gain armor and regeneration."
+    },
+    "divineShield": {
+      "name": "Iron Faith",
+      "desc": "Invulnerable for 4 s."
+    },
+    "doomMeteor": {
+      "name": "Predicted Impact",
+      "desc": "After 1 s a meteor strikes: heavy area damage and a brief stun."
+    },
+    "baldGleam": {
+      "name": "Bald Reflection",
+      "desc": "The sun flashes off the imperial scalp: nearby enemies take damage and are briefly blinded (stunned)."
+    },
+    "nettleField": {
+      "name": "Bitter Root",
+      "desc": "Bitter roots burst from the ground for 5 s: damage over time, and enemies inside are slowed."
+    },
+    "revelation": {
+      "name": "Vision of Harmony (Ultimate)",
+      "desc": "Every hero on the map is fully healed, gains 50% mana and is freed from stuns. The castle is repaired."
+    },
+    "bannerCharge": {
+      "name": "Banner of Courage",
+      "desc": "Jeanne charges the target with her banner, stuns it and hits everything around it. Nearby allies move and strike faster for 4 s."
+    },
+    "blazingFaith": {
+      "name": "Orleans Purge (Ultimate)",
+      "desc": "Holy fire hits and stuns every enemy around Jeanne. Allied heroes nearby are healed by 30% and attack faster for 8 s. For 8 s fire burns around Jeanne every second, wherever she goes."
+    },
+    "plagueProphecy": {
+      "name": "Curse of Misfortune",
+      "desc": "Curses an area for 5 s: the damage grows every second, and the cursed often miss."
+    },
+    "endOfDays": {
+      "name": "1599 Apocalypse (Ultimate)",
+      "desc": "After a 2 s warning, a cataclysm strikes a huge area and stuns every survivor."
+    },
+    "civilService": {
+      "name": "Heavy Civil Service",
+      "desc": "A pile of files lands: enemies inside wade through paperwork for 4 s (heavily slowed), then the stamp comes down: damage and a stun."
+    },
+    "lastShirt": {
+      "name": "The Last Shirt (Ultimate)",
+      "desc": "Charles gives it all: heals 30%, cannot die for 6 s, attacks faster and forces every enemy in a wide radius to attack him."
+    },
+    "chamomileAura": {
+      "name": "Chamomile Aura",
+      "desc": "A chamomile field for 6 s: allies inside regenerate health and mana and shake off stuns."
+    },
+    "bushCamo": {
+      "name": "Bush Camouflage",
+      "desc": "Robin turns into a shrub for 4 s: enemies lose sight of him, he moves faster, and his first shot while still hidden deals double damage."
+    },
+    "smugMockery": {
+      "name": "Smug Mockery",
+      "desc": "Robin mocks everyone in the target area: for 6 s they take 25% more damage and deal 25% less."
+    },
+    "holyFlame": {
+      "name": "Holy Flame",
+      "desc": "A burst of flame in a cone ahead. The ground keeps burning for 3 s."
+    },
+    "astroShield": {
+      "name": "Astrological Shield",
+      "desc": "All allies nearby gain a shield for 6 s that absorbs damage (scales with INT)."
+    },
+    "creakClatter": {
+      "name": "Creak & Clatter",
+      "desc": "The armor creaks unbearably: damage around Lancelot, enemies are slowed for 3 s."
+    },
+    "rustKick": {
+      "name": "Rust Kick",
+      "desc": "A kick that flakes off rust: damage, knockback and lower armor on the target for 6 s."
+    },
+    "rustGrease": {
+      "name": "Anti-Rust Grease",
+      "desc": "Freshly oiled: much faster for 6 s, takes 30% less damage, and slows wear off."
+    },
+    "loadingStop": {
+      "name": "Total Loading Stoppage (Ultimate)",
+      "desc": "The armor jams: for 6 s Lancelot is stuck, takes almost no damage, forces every enemy around to attack him and puffs out rust clouds every second."
+    },
+    "weedKiller": {
+      "name": "Weed Killer",
+      "desc": "A poison vial: the target and enemies next to it are poisoned for 5 s."
+    },
+    "fertilizerBlast": {
+      "name": "Fertilizer Explosion",
+      "desc": "After 1 s a sack of fertilizer explodes: heavy area damage and knockback."
+    },
+    "corrosiveFog": {
+      "name": "Corrosive Fog",
+      "desc": "A poison fog for 6 s: damage over time, and enemies inside lose armor."
+    },
+    "clearCutting": {
+      "name": "Clear-Cutting 2.0 (Ultimate)",
+      "desc": "A huge poison field for 8 s with rising damage. Regular enemies below 15% health die instantly."
+    },
+    "bagThrow": {
+      "name": "Collection Bag Throw",
+      "desc": "The collection bag bounces between up to 4 enemies, dealing damage and collecting gold on every hit."
+    },
+    "indulgenceShield": {
+      "name": "Indulgence Shield",
+      "desc": "Costs 60 gold: all allies nearby gain a thick shield for 6 s."
+    },
+    "greedAura": {
+      "name": "Greed Aura",
+      "desc": "For 10 s, heroes near the Pope get 30% more gold per kill and attack faster."
+    },
+    "greatAbsolution": {
+      "name": "The Great Absolution (Ultimate)",
+      "desc": "Regular enemies below 40% health in a large radius are absolved (they die, loot goes to the Pope); all others take damage. Allies are healed by 25%."
+    },
+    "offKey": {
+      "name": "Off-Key C-Minor",
+      "desc": "An off-key sound wave in a cone: damage, and enemies hit cannot attack for 2.5 s."
+    },
+    "snappedString": {
+      "name": "Snapped String",
+      "desc": "The string whips the target and jumps to up to 3 more enemies, briefly stunning each."
+    },
+    "escapeBallad": {
+      "name": "Escape Ballad",
+      "desc": "The bard and nearby allies are much faster for 4 s; enemies lose sight of the bard."
+    },
+    "concert": {
+      "name": "Unbearable Concert (Ultimate)",
+      "desc": "A 6 s concert on the spot: enemies around are slowed, take damage every second and flee in panic every 2 s."
+    },
+    "teddySlap": {
+      "name": "Teddy Slap",
+      "desc": "A hard slap: damage, a short stun, and the target deals 30% less damage for 4 s."
+    },
+    "bearHug": {
+      "name": "Bear Hug",
+      "desc": "Pulls the target in and holds it for 2.5 s (bosses 1 s), dealing damage every half second."
+    },
+    "fluffyArmor": {
+      "name": "Fluffy Armor",
+      "desc": "A shield worth 25% of max health for 6 s; anyone who hits Cuddlebear is slowed."
+    },
+    "deadlyLove": {
+      "name": "Deadly Love (Ultimate)",
+      "desc": "Marks the target and normal enemies nearby for 6 s: they take 50% more damage from everyone. At the end the love bursts for a quarter of the damage taken, and Cuddlebear heals from it."
+    }
+  },
+  "ab": {
+    "passive": "Passive",
+    "mana": "Mana",
+    "cd": "Cooldown",
+    "ult": "Ultimate"
+  },
+  "item": {
+    "tomeStr": "Scroll of Strength",
+    "tomeAgi": "Scroll of Agility",
+    "tomeInt": "Scroll of Wisdom",
+    "tomeAll": "Great Scroll of Omniscience",
+    "tomeGiant": "Giant Scroll of Delusions of Grandeur",
+    "tomeLevel": "Scroll of Experience",
+    "dagger": "Blood Tithe Dagger (Lifesteal)",
+    "chainSword": "Chain Lightning Sword",
+    "boots": "Peasant Boots",
+    "mail": "Secondhand Chainmail",
+    "cowl": "Monk's Cowl",
+    "amulet": "Holy Water Amulet",
+    "greatsword": "Greatsword of Doubt",
+    "castleRepair": "Patch the Castle Wall",
+    "castleWalls": "Thicker Walls",
+    "castleArchers": "Train Castle Archers",
+    "slipper": "Holy Slipper (Artifact)",
+    "candle": "Eternal Candle (Artifact)",
+    "indulgence": "Indulgence Scroll (Artifact)",
+    "reliquary": "Portable Reliquary (Artifact)",
+    "guardShield": "Town Guard Shield",
+    "pilgrimStaff": "Pilgrim Staff",
+    "tyrantCrown": "Crown of the Tyrant",
+    "potHealth": "Healing Potion",
+    "potMana": "Mana Potion",
+    "spyglass": "Court Astronomer's Spyglass"
+  },
+  "stat": {
+    "str": "+{v} Strength",
+    "agi": "+{v} Agility",
+    "int": "+{v} Intelligence",
+    "dmg": "+{v} Damage",
+    "armor": "+{v} Armor",
+    "hp": "+{v} Health",
+    "hpRegen": "+{v} Health/s",
+    "mpRegen": "+{v} Mana/s",
+    "speed": "+{v} Speed",
+    "atkSpeed": "+{v} Attack speed",
+    "lifesteal": "{v} Lifesteal",
+    "level": "+{v} Level",
+    "repair": "Castle +{v} Health",
+    "maxHp": "Castle +{v} max. Health",
+    "dmgMult": "Castle archers +{v} Damage",
+    "chain": "{c} % chance: Chain lightning {d} damage, {j} jumps",
+    "cdr": "-{v} cooldowns",
+    "heal": "Heals {v} health",
+    "mana": "Restores {v} mana",
+    "stack": "stacks up to {v}",
+    "range": "+{v} attack range"
+  },
+  "creep": {
+    "poacher": "Poacher",
+    "wolf": "Mangy Wolf",
+    "cavetroll": "Cave Troll",
+    "peasant": "Angry Peasant",
+    "monk": "Drunken Monk",
+    "rat": "Plague Rat",
+    "landsknecht": "Unwashed Mercenary",
+    "raubritter": "Robber Baron",
+    "catapult": "Heavy Catapult",
+    "oxram": "Ox Battering Ram",
+    "chicken": "Chicken",
+    "goose": "Furious Goose",
+    "pig": "Prize-Winning Pig",
+    "barbarossa": "Barbarossa the Beardless",
+    "johann": "King John Lackland",
+    "ablass": "The Indulgence Peddler",
+    "relicGuard": "Relic Guardian",
+    "titheCount": "Count of the Tithe",
+    "blackKnight": "Sir Nevertheless, the Stubborn Knight",
+    "castle": "Castle Mumpitz",
+    "barracks": "Barracks",
+    "battleChicken": "Giant Battle Chicken",
+    "angryGoose": "Angry Goose"
+  },
+  "zone": {
+    "main": "Castle Mumpitz",
+    "farm": "Farm Arena",
+    "duel": "Guild Duel Arena",
+    "garden1": "First Boss Garden",
+    "garden2": "Second Boss Garden",
+    "garden3": "Third Boss Garden",
+    "hall": "Final Boss Hall"
+  },
+  "lane": {
+    "north": "North",
+    "east": "East",
+    "south": "South",
+    "west": "West"
+  },
+  "pad": {
+    "farm": "Farm (from 150 kills, key F)",
+    "duel": "Guild (from 500 kills, key G)",
+    "portal": "Portal",
+    "shop": "Village Shop"
+  },
+  "fx": {
+    "level": "Level up!"
+  },
+  "msg": {
+    "joined": "{name} has joined the defense.",
+    "left": "{name} has made a run for it.",
+    "duelWin": "{a} defeated {b} in a duel and takes up to 150 gold.",
+    "heroDied": "{name} has fallen.",
+    "barracksDown": "The barracks in the {lane|lane} lane is destroyed!",
+    "artifact": "{name} loots: {item|item}!",
+    "bossDown": "{boss|creep} is defeated!",
+    "gardenCleared": "Garden cleared. On to the {next|zone} …",
+    "wave": "Wave {n} advances.",
+    "bossWave": "{boss|creep} attacks along the {lane|lane} road!",
+    "finalWave": "All barracks have fallen. The Final Wave breaks out in 15 s!",
+    "portalOpen": "The Final Wave is defeated. The portal to the boss gardens is open (P)!",
+    "castleUpgrade": "{name} buys for the castle: {item|item}.",
+    "welcomeSingle": "Welcome to Mumpitz! The first wave is coming soon.",
+    "welcomeMulti": "Joined “{room}”. Enter opens the chat.",
+    "helpHint": "H shows the controls. Right-click moves and attacks, Q W E R cast abilities (or click their icon).",
+    "p2pHost": "You host “{room}”. Keep this tab open, or the game ends for everyone.",
+    "soundHint": "M toggles sound, N toggles music. Volume in the pause menu (Esc).",
+    "soundOn": "Sound on.",
+    "soundOff": "Sound off (press M to turn it back on).",
+    "musicOn": "Music on.",
+    "musicOff": "Music off (press N to turn it back on).",
+    "roomCopied": "Invite link for “{room}” copied.",
+    "pickTarget": "Pick a target: left-click casts, right-click or Esc cancels.",
+    "mouseLocked": "The mouse now stays inside the game window. Esc or ⌖ releases it.",
+    "mouseFree": "Mouse released.",
+    "mouseLockFailed": "The browser does not allow locking the mouse right now.",
+    "rejoined": "{name} is back: hero at level {lvl}, gold and inventory restored.",
+    "questHint": "J or the quest log button at the top opens the quest log: it tells you what to do next.",
+    "farmBoss": "{boss|creep} storms the farm arena!",
+    "guildBoss": "Guild boss {n}/{of}: {boss|creep} enters the Guild arena!",
+    "guildDone": "All {of} guild bosses defeated! The chain starts over in {min} minutes.",
+    "relic": "{name} takes the relic “{relic|relic}”.",
+    "bossPhase": "{boss|creep} is enraged: phase 2!",
+    "blessed": "{name} receives the {bless|bless}.",
+    "trollAwake": "A cave troll has woken in the cave (SE)!",
+    "trollRelic": "{name} slays the cave troll: a relic choice!",
+    "trollPotions": "{name} slays the cave troll: five healing potions!",
+    "trollGold": "{name} slays the cave troll: 300 gold!",
+    "nameRefused": "That game name is not allowed. Your game is now called “{room}”.",
+    "renamed": "The game is now called “{room}”.",
+    "unlockFarm": "Farm arena unlocked: F takes you there.",
+    "unlockDuel": "Guild arena unlocked: G takes you there.",
+    "artifactFull": "{name}: inventory full, {gold} gold instead of {item|item}.",
+    "stall": "Connection to the host interrupted … waiting for data.",
+    "helpHintTouch": "Tap to move and attack; tap an ability, then the target. The “?” button shows every gesture.",
+    "questHintTouch": "The quest log button at the top shows what to do next.",
+    "soundHintTouch": "The buttons at the top right switch sound and music; volume is in the ☰ menu.",
+    "soundOffTouch": "Sound off (the button at the top right turns it on)."
+  },
+  "err": {
+    "noTarget": "No target within reach of the mouse pointer.",
+    "tooFar": "The shop is at the castle.",
+    "gold": "Not enough gold.",
+    "full": "Inventory full.",
+    "roomFull": "The room is full (8 players).",
+    "locked": "Not unlocked yet.",
+    "room": "Invalid room code (a–z, 0–9, -).",
+    "connect": "No connection to the server. Is “npm start” running?",
+    "noServer": "Server unreachable: single player only.",
+    "disconnected": "Connection to the server lost.",
+    "crash": "The room was closed because of an error.",
+    "hostLeft": "The host left the game.",
+    "password": "Wrong password.",
+    "gameGone": "That game is gone.",
+    "lockedKills": "Not unlocked yet: {n} more kills.",
+    "castleFull": "The castle is not damaged.",
+    "potionCd": "Potion on cooldown for {s} s.",
+    "gameOver": "This game is already over.",
+    "version": "Your version differs from the host's. Reload the page; if that does not help, the host has to reload."
+  },
+  "bark": {
+    "barbarossa": {
+      "intro": "Has anyone seen my beard?! That was you!"
+    },
+    "johann": {
+      "intro": "I have no land, but I'll take yours!"
+    },
+    "ablass": {
+      "intro": "Your sins? Ten gold a piece, exact change please."
+    },
+    "blackKnight": {
+      "intro": "Give up? Never heard of it. It's not on my coat of arms.",
+      "arms": "Arms are for people who want to wave. I don't want to wave.",
+      "legs": "I haven't gotten shorter. You're just standing too high."
+    }
+  },
+  "help": {
+    "title": "Controls",
+    "move": {
+      "k": "Left/Right click",
+      "d": "Move or attack enemies"
+    },
+    "attack": {
+      "k": "Shift+Click",
+      "d": "Challenge another hero (Guild arena only)"
+    },
+    "q": {
+      "k": "Q",
+      "d": "First ability. Area spells: hold to aim, release to cast"
+    },
+    "w": {
+      "k": "W",
+      "d": "Second ability"
+    },
+    "stop": {
+      "k": "S",
+      "d": "Stop"
+    },
+    "shop": {
+      "k": "B",
+      "d": "Village Shop (at the castle)"
+    },
+    "buy": {
+      "k": "Shift/Ctrl+Click",
+      "d": "Buy 10 or 100 scrolls"
+    },
+    "tp": {
+      "k": "F / G / P / C",
+      "d": "Teleport: Farm, Guild, Portal, Castle"
+    },
+    "camera": {
+      "k": "Arrows / screen edge / Space",
+      "d": "Pan camera / center hero"
+    },
+    "zoom": {
+      "k": "Mouse wheel / + and −",
+      "d": "Zoom"
+    },
+    "chat": {
+      "k": "Enter",
+      "d": "Chat (multiplayer)"
+    },
+    "help": {
+      "k": "H",
+      "d": "This help"
+    },
+    "pause": {
+      "k": "Esc",
+      "d": "Menu / pause (single player)"
+    },
+    "goal": "Goal: hold Castle Mumpitz and upgrade it at the store, stack scrolls with gold, destroy the four barracks, survive the Final Wave, and pass through the portal to defeat the three boss gardens up to Sir Nevertheless.",
+    "e": {
+      "k": "E",
+      "d": "Third ability"
+    },
+    "r": {
+      "k": "R",
+      "d": "Ultimate: powerful, long cooldown"
+    },
+    "cast": {
+      "k": "Click an ability",
+      "d": "Pick the ability, then left-click the map (right-click cancels)"
+    },
+    "potion": {
+      "k": "1 – 9",
+      "d": "Use the item in that inventory slot (potions)"
+    },
+    "sound": {
+      "k": "M / N",
+      "d": "Sound on/off · music on/off (also the buttons at the top)"
+    },
+    "quest": {
+      "k": "J",
+      "d": "Quest log: what to do next (also the button at the top)"
+    },
+    "relic": {
+      "k": "After bosses",
+      "d": "Pick 1 of 3 relics: a perk with a catch, up to 6 per run"
+    },
+    "sec": {
+      "hero": "Hero",
+      "shop": "Shop and travel",
+      "misc": "Camera and more"
+    },
+    "close": "Close",
+    "touch": {
+      "tap": {
+        "k": "Tap",
+        "d": "On the ground: walk. On an enemy: attack."
+      },
+      "ability": {
+        "k": "Ability",
+        "d": "Tap the icon, then tap the target on the map."
+      },
+      "potion": {
+        "k": "Inventory",
+        "d": "Tap a slot: drink a potion."
+      },
+      "shop": {
+        "k": "Store",
+        "d": "At the castle: pick ×10 or ×100 and buy, tap “Sell” and then a slot."
+      },
+      "zoom": {
+        "k": "Two fingers",
+        "d": "Spread or pinch: zoom."
+      },
+      "camera": {
+        "k": "Portrait",
+        "d": "Tap: camera back to the hero. Tap the minimap: look there."
+      },
+      "tp": {
+        "k": "Travel",
+        "d": "Farm, Guild, Portal and Castle: buttons at the bottom right."
+      },
+      "menu": {
+        "k": "☰",
+        "d": "Menu, volume, language, leave the game."
+      }
+    }
+  },
+  "quest": {
+    "fold": "Fold hints",
+    "doneCount": "{n} done",
+    "title": "Quest Log",
+    "now": "NOW",
+    "main": "Main quests",
+    "side": "Side quests",
+    "defend": {
+      "t": "Hold Castle Mumpitz",
+      "d": "The castle is at {hp} %. If it falls, all is lost. Block the waves on the four roads and get stronger at the store before you attack the barracks."
+    },
+    "barracks": {
+      "t": "Destroy the four barracks",
+      "d": "Follow the roads outward to the barracks and tear them down. With all barracks gone, the Final Wave comes, and the later it comes, the stronger it is. Upgrade the castle first."
+    },
+    "final": {
+      "t": "Survive the Final Wave",
+      "d": "When the last barracks falls, everything storms the castle at once. Hold out until no enemy stands. Without walls and archers the castle barely survives it."
+    },
+    "gardens": {
+      "t": "Clear the three boss gardens",
+      "d": "The portal (P) takes you to the boss gardens. Defeat each boss there to move on."
+    },
+    "knight": {
+      "t": "Topple Sir Nevertheless",
+      "d": "Sir Nevertheless, the Stubborn Knight, waits in the final hall. Defeat him to win the game."
+    },
+    "shop": {
+      "t": "Shop in the village store",
+      "d": "Your kills pay gold, and your teammates' kills pay a little. Spend it at the castle store (B) on scrolls and gear."
+    },
+    "camps": {
+      "t": "Hunt the wild camps",
+      "d": "Six camps at the edges and between the lanes: {n} of {total} occupied. Clearing a full camp grants a blessing (speed, attack speed or damage). Every 3 minutes the cave troll (SE) wakes and drops a relic choice."
+    },
+    "farm": {
+      "t": "Unlock the farm arena",
+      "d": "From {of} kills, F takes you to the farm arena with lots of gold and experience. Every kill you fight nearby counts."
+    },
+    "duel": {
+      "t": "Unlock the guild arena",
+      "d": "From {of} kills, G takes you to the Guild arena. 10 bosses come there one after another. Every kill you fight nearby counts."
+    },
+    "artifact": {
+      "t": "Win an artifact",
+      "d": "Defeat an artifact boss in the Guild arena. It drops a mighty artifact; the task counts for the whole party."
+    },
+    "guild": {
+      "t": "Beat the guild boss chain",
+      "d": "In the Guild arena {of} bosses come one after another, each stronger than the last. Defeated: {n} of {of}. Artifact bosses drop artifacts."
+    },
+    "castle": {
+      "t": "Upgrade the castle",
+      "d": "In the store (B), tab “Castle”: repairs, walls (more life) and archers (more arrow damage). Without them the castle usually falls around wave 17."
+    }
+  },
+  "relic": {
+    "title": "Choose a relic",
+    "hint": "Take one – it lasts the whole run. 6 relics at most.",
+    "gral": {
+      "name": "The Holy Grail of Plastic",
+      "up": "10 % of damage taken turns into gold (at most 40 gold per second)",
+      "down": "−15 % healing received"
+    },
+    "ente": {
+      "name": "Squeaky Duck of Serenity",
+      "up": "+15 % cooldown reduction",
+      "down": "Squeaks while sneaking: no double ambush damage"
+    },
+    "klammer": {
+      "name": "Paperclip of Destiny",
+      "up": "Red boss danger zones land 0.5 s later (for the whole party)",
+      "down": "−10 % area of your own spells"
+    },
+    "wurstbrot": {
+      "name": "Sausage Sandwich of Gluttony",
+      "up": "+20 % maximum health",
+      "down": "−8 % movement speed"
+    },
+    "zahnstocher": {
+      "name": "Toothpick of Wrath",
+      "up": "+20 % attack damage",
+      "down": "−10 % maximum health"
+    },
+    "pantoffel": {
+      "name": "Slipper of Retreat",
+      "up": "+15 % movement speed",
+      "down": "−5 % attack damage"
+    },
+    "ablassbrief": {
+      "name": "Forged Letter of Indulgence",
+      "up": "+25 % gold",
+      "down": "−10 % experience"
+    },
+    "kronkorken": {
+      "name": "Bottle-Cap Crown of the Beer King",
+      "up": "+25 % experience",
+      "down": "−10 % gold"
+    },
+    "hufeisen": {
+      "name": "Unlucky Horseshoe",
+      "up": "+20 % attack speed",
+      "down": "+15 % mana cost"
+    },
+    "weihwasser": {
+      "name": "Watered-Down Holy Water",
+      "up": "+25 % healing done",
+      "down": "−8 % attack damage"
+    },
+    "kerze": {
+      "name": "Dripping Votive Candle",
+      "up": "+40 % mana regeneration",
+      "down": "−8 % maximum health"
+    },
+    "kochtopf": {
+      "name": "Herb Witch's Cooking Pot",
+      "up": "+15 % area of your own spells",
+      "down": "+10 % mana cost"
+    },
+    "topfdeckel": {
+      "name": "Peasant Knight's Pot Lid",
+      "up": "−12 % damage taken",
+      "down": "−6 % movement speed"
+    },
+    "bart": {
+      "name": "False Beard of the Fortune Teller",
+      "up": "+8 % cooldown reduction",
+      "down": "−10 % healing received"
+    },
+    "socke": {
+      "name": "Holey Sock of the Leech",
+      "up": "+8 % lifesteal (normal attacks)",
+      "down": "−10 % armor"
+    }
+  },
+  "mut": {
+    "inflation": {
+      "name": "Inflation",
+      "d": "Shop prices rise by 5 % every 2 minutes (up to +50 %), but kills drop +20 % gold."
+    },
+    "wucher": {
+      "name": "Usury",
+      "d": "Tomes and potions cost 50 % more."
+    },
+    "zehnt": {
+      "name": "The Tithe",
+      "d": "The church keeps it all: selling items gives no gold."
+    },
+    "verstimmt": {
+      "name": "Out-of-Tune Instruments",
+      "d": "Red boss danger zones are 25 % larger, but you gain +25 % experience."
+    },
+    "hetzpredigt": {
+      "name": "Rabble-Rousing Sermon",
+      "d": "Riled-up enemies move 15 % faster."
+    },
+    "pestjahr": {
+      "name": "Plague Year",
+      "d": "All enemies, bosses included, have 25 % more health."
+    },
+    "laktose": {
+      "name": "Lactose Intolerance",
+      "d": "Healing spells slow the healed hero by 30 % for 1.5 s, but you choose from 4 relics instead of 3."
+    },
+    "fastenzeit": {
+      "name": "Lent",
+      "d": "All heroes have 15 % less maximum health."
+    },
+    "bussgang": {
+      "name": "Walk of Penance",
+      "d": "Fallen heroes take 50 % longer to respawn."
+    }
+  },
+  "sins": {
+    "done": "Done",
+    "total": "Total indulgence",
+    "button": "Catalogue of Sins",
+    "intro": "Pick at most one sin per column. Each one raises the indulgence multiplier for gold.",
+    "none": "No sin",
+    "ablass": "Indulgence +{v} %",
+    "cat": {
+      "economy": "Economy",
+      "mechanics": "Mechanics",
+      "hero": "Hero"
+    },
+    "hostNote": "In multiplayer the sins of the host who opens the room apply.",
+    "hostRules": "The host's sins apply: {list}.",
+    "hostNone": "The host plays without sins."
+  },
+  "bless": {
+    "pack": {
+      "name": "Pack Blessing",
+      "d": "+{v} % move speed"
+    },
+    "hunt": {
+      "name": "Poacher's Blessing",
+      "d": "+{v} % attack speed"
+    },
+    "cave": {
+      "name": "Cave Blessing",
+      "d": "+{v} % damage"
+    }
+  },
+  "lobby": {
+    "server": "Games on this server:",
+    "none": "No open games right now."
+  },
+  "gm": {
+    "title": "Siege Happens",
+    "sub": "{hero}, level {lvl}",
+    "wave": "Wave",
+    "time": "Time",
+    "kills": "Kills",
+    "castle": "Castle",
+    "soloLeave": "End match",
+    "soloHint": "The match ends here and this run's progress is lost.",
+    "hostLeave": "End match",
+    "hostHint": "You are the host: the room closes and everyone is disconnected.",
+    "guestLeave": "End match",
+    "guestHint": "Your hero stays in the room; you can rejoin.",
+    "keys": {
+      "click": {
+        "k": "Click",
+        "d": "Move, attack enemies"
+      },
+      "abil": {
+        "k": "Q W E R",
+        "d": "Abilities (R: ultimate)"
+      },
+      "item": {
+        "k": "1 – 9",
+        "d": "Use item"
+      },
+      "stop": {
+        "k": "S",
+        "d": "Stop"
+      },
+      "shop": {
+        "k": "B",
+        "d": "Village shop"
+      },
+      "tp": {
+        "k": "F G P C",
+        "d": "Teleport: farm, guild, portal, castle"
+      },
+      "cam": {
+        "k": "Arrows / Space",
+        "d": "Pan camera / center hero"
+      },
+      "zoom": {
+        "k": "Wheel / + −",
+        "d": "Zoom"
+      },
+      "hq": {
+        "k": "H / J",
+        "d": "Help / quest log"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Chat (multiplayer)"
+      },
+      "snd": {
+        "k": "M / N",
+        "d": "Sound / music"
+      },
+      "esc": {
+        "k": "Esc",
+        "d": "Menu, pause when alone"
+      }
+    },
+    "touch": {
+      "tap": {
+        "k": "Tap",
+        "d": "Move, attack enemies"
+      },
+      "pinch": {
+        "k": "Two fingers",
+        "d": "Zoom"
+      },
+      "portrait": {
+        "k": "Portrait",
+        "d": "Camera to the hero"
+      }
+    }
+  }
+}

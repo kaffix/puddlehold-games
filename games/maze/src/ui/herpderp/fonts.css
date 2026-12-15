@@ -1,0 +1,12 @@
+/* HerpDerp skin fonts (OFL, licences next to the files). Grid-drawn pixel faces: sharp only at
+   their design size and its multiples (Jersey 10: 56/3 px, Micro 5: 11 px), no bold or italic. */
+@font-face {
+  font-family: 'Jersey 10';
+  src: url(./Jersey10.woff2) format('woff2'), url(./Jersey10.ttf) format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Micro 5';
+  src: url(./Micro5.ttf) format('truetype');
+  font-display: swap;
+}

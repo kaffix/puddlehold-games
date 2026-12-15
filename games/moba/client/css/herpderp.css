@@ -1,0 +1,213 @@
+/* HerpDerp skin: cartoony doodle interface with thick dark outlines, flat brown slabs and
+   bright parchment. Loaded only (render/style.js adds the html class
+   and this stylesheet); it scopes its rules under .style-herpderp.
+   Panels are plain brown with gold ornaments in the corners only (9-slice panel.png, drawn by
+   scripts/ui-panel.py); no wood grain, so text stays readable. The fonts are Jersey 10 and
+   Micro 5 (OFL, assets/herpderp/ui/fonts), grid-drawn pixel faces with Latin-1 umlauts. They
+   are sharp only at their design size (Jersey 10: 56/3 px, Micro 5: 11 px), so the skin uses
+   exactly those sizes everywhere and never synthesises bold or italic. */
+@font-face {
+  font-family: 'Jersey 10';
+  src: url(/assets/Jersey10.woff2) format('woff2'), url(../assets/herpderp/ui/fonts/Jersey10.ttf) format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Micro 5';
+  src: url(../assets/herpderp/ui/fonts/Micro5.ttf) format('truetype');
+  font-display: swap;
+}
+html.style-herpderp {
+  --wood: #6e3f1c;
+  --wood-dark: #3a2210;
+  --wood-light: #8f5a2c;
+  --parch: #fff1c2;
+  --parch-dark: #e8c982;
+  --gold: #ffd43a;
+  --gold-dark: #2b1a0e;
+  --ink: #2b1a0e;
+  --text: #fff6dc;
+  --muted: #eed9a8;
+  /* Readable text (15.11.2026): a plain sans face for all text; Jersey 10 only for gold titles
+     (--title at --tpx or --px2, its sharp sizes). */
+  --serif: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --title: 'Jersey 10', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --px: 15px;
+  --tpx: 18.667px;
+  --px2: 37.333px;
+  --tiny: 600 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --canvas-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --canvas-px: 0;
+  --wood-tex: linear-gradient(var(--wood), var(--wood));
+  --parch-tex: linear-gradient(#fff5d0, #efd48f);
+  --rim: 0 0 0 3px #2b1a0e, 0 8px 0 rgba(0,0,0,.25);
+  /* 1 px ink outline around glyphs on coloured backgrounds (bars, buttons on gold). */
+  --ink-outline: 1px 0 0 #2b1a0e, -1px 0 0 #2b1a0e, 0 1px 0 #2b1a0e, 0 -1px 0 #2b1a0e, 1px 1px 0 #2b1a0e, -1px 1px 0 #2b1a0e, 1px -1px 0 #2b1a0e, -1px -1px 0 #2b1a0e;
+  --hd-panel: url(../assets/herpderp/ui/panel.png);
+  --hd-parch: url(../assets/herpderp/ui/parchment.png);
+  --hd-slot: url(../assets/herpderp/ui/slot.png);
+}
+html.style-herpderp { font-synthesis: none; }
+html.style-herpderp body { -webkit-font-smoothing: antialiased; font-family: var(--serif); }
+/* One design size for all text: every font-size, weight, style and tracking of the base sheet
+   is overridden; !important because the base sheet's compound and id selectors outrank `*`. */
+html.style-herpderp *, html.style-herpderp *::before, html.style-herpderp *::after {
+  font-size: var(--px) !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: 0 !important;
+}
+/* Gold titles keep the pixel face. */
+html.style-herpderp :is(h1, h2, h3, h4, .logo, .hero-name):not(.hero-card h3, .hero-detail h3) { font-family: var(--title) !important; font-size: var(--tpx) !important; font-weight: 400 !important; -webkit-font-smoothing: none; }
+html.style-herpderp :is(.logo, #end h1) { font-size: var(--px2) !important; }
+html.style-herpderp :is(#respawn, .tb-mid .sc, .tb-hero .rs) { font-size: 26px !important; font-weight: 700 !important; }
+html.style-herpderp .btn.big { font-family: var(--serif) !important; font-size: 18px !important; font-weight: 700 !important; }
+html.style-herpderp :is(.hero-card, .hero-detail) h3 { font-family: var(--serif) !important; font-weight: 700 !important; line-height: 1.2; }
+html.style-herpderp :is(.slot .charges, #questlog .q.now .tt::after, #help .sc-sec li, #help kbd, #help .sc-desc, #help .sc-keys i, #help .sc-goal) { font: var(--tiny) !important; }
+
+/* Panels: flat brown slab, thick ink outline, flat drop shadow, gold ornaments in the corners.
+   The ornament corners are 36 px, so only panels tall enough get the 9-slice; the strip-shaped
+   top bar and player list stay plain. */
+html.style-herpderp .panel,
+html.style-herpderp #topbar,
+html.style-herpderp #bottom,
+html.style-herpderp #players,
+html.style-herpderp #questlog,
+html.style-herpderp #tooltip,
+html.style-herpderp #phase-banner {
+  background: var(--wood); border: 3px solid #2b1a0e; border-radius: 14px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.28), inset 0 2px 0 var(--wood-light);
+}
+html.style-herpderp .panel,
+html.style-herpderp #bottom,
+html.style-herpderp #questlog {
+  border-width: 12px; border-image-source: var(--hd-panel); border-image-slice: 36 fill; border-image-width: 36px; border-image-repeat: round;
+}
+html.style-herpderp .panel { padding: 22px 26px; }
+html.style-herpderp #shop { padding: 14px 18px; }
+html.style-herpderp #questlog { padding: 18px 22px 22px; }
+/* Top bar as in Lords: floating strip with rounded ends, gold studs and round buttons. */
+html.style-herpderp #topbar { border-top: 0; border-radius: 0 0 26px 26px; padding: 6px 30px 7px; gap: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.28), inset 0 2px 0 var(--wood-light), inset 0 -3px 0 var(--wood-dark); }
+html.style-herpderp #topbar::before, html.style-herpderp #topbar::after { content: ''; position: absolute; bottom: 8px; width: 9px; height: 9px; background: var(--gold); border: 2px solid #2b1a0e; transform: rotate(45deg); }
+html.style-herpderp #topbar::before { left: 9px; }
+html.style-herpderp #topbar::after { right: 9px; }
+html.style-herpderp .tb-item.clock b { color: var(--muted); text-shadow: 1px 1px 0 #2b1a0e; }
+html.style-herpderp :is(#topbar, #tl-bar, #tr-bar) .btn.tiny { position: relative; width: 30px; height: 30px; padding: 0; border: 3px solid #2b1a0e; border-radius: 50%; box-shadow: 0 3px 0 #2b1a0e, inset 0 2px 0 rgba(255,255,255,.45); }
+html.style-herpderp :is(#topbar, #tl-bar, #tr-bar) .btn.tiny:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b1a0e; }
+html.style-herpderp :is(#topbar, #tl-bar) .btn.tiny.on, html.style-herpderp #tl-bar #btn-lock.on { background: var(--gold); }
+/* The bottom bar is only a row of small plates (style.css), no panel of its own. */
+html.style-herpderp #bottom { background: none; border: 0; border-image-source: none; box-shadow: none; padding: 0 0 4px; width: max-content; }
+html.style-herpderp #bottom > * { background: rgba(43,26,14,.86); border: 3px solid #2b1a0e; border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.08); }
+html.style-herpderp #players { padding: 6px 12px; }
+html.style-herpderp .panel.ornate h1 { color: var(--gold); text-shadow: var(--ink-outline), 3px 3px 0 #2b1a0e; }
+
+/* Buttons: fat rounded pills with an ink outline that bounce on press. Ink text on orange
+   reads best; disabled ones turn into a dull brown slab with muted text. */
+html.style-herpderp .btn {
+  background: linear-gradient(#ffb64a, #ec8c22); color: #2b1a0e; border: 3px solid #2b1a0e; border-radius: 12px;
+  text-shadow: none; box-shadow: 0 4px 0 #2b1a0e, inset 0 2px 0 rgba(255,255,255,.45);
+}
+html.style-herpderp .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 5px 0 #2b1a0e, inset 0 2px 0 rgba(255,255,255,.45); }
+html.style-herpderp .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #2b1a0e; background: linear-gradient(#e07f1f, #c86a14); }
+html.style-herpderp .btn.active { background: var(--gold); box-shadow: 0 2px 0 #2b1a0e, inset 0 0 0 3px #b8860b; }
+html.style-herpderp .btn:disabled { background: #55361a; color: #c7ad84; box-shadow: 0 3px 0 #2b1a0e; }
+html.style-herpderp .btn.tiny { border-radius: 9px; border-width: 2px; box-shadow: 0 2px 0 #2b1a0e; line-height: 1; }
+html.style-herpderp .btn.tiny.on, html.style-herpderp #btn-lock.on { background: var(--gold); }
+html.style-herpderp .plaque:disabled { opacity: 1; background: #c9b088; color: #5a4120; border-image-source: none; border: 3px solid #5a4120; }
+/* Flat parchment plaques with a plain dark rim (no border image: its light edge showed as a
+   white pixel seam around the shop button); the locked ones only lose contrast. */
+html.style-herpderp .plaque { background: #ead6a4; color: #2b1a0e; border: 3px solid #5a4120; border-image: none; border-radius: 10px; box-shadow: 0 3px 0 #2b1a0e; }
+html.style-herpderp .plaque:hover:not(:disabled) { border-color: #2b1a0e; filter: brightness(1.04); }
+
+/* Bars: rounded tubes with an ink outline; the value sits inside the tube with a 1 px ink
+   outline so it stays legible on red, blue and the dark empty part alike. The span's
+   line-height equals the inner height (border-box), so nothing overlaps the rim. */
+html.style-herpderp .bar { height: 22px; background: #2a1708; border: 3px solid #2b1a0e; border-radius: 11px; margin: 4px 0; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+html.style-herpderp .bar.thin { height: 10px; border-width: 2px; border-radius: 5px; }
+html.style-herpderp .bar .fill { border-radius: 8px; box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.25); }
+html.style-herpderp .bar .fill.hp { background: linear-gradient(#ff7a60, #d42a1c); }
+html.style-herpderp .bar .fill.mp { background: linear-gradient(#6fb2ff, #1e5fd4); }
+html.style-herpderp .bar .fill.xp { background: linear-gradient(#ffe06a, #d9a01a); }
+html.style-herpderp .bar span { line-height: 16px; color: #fff6dc; text-shadow: var(--ink-outline); }
+html.style-herpderp .bar.boss { height: 26px; }
+html.style-herpderp .bar.boss span { line-height: 20px; }
+html.style-herpderp .boss-name { text-shadow: var(--ink-outline), 0 3px 0 #2b1a0e; }
+html.style-herpderp .tb-item.castle .bar { height: 20px; width: 190px; margin: 0; }
+html.style-herpderp .tb-item.castle .bar span { line-height: 14px; }
+html.style-herpderp .vitals { width: 290px; }
+html.style-herpderp .hero-name { margin-bottom: 2px; }
+
+/* Slots, portrait and minimap: ink outlines, dark backs. */
+html.style-herpderp .slot { border: 3px solid #2b1a0e; border-radius: 12px; background: #5a3a1c; box-shadow: 0 3px 0 rgba(0,0,0,.3); border-image-source: var(--hd-slot); border-image-slice: 8 fill; border-image-width: 8px; }
+html.style-herpderp .slot:hover { filter: brightness(1.12); }
+html.style-herpderp .slot.ult { border-color: #7a3ad0; }
+html.style-herpderp .slot.armed { border-color: #fff; box-shadow: 0 0 0 3px var(--gold), 0 3px 0 rgba(0,0,0,.3); }
+html.style-herpderp .abilities, html.style-herpderp .inventory { background: rgba(43,26,14,.45); border-radius: 12px; }
+/* Portrait in the HUD and on the hero cards: one square frame, the same as the slots. */
+html.style-herpderp .portrait-box, html.style-herpderp .hero-card canvas { border: 3px solid #2b1a0e; border-radius: 10px; background: #2a1a10; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+html.style-herpderp .portrait-box canvas { border-radius: 7px; }
+html.style-herpderp .portrait-box .lvl { border: 3px solid #2b1a0e; }
+html.style-herpderp #minimap { border: 3px solid #2b1a0e; border-radius: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+html.style-herpderp .mini-frame { border: 3px solid #2b1a0e; border-radius: 10px; background: #3a2210; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+/* Columns may not grow past a third of the row: the pixel font's "Angr./s 1.19" otherwise
+   pushes the right column over the container edge. */
+html.style-herpderp .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 6px; text-shadow: none; }
+html.style-herpderp .stats span { background: rgba(43,26,14,.45); border-radius: 8px; padding: 2px 5px; gap: 4px; min-width: 0; }
+html.style-herpderp .coin { border: 2px solid #2b1a0e; }
+html.style-herpderp .hero-card, html.style-herpderp .hero-detail { border: 3px solid #2b1a0e; border-radius: 16px; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+/* The pixel font is wide: break names only at spaces, never inside a word. */
+html.style-herpderp .hero-card h3 { hyphens: manual; overflow-wrap: normal; letter-spacing: 0; }
+html.style-herpderp .hero-detail h3 { color: #3a220c; text-shadow: none; }
+html.style-herpderp .hero-card.selected { border-color: #2b1a0e; box-shadow: 0 0 0 4px var(--gold), 0 5px 0 rgba(0,0,0,.3); }
+
+/* Shop, chat, feed and quest log. */
+html.style-herpderp .shop-item { border: 2px solid #2b1a0e; border-radius: 10px; }
+html.style-herpderp #chat-log, html.style-herpderp #feed div { background: rgba(255,241,194,.92); color: #2b1a0e; border: 2px solid #2b1a0e; border-radius: 10px; text-shadow: none; }
+html.style-herpderp #feed div.chat { border-left: 6px solid #3f8fe0; }
+html.style-herpderp #feed div.err { border-left: 6px solid #e2554a; color: #8a1a10; }
+html.style-herpderp #chat-input { border: 3px solid #2b1a0e; border-radius: 10px; font-family: var(--serif); }
+html.style-herpderp #questlog h3, html.style-herpderp #questlog h4, html.style-herpderp .shop-head h3, html.style-herpderp .hero-name, html.style-herpderp .tb-item b { color: var(--gold); text-shadow: 1px 1px 0 #2b1a0e; }
+html.style-herpderp input, html.style-herpderp select { border: 3px solid #2b1a0e; border-radius: 10px; background: var(--parch-tex); color: #2b1a0e; font-family: var(--serif); }
+
+/* Phones in landscape: the base sheet narrows .vitals below 1100 px, and the skin's wider
+   vitals rule above would override it (higher specificity), pushing the side column off screen. */
+@media (max-width: 1100px) {
+  html.style-herpderp .vitals { width: 170px; }
+  html.style-herpderp .stats { gap: 2px 3px; margin-top: 3px; letter-spacing: 0; }
+  /* Two columns: the pixel font's labels do not fit three across 170 px. */
+  html.style-herpderp .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.style-herpderp .stats span { padding: 0 4px; gap: 3px; }
+  html.style-herpderp #topbar { padding: 4px 8px; gap: 4px 8px; }
+  html.style-herpderp .tb-item.castle .bar { width: 120px; height: 18px; }
+  html.style-herpderp .tb-item.castle .bar span { line-height: 12px; }
+  html.style-herpderp #questlog { padding: 12px 14px 14px; }
+  html.style-herpderp .bar.boss { height: 22px; }
+  html.style-herpderp .bar.boss span { line-height: 16px; }
+  /* No room for ornament corners or the wide padding on a phone: plain rim, tighter gaps. */
+}
+
+/* Short windows: the quest log gives up its wide padding, and below 520 px its ornament rim,
+   so the compact log (hud.js fitQuests) fits without scrolling in this skin too. */
+@media (max-height: 700px) {
+  html.style-herpderp #questlog { padding: 10px 14px 12px; }
+}
+@media (max-height: 520px) {
+  html.style-herpderp #questlog { border-image-source: none; border-width: 3px; padding: 6px 10px 8px; }
+}
+
+/* Landscape phones: no ornament corners or wide padding on the menu panels; card names stay in
+   the readable size and are cut with an ellipsis instead of shrinking. */
+@media (max-height: 520px) {
+  html.style-herpderp .panel { border-width: 3px; border-image-source: none; padding: 8px 14px 10px; }
+  html.style-herpderp .panel.hero-panel { padding: 6px 12px 8px; }
+  html.style-herpderp .hero-card h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  html.style-herpderp .hero-card .role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  /* Three wider columns so most names fit in the pixel font. */
+  html.style-herpderp .hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 20 heroes in three columns are taller than the panel: the grid scrolls and the detail and
+     start button keep their rows instead of being squashed under the cards. */
+  html.style-herpderp .hero-select { grid-template-rows: minmax(0, 1fr) minmax(0, 0.5fr); }
+  html.style-herpderp .hero-grid { overflow-y: auto; min-height: 0; }
+  html.style-herpderp .hero-card canvas { height: auto; } /* square by aspect-ratio, not --pz */
+  /* The base sheet pins every font-size with !important; 14 px lets "Nostradamus" fit a 3-column card (as in Siege). */
+  html.style-herpderp .hero-card h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: break-word; font-size: 14px !important; line-height: 1.1; }
+  html.style-herpderp .hero-card .role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

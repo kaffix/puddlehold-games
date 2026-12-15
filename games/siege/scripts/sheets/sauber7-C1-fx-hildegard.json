@@ -1,0 +1,108 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C1-fx-hildegard.",
+ "map": {
+  "fx_herbHeal_0": "fx_herbHeal_0",
+  "fx_herbHeal_1": "fx_herbHeal_1",
+  "fx_herbHeal_2": "fx_herbHeal_2",
+  "fx_herbHeal_3": "fx_herbHeal_3",
+  "fx_herbHeal_4": "fx_herbHeal_4",
+  "fx_visionPct_0": "fx_visionPct_0",
+  "fx_visionPct_1": "fx_visionPct_1",
+  "fx_visionPct_2": "fx_visionPct_2",
+  "fx_visionPct_3": "fx_visionPct_3",
+  "fx_visionPct_4": "fx_visionPct_4",
+  "fx_nettleField_0": "fx_nettleField_0",
+  "fx_nettleField_1": "fx_nettleField_1",
+  "fx_nettleField_2": "fx_nettleField_2",
+  "fx_nettleField_3": "fx_nettleField_3",
+  "fx_nettleField_4": "fx_nettleField_4",
+  "fx_revelation_0": "fx_revelation_0",
+  "fx_revelation_1": "fx_revelation_1",
+  "fx_revelation_2": "fx_revelation_2",
+  "fx_revelation_3": "fx_revelation_3",
+  "fx_revelation_4": "fx_revelation_4"
+ },
+ "drop": [],
+ "anchor": {
+  "fx_herbHeal_0": [
+   0.5,
+   0.75
+  ],
+  "fx_herbHeal_1": [
+   0.5,
+   0.75
+  ],
+  "fx_herbHeal_2": [
+   0.5,
+   0.75
+  ],
+  "fx_herbHeal_3": [
+   0.5,
+   0.75
+  ],
+  "fx_herbHeal_4": [
+   0.5,
+   0.75
+  ],
+  "fx_visionPct_0": [
+   0.5,
+   0.75
+  ],
+  "fx_visionPct_1": [
+   0.5,
+   0.75
+  ],
+  "fx_visionPct_2": [
+   0.5,
+   0.75
+  ],
+  "fx_visionPct_3": [
+   0.5,
+   0.75
+  ],
+  "fx_visionPct_4": [
+   0.5,
+   0.75
+  ],
+  "fx_nettleField_0": [
+   0.5,
+   0.75
+  ],
+  "fx_nettleField_1": [
+   0.5,
+   0.75
+  ],
+  "fx_nettleField_2": [
+   0.5,
+   0.75
+  ],
+  "fx_nettleField_3": [
+   0.5,
+   0.75
+  ],
+  "fx_nettleField_4": [
+   0.5,
+   0.75
+  ],
+  "fx_revelation_0": [
+   0.5,
+   0.75
+  ],
+  "fx_revelation_1": [
+   0.5,
+   0.75
+  ],
+  "fx_revelation_2": [
+   0.5,
+   0.75
+  ],
+  "fx_revelation_3": [
+   0.5,
+   0.75
+  ],
+  "fx_revelation_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

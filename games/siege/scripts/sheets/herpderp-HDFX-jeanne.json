@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-jeanne.",
+ "all": true,
+ "drop": [
+  "fx_bannerCharge",
+  "fx_blazingFaith",
+  "fx_divineShield",
+  "fx_holyFlame"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

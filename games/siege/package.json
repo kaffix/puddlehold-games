@@ -1,0 +1,29 @@
+{
+  "name": "puddlehold-siege",
+  "version": "0.1.0",
+  "description": "Puddlehold: Siege Happens - cooperative medieval-satire hero siege for the browser",
+  "type": "module",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-syntax.js && node scripts/check-i18n.js && node scripts/check-sprites.js",
+    "electron": "electron .",
+    "build:static": "node scripts/build-static.js",
+    "atlas": "python3 scripts/atlas.py herpderp --v6",
+    "sprites:lod": "python3 scripts/lod.py herpderp",
+    "sprites:clean": "python3 scripts/pixclean.py herpderp",
+    "sprites:sheets": "python3 scripts/sheet-import.py --all",
+    "sprites:funnyderpy": "python3 scripts/funnyderpy-import.py --all",
+    "lobby:import": "node scripts/import-lobby.js ../..",
+    "hud:import": "node scripts/import-hud.js ../.."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

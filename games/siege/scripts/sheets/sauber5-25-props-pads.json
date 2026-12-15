@@ -1,0 +1,13 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 5 (re-keyed, replaces earlier rounds): 25-props-pads.",
+ "all": true,
+ "map": {
+  "silver": "coins2",
+  "pad_castle": "pad_shop",
+  "pad_guild": "pad_duel"
+ },
+ "drop": [
+  "fence2",
+  "pillar2"
+ ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Puddlehold</title>
+<!-- fallback without JavaScript; late enough that the script below can keep ?room= and #hash -->
+<meta http-equiv="refresh" content="3; url=/zaun/">
+<link rel="canonical" href="https://puddlehold.com/zaun/">
+<script>
+// Maze became Zaunwacht (/zaun/). Drop the old offline copy first, so an installed Maze does not keep showing the old game.
+(function () {
+  var go = function () { location.replace('/zaun/' + location.search + location.hash); };
+  try {
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.filter(function (r) { return r.scope.indexOf('/maze/') >= 0; }).map(function (r) { return r.unregister(); }));
+      }).then(go, go);
+      return;
+    }
+  } catch (e) { /* fall through */ }
+  go();
+})();
+</script>
+</head><body><a href="/zaun/">puddlehold.com/zaun/</a></body></html>

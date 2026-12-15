@@ -1,0 +1,928 @@
+{
+  "menu": {
+    "allGames": "← Alle Spiele",
+    "subtitle": "Ein Puddlehold-Spiel",
+    "tagline": "Verteidigt Burg Mumpitz gegen Mistgabeln, Mönche und Mittelmaß.",
+    "name": "Dein Name",
+    "difficulty": "Schwierigkeit",
+    "style": "Grafikstil",
+    "defaultName": "Ritter",
+    "p2pConnecting": "Verbinde …",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "chatRules": "Chat-Regeln",
+    "loading": "Lade Grafiken …",
+    "rejoin": "Wieder beitreten",
+    "rejoinNote": "Du warst zuletzt in „{room}“.",
+    "pcHint": "Siege Happens ist für den PC gemacht. Am Handy geht es, mit Maus und Tastatur spielt es sich am besten."
+  },
+  "style": {
+    "herpderp": "HerpDerp"
+  },
+  "diff": {
+    "easy": "Leicht",
+    "normal": "Normal",
+    "hard": "Schwer"
+  },
+  "select": {
+    "pick": "Wähle einen Helden, dann stehen hier seine Fähigkeiten.",
+    "title": "Wähle deinen Helden",
+    "back": "‹ Zurück",
+    "start": "Los geht’s",
+    "loading": "Lade Grafik … {p} %"
+  },
+  "hud": {
+    "wave": "Welle",
+    "next": "Nächste in",
+    "castle": "Burg Mumpitz",
+    "barracks": "Kasernen",
+    "kills": "Kills",
+    "shop": "Dorf-Laden (B)",
+    "lvl": "Stufe",
+    "killsShort": "Kills",
+    "dmg": "Schaden",
+    "armor": "Rüstung",
+    "as": "Angr./s",
+    "respawn": "Du bist gefallen. Wiederbelebung in {s} s …",
+    "goldShort": "Gold",
+    "room": "Raum",
+    "roomSolo": "Einzelspiel",
+    "roomCopy": "Klicken kopiert den Einladungslink",
+    "musicOn": "Musik an",
+    "musicOff": "Musik aus",
+    "lockOn": "Maus im Spielfenster halten",
+    "lockOff": "Maus freigeben (Esc)",
+    "chatEmpty": "Noch keine Nachrichten.",
+    "ablass": "Ablass",
+    "bless": "{name}: {d}, noch {s} s"
+  },
+  "phase": {
+    "final": "Die Finale Welle bricht aus!",
+    "portal": "Das Portal ist offen: {zone|zone} wartet (P)"
+  },
+  "shop": {
+    "title": "Dorf-Laden",
+    "tomes": "Pergamente",
+    "gear": "Ausrüstung",
+    "castle": "Burg",
+    "hint": "Klick: 1 · Shift+Klick: 10 Pergamente / 5 Tränke · Strg+Klick: 100 Pergamente / 20 Tränke. Rechtsklick auf Inventar: verkaufen.",
+    "rise": "Preis steigt um {p} % des Grundpreises je gekauftem Exemplar. Bisher gekauft: {n}. Nächstes: {next} Gold.",
+    "tooFar": "Zu weit weg: Der Laden ist an der Burg.",
+    "sellHint": "Rechtsklick an der Burg: für 50 % verkaufen",
+    "useHint": "Klick oder Taste {n}: trinken",
+    "stackHint": "Mehrfachkauf: jedes weitere gleiche Item wirkt halb so stark.",
+    "sellMode": "Verkaufen",
+    "sellModeHint": "Tippe ein Inventarfeld an, um es für 50 % zu verkaufen."
+  },
+  "tp": {
+    "farm": "Hof",
+    "duel": "Gilde",
+    "portal": "Portal",
+    "castle": "Burg",
+    "farmDesc": "Teleport in die Bauernhof-Farm-Arena (XP und Gold). Ab {n} Kills.",
+    "duelDesc": "Teleport zur Gilden-Arena: 10 Bosse nacheinander, jeder stärker. Helden dürfen sich dort duellieren (Shift+Klick). Ab {n} Kills.",
+    "portalDesc": "Öffnet sich nach der Finalen Welle: Boss-Gärten bis zum Endboss-Saal.",
+    "castleDesc": "Zurück zur Burg Mumpitz."
+  },
+  "end": {
+    "again": "Zum Hauptmenü",
+    "victory": "Sieg!",
+    "defeat": "Niederlage",
+    "victoryText": "Sir Trotzdem liegt am Boden und behauptet, das sei alles Teil seines Plans. Mumpitz ist gerettet.",
+    "defeatText": "Burg Mumpitz ist gefallen. Die Bauern feiern mit Mistgabeln und lauwarmem Bier.",
+    "summary": "Erreichte Welle: {w} · Kills gesamt: {k}",
+    "player": "Spieler",
+    "hero": "Held",
+    "record": "Neuer Rekord! Platz {r} in der Bestenliste.",
+    "enter": "Eintragen",
+    "nickHint": "Spitzname, 3–10 Zeichen. Kein echter Name: der Eintrag ist öffentlich auf puddlehold.com.",
+    "nickBad": "Spitzname ungültig oder nicht erlaubt.",
+    "nickExpired": "Zu spät, der Platz ist schon vergeben.",
+    "nickNetwork": "Die Chronik ist gerade nicht erreichbar.",
+    "top": "Bestenliste",
+    "wave": "Welle",
+    "win": "Sieg",
+    "loss": "Niederlage"
+  },
+  "attr": {
+    "str": "STR",
+    "agi": "GES",
+    "int": "INT",
+    "strLong": "Stärke",
+    "agiLong": "Geschick",
+    "intLong": "Intelligenz"
+  },
+  "hero": {
+    "karl": {
+      "name": "Kaiser Karl der Kahle",
+      "role": "Stärke · Tank"
+    },
+    "hildegard": {
+      "name": "Hildegard von Bingen",
+      "role": "Intelligenz · Heilerin"
+    },
+    "robin": {
+      "name": "Robin von Loxley",
+      "role": "Geschick · Fernkampf"
+    },
+    "jeanne": {
+      "name": "Jeanne d'Arc",
+      "role": "Stärke · Kämpferin"
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligenz · Magier"
+    },
+    "lancelot": {
+      "name": "Sir Lancelot der Rostige",
+      "role": "Stärke · Tank"
+    },
+    "glyphosat": {
+      "name": "Alchemist Paracelsus",
+      "role": "Intelligenz · Gift"
+    },
+    "papst": {
+      "name": "Papst Johannes der Gierige",
+      "role": "Intelligenz · Gold-Support"
+    },
+    "barde": {
+      "name": "Barde Falschgesang",
+      "role": "Geschick · Kontrolle"
+    },
+    "kuschelbaer": {
+      "name": "Folterknecht Kuschelbaer",
+      "role": "Stärke · Störer"
+    },
+    "partyTag": "Gruppenheld: stark im Team, allein schwerer",
+    "partyShort": "Gruppe"
+  },
+  "ability": {
+    "roar": {
+      "name": "Kaiserliche Provokation",
+      "desc": "Alle Gegner in der Nähe müssen Karl 4 s lang angreifen; er erhält dabei Bonus-Rüstung."
+    },
+    "herbHeal": {
+      "name": "Dinkelsegen",
+      "desc": "Heilt alle Verbündeten in der Nähe (skaliert mit INT) und flickt etwas Burgmauer."
+    },
+    "arrowRain": {
+      "name": "Pfeilregen der Gerechtigkeit (Ultimate)",
+      "desc": "Vier Pfeilsalven in 3 s auf ein weites Gebiet (skaliert mit GES)."
+    },
+    "taxShot": {
+      "name": "Steuerflucht-Schuss",
+      "desc": "Starker Schuss mit Steuerbescheid. Stirbt ein normaler Gegner, gibt es vierfache Beute plus Bonus; bei Bossen höchstens 500 Gold extra."
+    },
+    "holyAura": {
+      "name": "Heilige Aura",
+      "desc": "Passiv: Verbündete in der Nähe erhalten Rüstung und Regeneration."
+    },
+    "divineShield": {
+      "name": "Eiserner Glaube",
+      "desc": "4 s lang unverwundbar."
+    },
+    "doomMeteor": {
+      "name": "Vorhergesagter Einschlag",
+      "desc": "Nach 1 s schlägt ein Meteor ein: hoher Flächenschaden und kurze Betäubung."
+    },
+    "baldGleam": {
+      "name": "Glatzenspiegel",
+      "desc": "Die Sonne blitzt von der kaiserlichen Glatze: Gegner im Umkreis nehmen Schaden und sind kurz geblendet (betäubt)."
+    },
+    "nettleField": {
+      "name": "Bitterwurz",
+      "desc": "Bittere Wurzeln brechen 5 s lang aus dem Boden: Schaden über Zeit, Gegner darin sind verlangsamt."
+    },
+    "revelation": {
+      "name": "Vision der Harmonie (Ultimate)",
+      "desc": "Alle Helden auf der Karte werden vollständig geheilt, erhalten 50 % Mana und werden von Betäubung befreit. Die Burg wird repariert."
+    },
+    "bannerCharge": {
+      "name": "Banner des Mutes",
+      "desc": "Jeanne stürmt mit dem Banner zum Ziel, betäubt es und trifft alle drumherum. Verbündete in der Nähe laufen und schlagen 4 s schneller."
+    },
+    "blazingFaith": {
+      "name": "Säuberung von Orléans (Ultimate)",
+      "desc": "Heiliges Feuer trifft und betäubt alle Gegner um Jeanne. Verbündete Helden in der Nähe werden um 30 % geheilt und greifen 8 s schneller an. 8 s lang brennt jede Sekunde Feuer um Jeanne, wohin sie auch geht."
+    },
+    "plagueProphecy": {
+      "name": "Fluch des Unglücks",
+      "desc": "Verflucht ein Gebiet 5 s lang: der Schaden wird jede Sekunde stärker, und Verfluchte verfehlen oft."
+    },
+    "endOfDays": {
+      "name": "Apokalypse 1599 (Ultimate)",
+      "desc": "Nach 2 s Vorwarnung schlägt ein Weltuntergang in riesigem Umkreis ein und betäubt alle Überlebenden."
+    },
+    "civilService": {
+      "name": "Schwerer Amtsschimmel",
+      "desc": "Ein Aktenberg landet: Gegner im Feld waten 4 s lang durch Papierkram (stark verlangsamt), dann knallt der Stempel: Schaden und Betäubung."
+    },
+    "lastShirt": {
+      "name": "Das letzte Hemd (Ultimate)",
+      "desc": "Karl gibt alles: heilt sich um 30 %, kann 6 s lang nicht sterben, greift schneller an und zwingt alle Gegner im weiten Umkreis, ihn anzugreifen."
+    },
+    "chamomileAura": {
+      "name": "Kamillenaura",
+      "desc": "Ein Kamillenfeld für 6 s: Verbündete darin regenerieren Leben und Mana, Betäubungen fallen ab."
+    },
+    "bushCamo": {
+      "name": "Busch-Tarnung",
+      "desc": "Robin wird 4 s lang zum Busch: Gegner verlieren ihn aus den Augen, er läuft schneller, und sein erster Schuss aus der Tarnung trifft doppelt."
+    },
+    "smugMockery": {
+      "name": "Selbstgefälliger Spott",
+      "desc": "Robin verspottet alle im Zielgebiet: 6 s lang nehmen sie 25 % mehr Schaden und teilen 25 % weniger aus."
+    },
+    "holyFlame": {
+      "name": "Heilige Flamme",
+      "desc": "Ein Flammenstoß in Blickrichtung. Der Boden brennt danach 3 s weiter."
+    },
+    "astroShield": {
+      "name": "Astrologischer Schild",
+      "desc": "Alle Verbündeten in der Nähe erhalten 6 s lang einen Schild, der Schaden schluckt (skaliert mit INT)."
+    },
+    "creakClatter": {
+      "name": "Quietschen und Scheppern",
+      "desc": "Die Rüstung quietscht unerträglich: Schaden im Umkreis, Gegner sind 3 s verlangsamt."
+    },
+    "rustKick": {
+      "name": "Rosttritt",
+      "desc": "Ein Tritt, der Rost abblättern lässt: Schaden, Rückstoß und 6 s weniger Rüstung beim Ziel."
+    },
+    "rustGrease": {
+      "name": "Rostlöser-Fett",
+      "desc": "Frisch geölt: 6 s lang viel schneller, 30 % weniger Schaden, Verlangsamungen fallen ab."
+    },
+    "loadingStop": {
+      "name": "Totaler Ladestopp (Ultimate)",
+      "desc": "Die Rüstung klemmt: 6 s lang steht Lancelot fest, nimmt kaum Schaden, zwingt alle Gegner im Umkreis ihn anzugreifen und stößt jede Sekunde Rostwolken aus."
+    },
+    "weedKiller": {
+      "name": "Unkrautvernichter",
+      "desc": "Eine Giftphiole: das Ziel und Gegner daneben werden 5 s vergiftet."
+    },
+    "fertilizerBlast": {
+      "name": "Düngerexplosion",
+      "desc": "Nach 1 s explodiert ein Düngersack: hoher Flächenschaden und Rückstoß."
+    },
+    "corrosiveFog": {
+      "name": "Ätzender Nebel",
+      "desc": "Ein Giftnebel für 6 s: Schaden über Zeit, Gegner darin verlieren Rüstung."
+    },
+    "clearCutting": {
+      "name": "Kahlschlag 2.0 (Ultimate)",
+      "desc": "Ein riesiges Giftfeld für 8 s mit steigendem Schaden. Normale Gegner unter 15 % Leben sterben sofort."
+    },
+    "bagThrow": {
+      "name": "Klingelbeutel-Wurf",
+      "desc": "Der Klingelbeutel springt zu bis zu 4 Gegnern, macht Schaden und kassiert bei jedem Treffer Gold."
+    },
+    "indulgenceShield": {
+      "name": "Ablass-Schild",
+      "desc": "Kostet 60 Gold: alle Verbündeten in der Nähe erhalten 6 s lang einen dicken Schild."
+    },
+    "greedAura": {
+      "name": "Aura der Gier",
+      "desc": "10 s lang erhalten Helden in der Nähe des Papstes 30 % mehr Gold pro Kill und greifen schneller an."
+    },
+    "greatAbsolution": {
+      "name": "Die große Absolution (Ultimate)",
+      "desc": "Normale Gegner unter 40 % Leben im großen Umkreis werden erlöst (sterben, Beute an den Papst), alle anderen nehmen Schaden. Verbündete werden um 25 % geheilt."
+    },
+    "offKey": {
+      "name": "Schiefes c-Moll",
+      "desc": "Eine schiefe Schallwelle im Kegel: Schaden, getroffene Gegner können 2,5 s nicht angreifen."
+    },
+    "snappedString": {
+      "name": "Gerissene Saite",
+      "desc": "Die Saite peitscht das Ziel und springt zu bis zu 3 weiteren Gegnern, jeder wird kurz betäubt."
+    },
+    "escapeBallad": {
+      "name": "Fluchtballade",
+      "desc": "Barde und Verbündete in der Nähe sind 4 s viel schneller; Gegner verlieren den Barden aus den Augen."
+    },
+    "concert": {
+      "name": "Unerträgliches Konzert (Ultimate)",
+      "desc": "6 s Konzert am Standort: Gegner im Umkreis sind verlangsamt, nehmen jede Sekunde Schaden und fliehen alle 2 s in Panik."
+    },
+    "teddySlap": {
+      "name": "Teddy-Klaps",
+      "desc": "Ein harter Klaps: Schaden, kurze Betäubung, das Ziel macht 4 s lang 30 % weniger Schaden."
+    },
+    "bearHug": {
+      "name": "Bärenumarmung",
+      "desc": "Zieht das Ziel heran und hält es 2,5 s fest (Bosse 1 s), mit Schaden jede halbe Sekunde."
+    },
+    "fluffyArmor": {
+      "name": "Flauschrüstung",
+      "desc": "6 s lang ein Schild in Höhe von 25 % des Lebens; wer Kuschelbaer schlägt, wird verlangsamt."
+    },
+    "deadlyLove": {
+      "name": "Tödliche Liebe (Ultimate)",
+      "desc": "Markiert das Ziel und normale Gegner in der Nähe 6 s: sie nehmen 50 % mehr Schaden von allen. Am Ende platzt die Liebe für ein Viertel des erlittenen Schadens; Kuschelbaer heilt sich davon."
+    }
+  },
+  "ab": {
+    "passive": "Passiv",
+    "mana": "Mana",
+    "cd": "Abklingzeit",
+    "ult": "Ultimate"
+  },
+  "item": {
+    "tomeStr": "Pergament der Stärke",
+    "tomeAgi": "Pergament des Geschicks",
+    "tomeInt": "Pergament der Weisheit",
+    "tomeAll": "Großes Allwissens-Pergament",
+    "tomeGiant": "Riesen-Pergament des Größenwahns",
+    "tomeLevel": "Pergament der Erfahrung",
+    "dagger": "Blutzehnt-Dolch (Lebensraub)",
+    "chainSword": "Kettenblitz-Schwert",
+    "boots": "Bauernstiefel",
+    "mail": "Kettenhemd aus zweiter Hand",
+    "cowl": "Mönchskutte",
+    "amulet": "Weihwasser-Amulett",
+    "greatsword": "Zweihänder des Zweifels",
+    "castleRepair": "Burgmauer flicken",
+    "castleWalls": "Dickere Mauern",
+    "castleArchers": "Burg-Schützen ausbilden",
+    "slipper": "Heiliger Pantoffel (Artefakt)",
+    "candle": "Ewige Kerze (Artefakt)",
+    "indulgence": "Ablassbrief-Rolle (Artefakt)",
+    "reliquary": "Tragbares Reliquiar (Artefakt)",
+    "guardShield": "Stadtwachen-Schild",
+    "pilgrimStaff": "Pilgerstab",
+    "tyrantCrown": "Krone des Tyrannen",
+    "potHealth": "Heiltrank",
+    "potMana": "Manatrank",
+    "spyglass": "Fernrohr des Hofastronomen"
+  },
+  "stat": {
+    "str": "+{v} Stärke",
+    "agi": "+{v} Geschick",
+    "int": "+{v} Intelligenz",
+    "dmg": "+{v} Schaden",
+    "armor": "+{v} Rüstung",
+    "hp": "+{v} Leben",
+    "hpRegen": "+{v} Leben/s",
+    "mpRegen": "+{v} Mana/s",
+    "speed": "+{v} Tempo",
+    "atkSpeed": "+{v} Angriffstempo",
+    "lifesteal": "{v} Lebensraub",
+    "level": "+{v} Stufe",
+    "repair": "Burg +{v} Leben",
+    "maxHp": "Burg +{v} max. Leben",
+    "dmgMult": "Burg-Schützen +{v} Schaden",
+    "chain": "{c} % Chance: Kettenblitz {d} Schaden, {j} Sprünge",
+    "cdr": "-{v} Abklingzeit",
+    "heal": "Heilt {v} Leben",
+    "mana": "Füllt {v} Mana",
+    "stack": "stapelbar bis {v}",
+    "range": "+{v} Angriffsreichweite"
+  },
+  "creep": {
+    "poacher": "Wilddieb",
+    "wolf": "Räudiger Wolf",
+    "cavetroll": "Höhlentroll",
+    "peasant": "Wütender Bauer",
+    "monk": "Betrunkener Mönch",
+    "rat": "Pest-Ratte",
+    "landsknecht": "Ungewaschener Landsknecht",
+    "raubritter": "Raubritter",
+    "catapult": "Schweres Katapult",
+    "oxram": "Ochsen-Rammbock",
+    "chicken": "Huhn",
+    "goose": "Wütende Gans",
+    "pig": "Preisgekröntes Schwein",
+    "barbarossa": "Barbarossa der Bartlose",
+    "johann": "König Johann Ohneland",
+    "ablass": "Der Ablasskrämer",
+    "relicGuard": "Reliquienwächter",
+    "titheCount": "Graf vom Zehnten",
+    "blackKnight": "Sir Trotzdem, der Sture Ritter",
+    "castle": "Burg Mumpitz",
+    "barracks": "Kaserne",
+    "battleChicken": "Riesen-Kampfhuhn",
+    "angryGoose": "Wütende Gans"
+  },
+  "zone": {
+    "main": "Burg Mumpitz",
+    "farm": "Bauernhof-Farm-Arena",
+    "duel": "Gilden-Duell-Arena",
+    "garden1": "Erster Boss-Garten",
+    "garden2": "Zweiter Boss-Garten",
+    "garden3": "Dritter Boss-Garten",
+    "hall": "Endboss-Saal"
+  },
+  "lane": {
+    "north": "Nord",
+    "east": "Ost",
+    "south": "Süd",
+    "west": "West"
+  },
+  "pad": {
+    "farm": "Bauernhof (ab 150 Kills, Taste F)",
+    "duel": "Gilde (ab 500 Kills, Taste G)",
+    "portal": "Portal",
+    "shop": "Dorf-Laden"
+  },
+  "fx": {
+    "level": "Stufe auf!"
+  },
+  "msg": {
+    "joined": "{name} ist der Verteidigung beigetreten.",
+    "left": "{name} hat das Weite gesucht.",
+    "duelWin": "{a} hat {b} im Duell besiegt und nimmt bis zu 150 Gold mit.",
+    "heroDied": "{name} ist gefallen.",
+    "barracksDown": "Die Kaserne im {lane|lane} ist zerstört!",
+    "artifact": "{name} erbeutet: {item|item}!",
+    "bossDown": "{boss|creep} ist besiegt!",
+    "gardenCleared": "Garten gesäubert. Nächster Halt: {next|zone} …",
+    "wave": "Welle {n} rückt an.",
+    "bossWave": "{boss|creep} greift über die {lane|lane}-Straße an!",
+    "finalWave": "Alle Kasernen sind gefallen. Die Finale Welle bricht in 15 s aus!",
+    "portalOpen": "Die Finale Welle ist besiegt. Das Portal zu den Boss-Gärten ist offen (P)!",
+    "castleUpgrade": "{name} kauft für die Burg: {item|item}.",
+    "welcomeSingle": "Willkommen in Mumpitz! Die erste Welle kommt gleich.",
+    "welcomeMulti": "Spiel „{room}“ betreten. Enter öffnet den Chat.",
+    "helpHint": "H zeigt die Steuerung. Rechtsklick bewegt und greift an, Q W E R wirken Fähigkeiten (oder Klick aufs Symbol).",
+    "p2pHost": "Du bist Gastgeber von „{room}“. Lass diesen Tab offen, sonst endet das Spiel für alle.",
+    "soundHint": "M schaltet den Ton an oder aus, N die Musik. Lautstärke im Pausenmenü (Esc).",
+    "soundOn": "Ton an.",
+    "soundOff": "Ton aus (M schaltet ihn wieder an).",
+    "musicOn": "Musik an.",
+    "musicOff": "Musik aus (N schaltet sie wieder an).",
+    "roomCopied": "Einladungslink für „{room}“ kopiert.",
+    "pickTarget": "Ziel wählen: Linksklick wirkt, Rechtsklick oder Esc bricht ab.",
+    "mouseLocked": "Die Maus bleibt jetzt im Spielfenster. Esc oder ⌖ gibt sie wieder frei.",
+    "mouseFree": "Maus freigegeben.",
+    "mouseLockFailed": "Der Browser erlaubt das Sperren der Maus gerade nicht.",
+    "rejoined": "{name} ist zurück: Held mit Stufe {lvl}, Gold und Inventar wiederhergestellt.",
+    "questHint": "J oder der Questlog-Knopf oben öffnet das Questlog: dort steht, was als Nächstes zu tun ist.",
+    "farmBoss": "{boss|creep} stürmt die Bauernhof-Arena!",
+    "guildBoss": "Gildenboss {n}/{of}: {boss|creep} betritt die Gilden-Arena!",
+    "guildDone": "Alle {of} Gildenbosse besiegt! In {min} Minuten beginnt die Kette von vorn.",
+    "relic": "{name} nimmt das Relikt „{relic|relic}“.",
+    "bossPhase": "{boss|creep} wird wütend: Phase 2!",
+    "blessed": "{name} erhält den {bless|bless}.",
+    "trollAwake": "Ein Höhlentroll ist in der Höhle (SO) erwacht!",
+    "trollRelic": "{name} erschlägt den Höhlentroll: eine Relikt-Wahl!",
+    "trollPotions": "{name} erschlägt den Höhlentroll: fünf Heiltränke!",
+    "trollGold": "{name} erschlägt den Höhlentroll: 300 Gold!",
+    "nameRefused": "Dieser Spielname ist nicht erlaubt. Dein Spiel heißt jetzt „{room}“.",
+    "renamed": "Das Spiel heißt jetzt „{room}“.",
+    "unlockFarm": "Bauernhof-Arena freigeschaltet: F bringt dich hin.",
+    "unlockDuel": "Gilden-Arena freigeschaltet: G bringt dich hin.",
+    "artifactFull": "{name}: Inventar voll, {gold} Gold statt {item|item}.",
+    "stall": "Verbindung zum Gastgeber unterbrochen … warte auf Daten.",
+    "helpHintTouch": "Tippen bewegt und greift an, Fähigkeit antippen und dann das Ziel. Der Knopf „?“ zeigt alle Gesten.",
+    "questHintTouch": "Der Questlog-Knopf oben zeigt, was als Nächstes zu tun ist.",
+    "soundHintTouch": "Ton und Musik schalten die Knöpfe oben rechts, Lautstärke im Menü ☰.",
+    "soundOffTouch": "Ton aus (Knopf oben rechts schaltet ihn an)."
+  },
+  "err": {
+    "noTarget": "Kein Ziel in Reichweite des Mauszeigers.",
+    "tooFar": "Der Laden ist an der Burg.",
+    "gold": "Nicht genug Gold.",
+    "full": "Inventar voll.",
+    "roomFull": "Der Raum ist voll (8 Spieler).",
+    "locked": "Noch nicht freigeschaltet.",
+    "room": "Ungültiger Raum-Code (a–z, 0–9, -).",
+    "connect": "Keine Verbindung zum Server. Läuft „npm start“?",
+    "noServer": "Server nicht erreichbar: nur Einzelspieler möglich.",
+    "disconnected": "Verbindung zum Server verloren.",
+    "crash": "Der Raum wurde wegen eines Fehlers geschlossen.",
+    "hostLeft": "Der Gastgeber hat das Spiel verlassen.",
+    "password": "Falsches Passwort.",
+    "gameGone": "Dieses Spiel gibt es nicht mehr.",
+    "lockedKills": "Noch nicht freigeschaltet: noch {n} Kills.",
+    "castleFull": "Die Burg ist unbeschädigt.",
+    "potionCd": "Trank noch {s} s im Abklingen.",
+    "gameOver": "Diese Partie ist schon zu Ende.",
+    "version": "Andere Version als der Gastgeber. Bitte die Seite neu laden; hilft das nicht, muss der Gastgeber neu laden."
+  },
+  "bark": {
+    "barbarossa": {
+      "intro": "Wer hat meinen Bart gesehen?! Ihr wart das!"
+    },
+    "johann": {
+      "intro": "Ich habe kein Land, aber ich nehme eures!"
+    },
+    "ablass": {
+      "intro": "Eure Sünden? Zehn Gold das Stück, bitte passend."
+    },
+    "blackKnight": {
+      "intro": "Aufgeben? Kenne ich nicht. Steht nicht in meinem Wappen.",
+      "arms": "Arme sind was für Leute, die winken wollen. Ich will nicht winken.",
+      "legs": "Ich bin nicht kleiner geworden. Ihr steht nur zu hoch."
+    }
+  },
+  "help": {
+    "title": "Steuerung",
+    "move": {
+      "k": "Links-/Rechtsklick",
+      "d": "Bewegen oder Gegner angreifen"
+    },
+    "attack": {
+      "k": "Shift+Klick",
+      "d": "Anderen Helden herausfordern (nur Gilden-Arena)"
+    },
+    "q": {
+      "k": "Q",
+      "d": "Erste Fähigkeit. Flächenzauber: halten zum Zielen, loslassen zum Wirken"
+    },
+    "w": {
+      "k": "W",
+      "d": "Zweite Fähigkeit"
+    },
+    "stop": {
+      "k": "S",
+      "d": "Anhalten"
+    },
+    "shop": {
+      "k": "B",
+      "d": "Dorf-Laden (an der Burg)"
+    },
+    "buy": {
+      "k": "Shift/Strg+Klick",
+      "d": "10 bzw. 100 Pergamente kaufen"
+    },
+    "tp": {
+      "k": "F / G / P / C",
+      "d": "Teleport: Bauernhof, Gilde, Portal, Burg"
+    },
+    "camera": {
+      "k": "Pfeile / Bildrand / Leertaste",
+      "d": "Kamera schwenken / Held zentrieren"
+    },
+    "zoom": {
+      "k": "Mausrad / + und −",
+      "d": "Zoom"
+    },
+    "chat": {
+      "k": "Enter",
+      "d": "Chat (Mehrspieler)"
+    },
+    "help": {
+      "k": "H",
+      "d": "Diese Hilfe"
+    },
+    "pause": {
+      "k": "Esc",
+      "d": "Menü / Pause (Einzelspieler)"
+    },
+    "goal": "Ziel: Burg Mumpitz halten und im Laden ausbauen, mit Gold Pergamente stapeln, die vier Kasernen zerstören, die Finale Welle überleben und durch das Portal drei Boss-Gärten bis zu Sir Trotzdem bezwingen.",
+    "e": {
+      "k": "E",
+      "d": "Dritte Fähigkeit"
+    },
+    "r": {
+      "k": "R",
+      "d": "Ultimate: stark, aber lange Abklingzeit"
+    },
+    "cast": {
+      "k": "Klick auf Fähigkeit",
+      "d": "Fähigkeit wählen, dann Linksklick auf die Karte (Rechtsklick bricht ab)"
+    },
+    "potion": {
+      "k": "1 – 9",
+      "d": "Gegenstand im Inventarfeld benutzen (Tränke)"
+    },
+    "sound": {
+      "k": "M / N",
+      "d": "Ton an/aus · Musik an/aus (auch Knöpfe oben)"
+    },
+    "quest": {
+      "k": "J",
+      "d": "Questlog: was als Nächstes zu tun ist (auch Knopf oben)"
+    },
+    "relic": {
+      "k": "Nach Bossen",
+      "d": "Eines von 3 Relikten wählen: Vorteil mit Haken, bis zu 6 pro Lauf"
+    },
+    "sec": {
+      "hero": "Held",
+      "shop": "Laden und Reisen",
+      "misc": "Kamera und Sonstiges"
+    },
+    "close": "Schließen",
+    "touch": {
+      "tap": {
+        "k": "Tippen",
+        "d": "Auf den Boden: laufen. Auf einen Gegner: angreifen."
+      },
+      "ability": {
+        "k": "Fähigkeit",
+        "d": "Symbol antippen, dann das Ziel auf der Karte antippen."
+      },
+      "potion": {
+        "k": "Inventar",
+        "d": "Feld antippen: Trank trinken."
+      },
+      "shop": {
+        "k": "Laden",
+        "d": "An der Burg: ×10 oder ×100 wählen und kaufen, „Verkaufen“ und dann ein Feld antippen."
+      },
+      "zoom": {
+        "k": "Zwei Finger",
+        "d": "Auseinander- oder zusammenziehen: zoomen."
+      },
+      "camera": {
+        "k": "Porträt",
+        "d": "Antippen: Kamera zurück zum Helden. Minikarte antippen: dorthin schauen."
+      },
+      "tp": {
+        "k": "Reisen",
+        "d": "Hof, Gilde, Portal und Burg: Knöpfe unten rechts."
+      },
+      "menu": {
+        "k": "☰",
+        "d": "Menü, Lautstärke, Sprache, Spiel verlassen."
+      }
+    }
+  },
+  "quest": {
+    "fold": "Hinweise ein-/ausklappen",
+    "doneCount": "{n} erledigt",
+    "title": "Questlog",
+    "now": "JETZT",
+    "main": "Hauptaufgaben",
+    "side": "Nebenaufgaben",
+    "defend": {
+      "t": "Burg Mumpitz halten",
+      "d": "Die Burg steht bei {hp} %. Fällt sie, ist alles verloren. Stell dich den Wellen auf den vier Straßen in den Weg und werde im Laden stärker, bevor du die Kasernen angreifst."
+    },
+    "barracks": {
+      "t": "Die vier Kasernen zerstören",
+      "d": "Folge den Straßen nach außen bis zu den Kasernen und reiß sie nieder. Ohne Kasernen kommt die Finale Welle, und sie ist umso stärker, je später sie kommt. Bau vorher die Burg aus."
+    },
+    "final": {
+      "t": "Die Finale Welle überleben",
+      "d": "Wenn die letzte Kaserne fällt, stürmt alles auf einmal zur Burg. Halte durch, bis kein Feind mehr steht. Ohne Mauern und Schützen hält die Burg das kaum aus."
+    },
+    "gardens": {
+      "t": "Die drei Boss-Gärten säubern",
+      "d": "Das Portal (P) bringt dich in die Boss-Gärten. Besiege dort jeden Boss, um weiterzukommen."
+    },
+    "knight": {
+      "t": "Sir Trotzdem stürzen",
+      "d": "Im Endboss-Saal wartet Sir Trotzdem, der Sture Ritter. Wer ihn besiegt, gewinnt das Spiel."
+    },
+    "shop": {
+      "t": "Im Dorf-Laden einkaufen",
+      "d": "Gold gibt es für deine Kills, ein wenig auch für die Kills der Mitspieler. Gib es an der Burg im Laden (B) für Pergamente und Ausrüstung aus."
+    },
+    "camps": {
+      "t": "Wildlager jagen",
+      "d": "Sechs Lager am Rand und zwischen den Wegen: {n} von {total} bewohnt. Wer ein volles Lager leert, bekommt einen Segen (Tempo, Angriffstempo oder Schaden). Alle 3 Minuten erwacht der Höhlentroll (SO) und lässt eine Relikt-Wahl fallen."
+    },
+    "farm": {
+      "t": "Bauernhof-Arena freischalten",
+      "d": "Ab {of} Kills bringt dich F in die Bauernhof-Arena mit viel Gold und Erfahrung. Es zählt jeder Kill, an dem du in der Nähe mitkämpfst."
+    },
+    "duel": {
+      "t": "Gilden-Arena freischalten",
+      "d": "Ab {of} Kills bringt dich G in die Gilden-Arena. Dort kommen 10 Bosse nacheinander. Es zählt jeder Kill, an dem du in der Nähe mitkämpfst."
+    },
+    "artifact": {
+      "t": "Ein Artefakt erbeuten",
+      "d": "Besiege einen Artefakt-Boss in der Gilden-Arena. Er lässt ein mächtiges Artefakt fallen; die Aufgabe gilt für die ganze Gruppe."
+    },
+    "guild": {
+      "t": "Die Gildenboss-Kette bezwingen",
+      "d": "In der Gilden-Arena kommen {of} Bosse nacheinander, jeder stärker als der letzte. Besiegt: {n} von {of}. Artefakt-Bosse lassen Artefakte fallen."
+    },
+    "castle": {
+      "t": "Die Burg ausbauen",
+      "d": "Im Laden (B), Reiter „Burg“: Reparatur, Mauern (mehr Leben) und Schützen (mehr Pfeilschaden). Ohne diese Käufe fällt die Burg meist um Welle 17."
+    }
+  },
+  "relic": {
+    "title": "Wähle ein Relikt",
+    "hint": "Nimm eines – es bleibt für den ganzen Lauf. Höchstens 6 Relikte.",
+    "gral": {
+      "name": "Der Heilige Gral aus Plastik",
+      "up": "10 % des erlittenen Schadens werden zu Gold (höchstens 40 Gold pro Sekunde)",
+      "down": "−15 % erhaltene Heilung"
+    },
+    "ente": {
+      "name": "Quietsche-Ente der Gelassenheit",
+      "up": "+15 % Abklingzeitverkürzung",
+      "down": "Quietscht beim Schleichen: kein doppelter Hinterhalt-Schaden"
+    },
+    "klammer": {
+      "name": "Büroklammer des Schicksals",
+      "up": "Rote Boss-Warnzonen schlagen 0,5 s später ein (gilt für die ganze Gruppe)",
+      "down": "−10 % Fläche eigener Zauber"
+    },
+    "wurstbrot": {
+      "name": "Wurstbrot der Völlerei",
+      "up": "+20 % maximale Lebenspunkte",
+      "down": "−8 % Lauftempo"
+    },
+    "zahnstocher": {
+      "name": "Zahnstocher des Zorns",
+      "up": "+20 % Angriffsschaden",
+      "down": "−10 % maximale Lebenspunkte"
+    },
+    "pantoffel": {
+      "name": "Pantoffel der Flucht",
+      "up": "+15 % Lauftempo",
+      "down": "−5 % Angriffsschaden"
+    },
+    "ablassbrief": {
+      "name": "Gefälschter Ablassbrief",
+      "up": "+25 % Gold",
+      "down": "−10 % Erfahrung"
+    },
+    "kronkorken": {
+      "name": "Kronkorken-Krone des Bierkönigs",
+      "up": "+25 % Erfahrung",
+      "down": "−10 % Gold"
+    },
+    "hufeisen": {
+      "name": "Hufeisen ohne Glück",
+      "up": "+20 % Angriffstempo",
+      "down": "+15 % Manakosten"
+    },
+    "weihwasser": {
+      "name": "Verdünntes Weihwasser",
+      "up": "+25 % gewirkte Heilung",
+      "down": "−8 % Angriffsschaden"
+    },
+    "kerze": {
+      "name": "Tropfende Opferkerze",
+      "up": "+40 % Manaregeneration",
+      "down": "−8 % maximale Lebenspunkte"
+    },
+    "kochtopf": {
+      "name": "Kochtopf der Kräuterhexe",
+      "up": "+15 % Fläche eigener Zauber",
+      "down": "+10 % Manakosten"
+    },
+    "topfdeckel": {
+      "name": "Topfdeckel des Bauernritters",
+      "up": "−12 % erlittener Schaden",
+      "down": "−6 % Lauftempo"
+    },
+    "bart": {
+      "name": "Falscher Bart des Wahrsagers",
+      "up": "+8 % Abklingzeitverkürzung",
+      "down": "−10 % erhaltene Heilung"
+    },
+    "socke": {
+      "name": "Löchrige Socke des Blutegels",
+      "up": "+8 % Lebensraub (normale Angriffe)",
+      "down": "−10 % Rüstung"
+    }
+  },
+  "mut": {
+    "inflation": {
+      "name": "Inflation",
+      "d": "Ladenpreise steigen alle 2 Minuten um 5 % (bis +50 %), dafür +20 % Gold von Kills."
+    },
+    "wucher": {
+      "name": "Wucherzins",
+      "d": "Pergamente und Tränke kosten 50 % mehr."
+    },
+    "zehnt": {
+      "name": "Der Zehnte",
+      "d": "Die Kirche behält alles: Verkaufen bringt kein Gold."
+    },
+    "verstimmt": {
+      "name": "Verstimmte Instrumente",
+      "d": "Rote Gefahrenzonen der Bosse sind 25 % größer, dafür +25 % Erfahrung."
+    },
+    "hetzpredigt": {
+      "name": "Hetzpredigt",
+      "d": "Aufgehetzte Gegner laufen 15 % schneller."
+    },
+    "pestjahr": {
+      "name": "Pestjahr",
+      "d": "Alle Gegner, auch Bosse, haben 25 % mehr Lebenspunkte."
+    },
+    "laktose": {
+      "name": "Laktose-Intoleranz",
+      "d": "Heilzauber verlangsamen geheilte Helden 1,5 s lang um 30 %, dafür 4 statt 3 Relikte zur Auswahl."
+    },
+    "fastenzeit": {
+      "name": "Fastenzeit",
+      "d": "Alle Helden haben 15 % weniger maximale Lebenspunkte."
+    },
+    "bussgang": {
+      "name": "Bußgang",
+      "d": "Gefallene Helden brauchen 50 % länger bis zur Wiederbelebung."
+    }
+  },
+  "sins": {
+    "done": "Fertig",
+    "total": "Ablass gesamt",
+    "button": "Sünden-Katalog",
+    "intro": "Wähle höchstens eine Sünde pro Spalte. Jede erhöht den Ablass-Multiplikator für Gold.",
+    "none": "Keine Sünde",
+    "ablass": "Ablass +{v} %",
+    "cat": {
+      "economy": "Wirtschaft",
+      "mechanics": "Mechanik",
+      "hero": "Held"
+    },
+    "hostNote": "Im Mehrspieler gelten die Sünden des Hosts, der den Raum eröffnet.",
+    "hostRules": "Es gelten die Sünden des Hosts: {list}.",
+    "hostNone": "Der Host spielt ohne Sünden."
+  },
+  "bless": {
+    "pack": {
+      "name": "Rudelsegen",
+      "d": "+{v} % Lauftempo"
+    },
+    "hunt": {
+      "name": "Wilderersegen",
+      "d": "+{v} % Angriffstempo"
+    },
+    "cave": {
+      "name": "Höhlensegen",
+      "d": "+{v} % Schaden"
+    }
+  },
+  "lobby": {
+    "server": "Spiele auf diesem Server:",
+    "none": "Gerade ist kein Spiel offen."
+  },
+  "gm": {
+    "title": "Siege Happens",
+    "sub": "{hero}, Stufe {lvl}",
+    "wave": "Welle",
+    "time": "Zeit",
+    "kills": "Kills",
+    "castle": "Burg",
+    "soloLeave": "Partie beenden",
+    "soloHint": "Die Partie endet hier, der Stand dieser Runde geht verloren.",
+    "hostLeave": "Partie beenden",
+    "hostHint": "Du bist Gastgeber: der Raum schließt und alle werden getrennt.",
+    "guestLeave": "Partie beenden",
+    "guestHint": "Dein Held bleibt im Raum, du kannst wieder beitreten.",
+    "keys": {
+      "click": {
+        "k": "Klick",
+        "d": "Bewegen, Gegner angreifen"
+      },
+      "abil": {
+        "k": "Q W E R",
+        "d": "Fähigkeiten (R: Ultimate)"
+      },
+      "item": {
+        "k": "1 – 9",
+        "d": "Gegenstand benutzen"
+      },
+      "stop": {
+        "k": "S",
+        "d": "Anhalten"
+      },
+      "shop": {
+        "k": "B",
+        "d": "Dorf-Laden"
+      },
+      "tp": {
+        "k": "F G P C",
+        "d": "Teleport: Hof, Gilde, Portal, Burg"
+      },
+      "cam": {
+        "k": "Pfeile / Leertaste",
+        "d": "Kamera / Held zentrieren"
+      },
+      "zoom": {
+        "k": "Mausrad / + −",
+        "d": "Zoom"
+      },
+      "hq": {
+        "k": "H / J",
+        "d": "Hilfe / Questlog"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Chat (Mehrspieler)"
+      },
+      "snd": {
+        "k": "M / N",
+        "d": "Ton / Musik"
+      },
+      "esc": {
+        "k": "Esc",
+        "d": "Menü, Pause allein"
+      }
+    },
+    "touch": {
+      "tap": {
+        "k": "Tippen",
+        "d": "Bewegen, Gegner angreifen"
+      },
+      "pinch": {
+        "k": "Zwei Finger",
+        "d": "Zoomen"
+      },
+      "portrait": {
+        "k": "Porträt",
+        "d": "Kamera zum Helden"
+      }
+    }
+  }
+}

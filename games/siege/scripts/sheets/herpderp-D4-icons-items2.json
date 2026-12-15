@@ -1,0 +1,12 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-D4-icons-items2.",
+ "all": true,
+ "drop": [
+  "item_spyglass",
+  "item_guardShield",
+  "item_pilgrimStaff",
+  "item_tyrantCrown",
+  "item_potHealth",
+  "item_potMana"
+ ]
+}

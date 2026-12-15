@@ -1,0 +1,11 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 2: 23-bosse.",
+ "all": true,
+ "drop": [
+  "barbarossa",
+  "johann",
+  "ablass",
+  "relicGuard",
+  "titheCount"
+ ]
+}

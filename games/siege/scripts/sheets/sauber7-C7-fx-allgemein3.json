@@ -1,0 +1,110 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C7-fx-allgemein3.",
+ "map": {
+  "fx_banish_0": "fx_banish_0",
+  "fx_banish_1": "fx_banish_1",
+  "fx_banish_2": "fx_banish_2",
+  "fx_banish_3": "fx_banish_3",
+  "fx_banish_4": "fx_banish_4",
+  "fx_tome_0": "fx_tome_0",
+  "fx_tome_1": "fx_tome_1",
+  "fx_tome_2": "fx_tome_2",
+  "fx_tome_3": "fx_tome_3",
+  "fx_tome_4": "fx_tome_4",
+  "fx_chainHit_0": "fx_chainHit_0",
+  "fx_chainHit_1": "fx_chainHit_1",
+  "fx_chainHit_2": "fx_chainHit_2",
+  "fx_chainHit_3": "fx_chainHit_3",
+  "fx_chainHit_4": "fx_chainHit_4",
+  "fx_campfire_0": "campfire_0",
+  "fx_campfire_1": "campfire_1",
+  "fx_campfire_2": "campfire_2",
+  "fx_campfire_3": "campfire_3",
+  "fx_campfire_4": "campfire_4"
+ },
+ "drop": [
+  "campfire"
+ ],
+ "anchor": {
+  "fx_banish_0": [
+   0.5,
+   0.75
+  ],
+  "fx_banish_1": [
+   0.5,
+   0.75
+  ],
+  "fx_banish_2": [
+   0.5,
+   0.75
+  ],
+  "fx_banish_3": [
+   0.5,
+   0.75
+  ],
+  "fx_banish_4": [
+   0.5,
+   0.75
+  ],
+  "fx_tome_0": [
+   0.5,
+   0.75
+  ],
+  "fx_tome_1": [
+   0.5,
+   0.75
+  ],
+  "fx_tome_2": [
+   0.5,
+   0.75
+  ],
+  "fx_tome_3": [
+   0.5,
+   0.75
+  ],
+  "fx_tome_4": [
+   0.5,
+   0.75
+  ],
+  "fx_chainHit_0": [
+   0.5,
+   0.75
+  ],
+  "fx_chainHit_1": [
+   0.5,
+   0.75
+  ],
+  "fx_chainHit_2": [
+   0.5,
+   0.75
+  ],
+  "fx_chainHit_3": [
+   0.5,
+   0.75
+  ],
+  "fx_chainHit_4": [
+   0.5,
+   0.75
+  ],
+  "campfire_0": [
+   0.5,
+   0.75
+  ],
+  "campfire_1": [
+   0.5,
+   0.75
+  ],
+  "campfire_2": [
+   0.5,
+   0.75
+  ],
+  "campfire_3": [
+   0.5,
+   0.75
+  ],
+  "campfire_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

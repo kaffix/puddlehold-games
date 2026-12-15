@@ -1,0 +1,443 @@
+{
+  "menu": {
+    "loading": "Lade Sprites …",
+    "defaultName": "Fürst",
+    "nameHint": "Dein Name in Räumen und im Chat, für andere sichtbar. Bitte keinen echten Namen.",
+    "touchNote": "Lords braucht Maus und Tastatur. Am Handy oder Tablet lässt es sich nicht steuern.",
+    "faction": "Fraktion",
+    "connecting": "Verbinde …",
+    "howto": "Steuerung",
+    "howtoText": "Linksklick/Rahmen: auswählen · Shift: hinzufügen · Doppelklick/Strg+Klick: alle dieses Typs\nRechtsklick: bewegen, angreifen, abbauen, bauen helfen, Sammelpunkt\nShift+Rechtsklick: Befehle aneinanderreihen\nA Angriff-Bewegen · M Bewegen · S Halt · H Position halten · G Abbauen · B Bauen\nStrg+1–9 Gruppe speichern (Nummer an der Einheit) · 1–9 Gruppe wählen (2× = Kamera)\n. oder F1: untätiger Arbeiter · F2: ganze Armee · Leertaste: letzte Meldung\nPfeiltasten/Bildschirmrand: Kamera · Mausrad: Zoom · Esc: Menü/Abbrechen\nF9: Ton an/aus · Enter: Chat (Shift+Enter: Team)",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "chatRules": "Chat-Regeln",
+    "k": {
+      "mouseL": "Maus L",
+      "mouseR": "Maus R",
+      "A": "A",
+      "M": "M",
+      "S": "S",
+      "H": "H",
+      "GB": "G B",
+      "num": "1–9",
+      "F1F2": "F1 F2",
+      "arrows": "Pfeile",
+      "Esc": "Esc",
+      "F9": "F9",
+      "select": "Auswählen (Rahmen ziehen)",
+      "order": "Bewegen, Angriff, Abbauen, Sammelpunkt",
+      "attack": "Angriff-Bewegen",
+      "move": "Bewegen",
+      "stop": "Halt",
+      "hold": "Position halten",
+      "gatherBuild": "Abbauen · Bauen",
+      "groups": "Gruppe wählen (Strg: speichern)",
+      "idleArmy": "Untätiger Arbeiter · Ganze Armee",
+      "camera": "Kamera (auch Bildschirmrand)",
+      "esc": "Menü · Abbrechen",
+      "sound": "Ton an/aus"
+    },
+    "s": {
+      "time": "Zeit",
+      "kills": "Kills",
+      "supply": "Versorgung"
+    }
+  },
+  "fac": {
+    "kingdom": {
+      "name": "Königreich",
+      "desc": "Ritter, Mönche und Katapulte aus Burg Mumpitz"
+    },
+    "sultanate": {
+      "name": "Sultanat",
+      "desc": "Palastwachen, Wunderheiler und Kamelrammen aus dem Morgenland"
+    },
+    "shogunate": {
+      "name": "Shogunat",
+      "desc": "Ashigaru, Teemeister und Kanonen aus dem Land der aufgehenden Sonne"
+    }
+  },
+  "lobby": {
+    "startIn": "Spiel startet in {n} …",
+    "title": "Warteraum",
+    "addAi": "KI hinzufügen",
+    "leave": "Verlassen",
+    "start": "Los geht’s",
+    "you": "du",
+    "host": "Gastgeber",
+    "team": "Team",
+    "remove": "entfernen",
+    "waitHost": "Warte auf den Gastgeber …",
+    "local": "Gegen KI",
+    "back": "‹ Zurück",
+    "hostHint": "Teams frei wählen; gleiche Nummer = verbündet.",
+    "full": "Der Raum ist voll ({n} Plätze).",
+    "oneTeam": "Alle sind im selben Team. Verteilt euch auf mindestens zwei Teams.",
+    "hostNote": "Der Browser des Gastgebers rechnet die Schlacht. Geht er, endet sie für alle; eure eigenen Abschüsse zählen trotzdem.",
+    "ready": "Bereit",
+    "notReady": "Doch nicht bereit",
+    "waitReady": "Warte, bis alle bereit sind …",
+    "readyHint": "Wähle Fraktion und Team, dann „Bereit“.",
+    "invite": "Einladungslink kopieren",
+    "copied": "Einladungslink für „{name}“ kopiert.",
+    "isReady": "bereit",
+    "renamed": "Dieser Spielname ist nicht erlaubt. Dein Spiel heißt jetzt „{name}“."
+  },
+  "ai": {
+    "easy": "KI leicht",
+    "normal": "KI normal",
+    "hard": "KI schwer"
+  },
+  "unit": {
+    "kingdom": {
+      "worker": "Bauer",
+      "footman": "Landsknecht",
+      "archer": "Wilderer",
+      "healer": "Mönch",
+      "knight": "Raubritter",
+      "siege": "Katapult"
+    },
+    "sultanate": {
+      "worker": "Lastenträger",
+      "footman": "Palastwache",
+      "archer": "Basarschütze",
+      "healer": "Wunderheiler",
+      "knight": "Emir",
+      "siege": "Kamelramme"
+    },
+    "desc": {
+      "worker": "Baut Gold und Holz ab und errichtet Gebäude.",
+      "footman": "Robuster Nahkämpfer für die erste Reihe. Stark gegen Reiter.",
+      "archer": "Fernkämpfer, schwach gepanzert. Stark gegen Fußsoldaten.",
+      "healer": "Heilt verbündete Einheiten in der Nähe.",
+      "knight": "Schwer gepanzerter Elitekämpfer. Stark gegen Schützen, Heiler und Belagerung.",
+      "siege": "Belagerungsgerät, stark gegen Gebäude."
+    },
+    "shogunate": {
+      "worker": "Reisbauer",
+      "footman": "Ashigaru",
+      "archer": "Langbogen-Schütze",
+      "healer": "Teemeister",
+      "knight": "Samurai-General",
+      "siege": "Ōzutsu-Kanone"
+    }
+  },
+  "bld": {
+    "kingdom": {
+      "hall": "Burg",
+      "farm": "Bauernhof",
+      "barracks": "Kaserne",
+      "workshop": "Werkstatt",
+      "tower": "Wachturm"
+    },
+    "sultanate": {
+      "hall": "Palast",
+      "farm": "Gehöft",
+      "barracks": "Ribat",
+      "workshop": "Basar-Werkstatt",
+      "tower": "Wehrturm"
+    },
+    "desc": {
+      "hall": "Bildet Arbeiter aus, nimmt Gold und Holz an, schießt schwach auf Angreifer, +10 Versorgung.",
+      "farm": "+8 Versorgung.",
+      "barracks": "Bildet Fußtruppen, Schützen und Heiler aus.",
+      "workshop": "Elite und Belagerung, Waffen- und Rüstungsschmiede. Benötigt Kaserne.",
+      "tower": "Schießt auf Feinde in Reichweite. Benötigt Kaserne."
+    },
+    "shogunate": {
+      "hall": "Tenshu-Burg",
+      "farm": "Reisbauernhof",
+      "barracks": "Dōjō",
+      "workshop": "Schmiede",
+      "tower": "Yagura-Turm"
+    }
+  },
+  "up": {
+    "weapons": {
+      "name": "Geschärfte Klingen",
+      "desc": "+2 Schaden für alle Kampfeinheiten, +10 % für Belagerungswaffen."
+    },
+    "armor": {
+      "name": "Genietete Rüstung",
+      "desc": "+2 Rüstung für alle Kampfeinheiten."
+    }
+  },
+  "cmd": {
+    "move": "Bewegen",
+    "stop": "Halt",
+    "hold": "Position halten",
+    "attack": "Angriff-Bewegen",
+    "gather": "Abbauen",
+    "build": "Bauen",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "cancelBuild": "Bau abbrechen (alles zurück, nach Baubeginn 75 %)",
+    "repair": "Reparieren",
+    "repairDesc": "Rechtsklick auf ein beschädigtes eigenes Gebäude oder eine eigene Ruine. Volle Reparatur kostet {pct} % des Baupreises, laufend abgebucht; Wiederaufbau {rpct} % vorab."
+  },
+  "hud": {
+    "inGroup": "Gruppe {n}",
+    "groupHint": "Strg+1–9: Gruppe speichern · 1–9: Gruppe wählen. Die Nummer steht dann an der Einheit.",
+    "quit": "Zum Hauptmenü",
+    "hp": "LP",
+    "dmg": "Schaden",
+    "armor": "Rüstung",
+    "range": "Reichweite",
+    "speed": "Tempo",
+    "heal": "Heilung",
+    "carry": "trägt {n} {res|res}",
+    "building": "Im Bau",
+    "supply": "Versorgung",
+    "time": "Zeit",
+    "queue": "Warteschlange (Klick: abbrechen)",
+    "rally": "Rechtsklick: Sammelpunkt setzen",
+    "level": "Stufe {n}",
+    "mine": "Goldmine",
+    "gold": "Gold",
+    "tree": "Baum",
+    "wood": "Holz",
+    "enemy": "Feind",
+    "ally": "Verbündet",
+    "provides": "+{n} Versorgung",
+    "requires": "Benötigt: {b}",
+    "maxed": "Voll ausgebaut",
+    "unitCount": "{n} Einheiten",
+    "spectate": "Du bist besiegt und schaust zu.",
+    "help": "Tastenkürzel",
+    "close": "Schließen",
+    "players": "Spieler",
+    "team": "Team {n}",
+    "defeated": "Besiegt",
+    "alive": "Aktiv",
+    "ai": "KI",
+    "tips": "Tipps",
+    "leaveSolo": "Die Partie wird beendet und kann nicht fortgesetzt werden.",
+    "leaveMulti": "Du verlässt die Partie. Sie endet damit für dich.",
+    "leaveYes": "Partie beenden",
+    "lockOn": "Maus im Fenster halten",
+    "lockOff": "Maus freigeben",
+    "mouseLocked": "Maus im Fenster gehalten (Esc gibt sie frei).",
+    "mouseFree": "Maus freigegeben.",
+    "mouseLockFailed": "Maus-Sperre nicht möglich.",
+    "chatEmpty": "Noch keine Nachrichten.",
+    "tipNow": "JETZT",
+    "idleWorkers": "Untätige Arbeiter",
+    "idleWorkersDesc": "Wählt den nächsten untätigen Arbeiter und zeigt ihn. Shift+Klick wählt alle.",
+    "tip": {
+      "chest": "Truhen auf der Karte geben Gold oder Holz.",
+      "camp": "Erobere Lager: Wächter besiegen, dann 8 s im Kreis stehen – Bonus für deine Kämpfer (Schaden, Rüstung, Tempo, Regeneration).",
+      "gather": "Rechtsklick auf Goldmine oder Baum schickt Arbeiter zum Sammeln. Mehr Arbeiter bringen mehr Einkommen.",
+      "repair": "Beschädigte Gebäude: Arbeiter wählen und Rechtsklick aufs Gebäude. Reparieren kostet Gold und Holz. Ruinen baut ein Arbeiter per Rechtsklick zum halben Preis wieder auf.",
+      "supply": "Versorgung voll: {farm} bauen, sonst kannst du keine Einheiten mehr ausbilden.",
+      "groups": "Strg+1–9 speichert eine Gruppe, die Einheiten tragen dann die Nummer. 1–9 wählt sie, doppelt gedrückt springt die Kamera hin.",
+      "minimap": "Minimap: Linksklick bewegt die Kamera, Rechtsklick schickt die Auswahl dorthin.",
+      "idle": "Punkt oder F1 wählt den nächsten untätigen Arbeiter, F2 die ganze Armee.",
+      "shift": "Shift+Rechtsklick reiht Befehle ein, Shift+Klick auf ein Ausbildungs-Symbol bildet gleich fünf aus.",
+      "upgrade": "Forschung (Waffen, Rüstung) stärkt alle deine Kämpfer.",
+      "rally": "Rechtsklick mit gewähltem Gebäude setzt den Sammelpunkt für neue Einheiten.",
+      "alert": "Leertaste springt zum letzten Angriff.",
+      "idleworker": "Dein Arbeiter ist untätig: Rechtsklick auf Goldmine oder Baum.",
+      "heal": "Heiler stellen die Gesundheit von Verbündeten in der Nähe wieder her."
+    },
+    "neutral": "Neutral",
+    "player": "Spieler",
+    "roomTip": "Klicken kopiert den Einladungslink",
+    "leaveMultiBtn": "Partie verlassen"
+  },
+  "res": {
+    "gold": "Gold",
+    "wood": "Holz"
+  },
+  "err": {
+    "gold": "Nicht genug Gold.",
+    "wood": "Nicht genug Holz.",
+    "supply": "Nicht genug Versorgung – {farm} bauen.",
+    "place": "Hier kann nicht gebaut werden.",
+    "req": "Voraussetzung fehlt.",
+    "queue": "Warteschlange ist voll.",
+    "connect": "Verbindung fehlgeschlagen.",
+    "room": "Ungültiger Raum-Code.",
+    "roomFull": "Raum ist voll.",
+    "running": "In diesem Raum läuft bereits eine Schlacht.",
+    "crash": "Spielfehler – Raum geschlossen.",
+    "hostLeft": "Der Gastgeber hat das Spiel verlassen.",
+    "lost": "Verbindung zum Raum verloren.",
+    "closed": "Verbindung getrennt.",
+    "rejoin": "Wiederbeitritt nicht möglich: Die Schlacht läuft nicht mehr.",
+    "password": "Falsches Passwort.",
+    "gone": "Dieses Spiel gibt es nicht mehr.",
+    "oneTeam": "Alle sind im selben Team. Verteilt euch auf mindestens zwei Teams.",
+    "version": "Andere Version als der Gastgeber. Bitte die Seite neu laden; hilft das nicht, muss der Gastgeber neu laden."
+  },
+  "msg": {
+    "attacked": "Wir werden angegriffen!",
+    "built": "{b} fertiggestellt.",
+    "trained": "{u} bereit.",
+    "researched": "{r} erforscht.",
+    "defeat": "{name} wurde besiegt.",
+    "mineout": "Eine Goldmine ist erschöpft.",
+    "repaired": "{b} repariert.",
+    "found": "Schatz gefunden: +{n} {res}",
+    "campWon": "Lager erobert! {b}",
+    "campLost": "Lager verloren. {b} entfällt.",
+    "revealed": "{name}: {hall} gefallen. Alle Gebäude sind jetzt für alle sichtbar.",
+    "revealedMe": "Ohne {hall} sind deine Gebäude für alle Gegner sichtbar.",
+    "rejoining": "Verbindung verloren. Trete der Schlacht wieder bei …"
+  },
+  "result": {
+    "win": "Sieg!",
+    "lose": "Niederlage",
+    "over": "Schlacht vorbei",
+    "player": "Spieler",
+    "time": "Dauer {t}",
+    "rank": "Platz {rank} in der Bestenliste als {name}.",
+    "record": "Neuer Rekord! Platz {rank} in der Bestenliste.",
+    "enter": "Eintragen",
+    "nickHint": "Spitzname, 3–10 Zeichen. Kein echter Name: der Eintrag ist öffentlich auf puddlehold.com.",
+    "nickBad": "Spitzname ungültig oder nicht erlaubt.",
+    "nickExpired": "Zu spät, der Platz ist schon vergeben.",
+    "nickNetwork": "Die Chronik ist gerade nicht erreichbar.",
+    "g": {
+      "units": "Einheiten",
+      "buildings": "Gebäude",
+      "res": "Rohstoffe",
+      "camps": "Lager"
+    },
+    "k": {
+      "trained": "ausgeb.",
+      "lost": "verloren",
+      "unitKills": "getötet",
+      "built": "gebaut",
+      "bLost": "verloren",
+      "bKills": "zerstört",
+      "gold": "Gold",
+      "wood": "Holz",
+      "camps": "erobert"
+    },
+    "draw": "Unentschieden"
+  },
+  "opt": {
+    "map": "Karte",
+    "mapNormal": "Normal",
+    "mapLarge": "Groß",
+    "mapHuge": "Riesig",
+    "res": "Startvorrat",
+    "resLow": "Knapp",
+    "resNormal": "Normal",
+    "resHigh": "Reichlich"
+  },
+  "chat": {
+    "placeholder": "Nachricht …",
+    "send": "Senden",
+    "all": "Alle",
+    "team": "Team",
+    "hint": "Enter: Chat an alle · Shift+Enter: Team-Chat"
+  },
+  "creep": {
+    "guard": "Lagerwächter",
+    "wolf": "Wolf"
+  },
+  "camp": {
+    "name": "Räuberlager",
+    "guarded": "Bewacht von {n} Wächtern. Besiege sie!",
+    "capturing": "Eroberung {p}",
+    "free": "Frei: 8 s mit Einheiten im Kreis stehen, um es zu erobern.",
+    "held": "Erobert. Gegner können es dir abnehmen.",
+    "bonus": {
+      "dmg": "Bonus: +{n} Schaden für deine Kämpfer",
+      "armor": "Bonus: +{n} Rüstung für deine Kämpfer",
+      "speed": "Bonus: +{n} Tempo für deine Kämpfer",
+      "regen": "Bonus: +{n} LP/s Regeneration für deine Kämpfer"
+    }
+  },
+  "chest": {
+    "name": "Schatztruhe",
+    "desc": "Enthält {n} {res}. Eine Einheit hinlaufen lassen."
+  },
+  "key": {
+    "or": "oder",
+    "lmb": "Linksklick",
+    "rmb": "Rechtsklick",
+    "mmb": "Mittlere Maustaste",
+    "drag": "Ziehen",
+    "dbl": "Doppelklick",
+    "shift": "Umschalt",
+    "ctrl": "Strg",
+    "esc": "Esc",
+    "enter": "Enter",
+    "space": "Leertaste",
+    "arrows": "Pfeiltasten",
+    "edge": "Bildschirmrand",
+    "wheel": "Mausrad",
+    "home": "Pos1",
+    "backspace": "Rücktaste",
+    "minimap": "Minikarte",
+    "idleBtn": "Arbeiter-Knopf",
+    "portrait": "Porträt",
+    "lockBtn": "Schloss-Knopf",
+    "key": "Taste"
+  },
+  "keys": {
+    "select": {
+      "title": "Auswahl",
+      "pick": "Einheit oder Gebäude wählen, Rahmen ziehen für mehrere",
+      "add": "Zur Auswahl hinzufügen oder daraus entfernen",
+      "type": "Alle eigenen Einheiten dieses Typs im Bild",
+      "army": "Ganze Armee (alle Kampfeinheiten)",
+      "idle": "Nächster untätiger Arbeiter, Kamera folgt",
+      "idleAll": "Alle untätigen Arbeiter auf einmal",
+      "portrait": "Einheit aus der Auswahl nehmen"
+    },
+    "orders": {
+      "title": "Befehle",
+      "smart": "Bewegen, angreifen, abbauen, bauen helfen, reparieren; bei Gebäuden: Sammelpunkt",
+      "queue": "Befehl anreihen (Wegpunkte)",
+      "attack": "Angriff-Bewegen, dann Ziel anklicken",
+      "move": "Bewegen, dann Ziel anklicken",
+      "stop": "Halt",
+      "hold": "Position halten",
+      "gather": "Abbauen (Arbeiter), dann Ziel anklicken",
+      "build": "Baumenü (Arbeiter)",
+      "repair": "Reparieren (Arbeiter), dann Gebäude anklicken",
+      "placeMore": "Beim Platzieren: weitere Gebäude gleich im Anschluss",
+      "cancel": "Modus oder Platzierung abbrechen"
+    },
+    "build": {
+      "title": "Baumenü",
+      "open": "Baumenü öffnen (Arbeiter gewählt)",
+      "back": "Zurück"
+    },
+    "train": {
+      "title": "Ausbilden und Forschen",
+      "unit": "{u} ({b})",
+      "research": "{r} ({b})",
+      "five": "5 auf einmal in die Warteschlange",
+      "cancel": "Warteschlange oder Bau abbrechen"
+    },
+    "groups": {
+      "title": "Gruppen",
+      "save": "Auswahl als Gruppe speichern (Nummer an der Einheit)",
+      "select": "Gruppe wählen",
+      "center": "Zweimal schnell: Kamera zur Gruppe",
+      "add": "Gruppe zur Auswahl hinzufügen"
+    },
+    "camera": {
+      "title": "Kamera",
+      "scroll": "Karte scrollen",
+      "zoom": "Zoom",
+      "pan": "Karte schieben",
+      "alert": "Zum letzten Angriff springen, sonst zur Auswahl",
+      "hall": "Zum Hauptgebäude",
+      "minimapLook": "Kamera dorthin (auch ziehen)",
+      "minimapOrder": "Befehl oder Sammelpunkt dorthin"
+    },
+    "misc": {
+      "title": "Sonstiges",
+      "chat": "Chat an alle (Mehrspieler)",
+      "chatTeam": "Chat an das Team",
+      "mute": "Ton an/aus",
+      "menu": "Menü, Pause",
+      "lock": "Maus im Fenster halten (Esc gibt sie frei)"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+__pycache__/
+*.png
+test_page.html
+mpweb/
+node_modules/
+dist/
+
+# Android: signing secrets and local build state
+android/keystore.properties
+*.jks
+*.keystore
+android/local.properties
+android/.gradle/
+android/**/build/
+# generated Android icons/splash are tracked (scripts/make-android-assets.mjs)
+!android/**/*.png
+!public/icons/*.png
+!store/**/*.png
+!src/render/herpderp/*.png
+!src/ui/herpderp/*.png
+!art/herpderp-maze/*.png
+!src/vendor/**/*.png

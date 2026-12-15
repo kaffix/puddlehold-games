@@ -1,0 +1,107 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 09-effekte: frame name -> asset key.",
+ "map": {
+  "fx_heal_0": "fx_heal_0",
+  "fx_heal_1": "fx_heal_1",
+  "fx_heal_2": "fx_heal_2",
+  "fx_heal_3": "fx_heal_3",
+  "fx_orb_0": "fx_orb_0",
+  "fx_orb_1": "fx_orb_1",
+  "fx_orb_2": "fx_orb_2",
+  "fx_orb_3": "fx_orb_3",
+  "fx_meteor_0": "fx_meteor_0",
+  "fx_meteor_1": "fx_meteor_1",
+  "fx_meteor_2": "fx_meteor_2",
+  "fx_meteor_3": "fx_meteor_3",
+  "fx_teleport_0": "fx_teleport_0",
+  "fx_teleport_1": "fx_teleport_1",
+  "fx_teleport_2": "fx_teleport_2",
+  "fx_teleport_3": "fx_teleport_3",
+  "fx_chain_0": "fx_chain_0",
+  "fx_chain_1": "fx_chain_1",
+  "fx_chain_2": "fx_chain_2",
+  "fx_chain_3": "fx_chain_3"
+ },
+ "anchor": {
+  "fx_heal_0": [
+   0.5,
+   0.85
+  ],
+  "fx_heal_1": [
+   0.5,
+   0.85
+  ],
+  "fx_heal_2": [
+   0.5,
+   0.85
+  ],
+  "fx_heal_3": [
+   0.5,
+   0.85
+  ],
+  "fx_orb_0": [
+   0.5,
+   0.5
+  ],
+  "fx_orb_1": [
+   0.5,
+   0.5
+  ],
+  "fx_orb_2": [
+   0.5,
+   0.5
+  ],
+  "fx_orb_3": [
+   0.5,
+   0.5
+  ],
+  "fx_meteor_0": [
+   0.5,
+   0.5
+  ],
+  "fx_meteor_1": [
+   0.5,
+   0.5
+  ],
+  "fx_meteor_2": [
+   0.5,
+   0.5
+  ],
+  "fx_meteor_3": [
+   0.5,
+   0.5
+  ],
+  "fx_teleport_0": [
+   0.5,
+   0.92
+  ],
+  "fx_teleport_1": [
+   0.5,
+   0.92
+  ],
+  "fx_teleport_2": [
+   0.5,
+   0.92
+  ],
+  "fx_teleport_3": [
+   0.5,
+   0.92
+  ],
+  "fx_chain_0": [
+   0.5,
+   0.5
+  ],
+  "fx_chain_1": [
+   0.5,
+   0.5
+  ],
+  "fx_chain_2": [
+   0.5,
+   0.5
+  ],
+  "fx_chain_3": [
+   0.5,
+   0.5
+  ]
+ }
+}

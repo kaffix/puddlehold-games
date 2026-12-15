@@ -1,0 +1,659 @@
+{
+  "menu": {
+    "allGames": "← All games",
+    "subtitle": "A Puddlehold game",
+    "tagline": "Castle Mumpitz is under attack. Hold out until nightfall, then face Sir Nevertheless.",
+    "pick": "Choose your hero",
+    "start": "Let’s go",
+    "controls": "Controls: WASD or arrow keys to walk, drag with your thumb on a phone. Weapons fire on their own. 1–3 picks a card, Esc pauses, M toggles sound.",
+    "best": "Your best: {score} points",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "chatRules": "Chat rules",
+    "loading": "Loading graphics …",
+    "name": "Name",
+    "namePh": "Hero",
+    "connecting": "Connecting …",
+    "giftHint": "This hero only, upgradable to level 10.",
+    "nameHint": "With a name (3–10 characters), a top-ten round goes on the high score list at puddlehold.com automatically."
+  },
+  "hero": {
+    "karl": {
+      "name": "Emperor Charles the Bald",
+      "role": "Strength · Tank",
+      "perk": "Thick skin: +40 health and 1 armour, but a little slower."
+    },
+    "robin": {
+      "name": "Robin of Loxley",
+      "role": "Agility · Ranged",
+      "perk": "Light-footed: runs faster, takes less."
+    },
+    "hildegard": {
+      "name": "Hildegard of Bingen",
+      "role": "Intelligence · Healer",
+      "perk": "Abbey herbs: heals 0.5 health per second, also for every ally inside the green circle around her."
+    },
+    "jeanne": {
+      "name": "Joan of Arc",
+      "role": "Strength · Bruiser",
+      "perk": "Zeal: +10 % area for all weapons."
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligence · Mage",
+      "perk": "Doom-monger: little health, but his meteors fall from the start."
+    },
+    "lancelot": {
+      "name": "Sir Lancelot the Rusty",
+      "role": "Strength · Tank",
+      "perk": "Rusty plate: 150 health and 2 armour, but slow."
+    },
+    "glyphosat": {
+      "name": "Paracelsus the Alchemist",
+      "role": "Intelligence · Poison",
+      "perk": "Poisoner: his puddles hit everything that walks through."
+    },
+    "papst": {
+      "name": "Pope John the Greedy",
+      "role": "Intelligence · Gold support",
+      "perk": "Collection bag: coins circle him from the first minute."
+    },
+    "barde": {
+      "name": "Falsetto the Bard",
+      "role": "Agility · Crowd control",
+      "perk": "Travelling singer: quick, but fragile."
+    },
+    "kuschelbaer": {
+      "name": "Cuddlebear the Torturer",
+      "role": "Strength · Disrupter",
+      "perk": "Thick fur: 160 health and 1 armour, a little slower."
+    },
+    "rostam": {
+      "name": "Rostam the Too-Strong",
+      "role": "Strength · Tank",
+      "perk": "Epic strength: +35 health and 1 armour, a little slower."
+    },
+    "kaveh": {
+      "name": "Kaveh the Blacksmith",
+      "role": "Strength · Initiator",
+      "perk": "Smith's apron: +45 health and 2 armour, but slow."
+    },
+    "sindbad": {
+      "name": "Sinbad the Sailor",
+      "role": "Strength · Bruiser",
+      "perk": "Old salt: +15 health and +5 % area for all weapons."
+    },
+    "alibaba": {
+      "name": "Ali Baba",
+      "role": "Agility · Assassin",
+      "perk": "Quick fingers: runs faster, takes less."
+    },
+    "antara": {
+      "name": "Antara the Rhyming Archer",
+      "role": "Agility · Ranged",
+      "perk": "Poet's eye: quick, but fragile."
+    },
+    "ibnsina": {
+      "name": "Ibn Sina the Physician",
+      "role": "Intelligence · Healer",
+      "perk": "Doctor's bag: heals 0.4 health per second, also every ally in the green circle around him."
+    },
+    "dschinn": {
+      "name": "Blatherbeard the Genie",
+      "role": "Intelligence · Mage",
+      "perk": "Hot air: 92 health, a little slower."
+    },
+    "dschasari": {
+      "name": "Al-Jazari the Tinkerer",
+      "role": "Intelligence · Inventor",
+      "perk": "Workshop: his water jets pierce whole rows."
+    },
+    "harun": {
+      "name": "Caliph Harun the Unrecognised",
+      "role": "Intelligence · Gold support",
+      "perk": "Incognito: 105 health, slow in his fine robes."
+    },
+    "scheherazade": {
+      "name": "Scheherazade",
+      "role": "Intelligence · Disabler",
+      "perk": "Storyteller: quick, but fragile."
+    }
+  },
+  "weapon": {
+    "glatze": {
+      "name": "Bald Reflection",
+      "desc": "The bald head dazzles every enemy in a cone in front of you."
+    },
+    "pfeil": {
+      "name": "Tax Evasion Shot",
+      "desc": "Arrows at the nearest enemies. They pierce the tax debtors one after another."
+    },
+    "kraeuter": {
+      "name": "Spelt Blessing",
+      "desc": "A vial of Bingen tincture that bursts on impact."
+    },
+    "flamme": {
+      "name": "Holy Flame",
+      "desc": "A burning ring around you. Pious, but hot."
+    },
+    "muenzen": {
+      "name": "Collection Bag Throw",
+      "desc": "Circling coins. Whoever they hit is one donation poorer."
+    },
+    "meteor": {
+      "name": "Predicted Impact",
+      "desc": "Nostradamus saw it coming: a meteor on an enemy nearby."
+    },
+    "quietschen": {
+      "name": "Creak & Clatter",
+      "desc": "The armour squeaks unbearably: damage all around, and those hit walk slower for a moment."
+    },
+    "unkraut": {
+      "name": "Weed Killer",
+      "desc": "A poison vial leaves a puddle that corrodes everything in it over time."
+    },
+    "laute": {
+      "name": "Off-Key C-Minor",
+      "desc": "Off-key notes pierce several enemies, and whoever hears them walks slower."
+    },
+    "klaps": {
+      "name": "Teddy Slap",
+      "desc": "A hard slap on the closest enemy that sends the crowd around it flying."
+    },
+    "maceSmash": {
+      "name": "Mace Smash",
+      "desc": "A swing of the ox-head mace: damage and a slow in a cone ahead, at level 5 also behind you."
+    },
+    "hammerThrow": {
+      "name": "Hammer Throw",
+      "desc": "The smithing hammer drops onto the closest enemy and flings the crowd around it away."
+    },
+    "anchorHook": {
+      "name": "Anchor Hook",
+      "desc": "Anchors swing around you and hit everything close."
+    },
+    "pickpocket": {
+      "name": "Pickpocket",
+      "desc": "Quick stabs in a narrow cone, at level 5 also behind you."
+    },
+    "mockingVerse": {
+      "name": "Mocking Verse",
+      "desc": "Scrolls with a nasty poem fly at the nearest enemies and pierce them."
+    },
+    "honeyDraught": {
+      "name": "Honey Draught",
+      "desc": "A honey pot falls from the sky and bursts on the enemies."
+    },
+    "literalWish": {
+      "name": "Taken Literally",
+      "desc": "He wished for a goat and got one: it drops on an enemy nearby after a short warning."
+    },
+    "waterPump": {
+      "name": "Water Pump",
+      "desc": "A jet of water pierces the line, pushes enemies back and slows them."
+    },
+    "goldPurse": {
+      "name": "Gold Purse",
+      "desc": "A heavy purse flies at an enemy nearby and bursts into coins."
+    },
+    "thrillingTale": {
+      "name": "Thrilling Tale",
+      "desc": "A story in a ring around you: everyone in it is hurt and stops to listen (slowed)."
+    }
+  },
+  "passive": {
+    "wurstbrot": {
+      "name": "Sausage Sandwich of Gluttony",
+      "desc": "+25 % max health"
+    },
+    "pantoffel": {
+      "name": "Slipper of Retreat",
+      "desc": "+10 % speed"
+    },
+    "zahnstocher": {
+      "name": "Toothpick of Wrath",
+      "desc": "+20 % damage"
+    },
+    "ente": {
+      "name": "Squeaky Duck of Serenity",
+      "desc": "−10 % cooldown of all weapons, at most −50 % together with the hero gift"
+    },
+    "kerze": {
+      "name": "Dripping Votive Candle",
+      "desc": "+15 % area and range"
+    },
+    "hufeisen": {
+      "name": "Unlucky Horseshoe",
+      "desc": "+50 % pickup range"
+    },
+    "topfdeckel": {
+      "name": "Peasant Knight's Pot Lid",
+      "desc": "+1.5 armour"
+    },
+    "weihwasser": {
+      "name": "Watered-Down Holy Water",
+      "desc": "+0.6 health per second"
+    }
+  },
+  "gift": {
+    "karl": {
+      "name": "Imperial Dignity",
+      "desc": "+20 % health and +1 armour per level."
+    },
+    "robin": {
+      "name": "Bush Camouflage",
+      "desc": "+8 % speed and −7 % cooldown per level."
+    },
+    "hildegard": {
+      "name": "Chamomile Aura",
+      "desc": "Per level: +0.8 health per second and +10 % health. All her healing also reaches every ally inside the green circle (6 tiles)."
+    },
+    "jeanne": {
+      "name": "Iron Faith",
+      "desc": "+12 % damage and +10 % area per level."
+    },
+    "nostradamus": {
+      "name": "Stargazing",
+      "desc": "−8 % cooldown and +10 % area per level."
+    },
+    "lancelot": {
+      "name": "Anti-Rust Grease",
+      "desc": "+1.5 armour and +5 % speed per level."
+    },
+    "glyphosat": {
+      "name": "Corrosive Fog",
+      "desc": "+15 % area and +10 % damage per level."
+    },
+    "papst": {
+      "name": "Greed Aura",
+      "desc": "+40 % pickup range and +10 % damage per level."
+    },
+    "barde": {
+      "name": "Escape Ballad",
+      "desc": "+8 % speed and +20 % pickup range per level."
+    },
+    "kuschelbaer": {
+      "name": "Fluffy Armour",
+      "desc": "+20 % health and +0.4 health per second per level."
+    },
+    "rostam": {
+      "name": "Leopard Hide",
+      "desc": "+20 % health and +0.8 armour per level."
+    },
+    "kaveh": {
+      "name": "Apron Banner",
+      "desc": "+1.2 armour and +10 % health per level."
+    },
+    "sindbad": {
+      "name": "Sea Legs",
+      "desc": "+10 % damage and +5 % speed per level."
+    },
+    "alibaba": {
+      "name": "Oil Jar",
+      "desc": "+6 % speed and +0.5 health per second per level."
+    },
+    "antara": {
+      "name": "Ode to Me",
+      "desc": "−8 % cooldown and +8 % damage per level."
+    },
+    "ibnsina": {
+      "name": "Grand Rounds",
+      "desc": "Per level: +0.7 health per second and +10 % health. All his healing also reaches every ally in the green circle (4 tiles)."
+    },
+    "dschinn": {
+      "name": "Smoke Cloud",
+      "desc": "−7 % cooldown and +12 % area per level."
+    },
+    "dschasari": {
+      "name": "Gear Trap",
+      "desc": "+10 % damage and +12 % area per level."
+    },
+    "harun": {
+      "name": "Caliph's Grace",
+      "desc": "+35 % pickup range and +10 % damage per level."
+    },
+    "scheherazade": {
+      "name": "Cliffhanger",
+      "desc": "−6 % cooldown and +5 % speed per level."
+    }
+  },
+  "card": {
+    "title": "Level {level}! Pick a card",
+    "go": "Go on!",
+    "new": "New",
+    "lv": "Level {lv}",
+    "heal": "Snack break",
+    "healDesc": "Heals 30 % of your health.",
+    "half": "From level 6 on, each level counts half.",
+    "respec": "Choose everything anew",
+    "respecDesc": "Takes back every upgrade. You pick them again right away, card by card.",
+    "redo": "Choosing anew: {n} left",
+    "safe": "You are briefly invulnerable while you choose.",
+    "held": "The game waits until you choose.",
+    "stat": {
+      "dmg": "Damage",
+      "cd": "Cooldown",
+      "range": "Reach",
+      "arc": "Cone width",
+      "back": "Also shines backwards",
+      "count": "Count",
+      "pierce": "Pierce",
+      "radius": "Area",
+      "tick": "Rate",
+      "dur": "Duration"
+    },
+    "gift": "Hero gift · level {lv}",
+    "respecFrom": "Choose anew from level {lv}",
+    "respecFromDesc": "Takes back the upgrades since level {lv}, everything before stays. You pick them again right away.",
+    "evolve": "Evolution",
+    "evoHint": "Evolution: at level 10 with the relic {relic}.",
+    "evoHave": "Evolution: at level 10, you already have {relic}.",
+    "evoRelic": "Evolves {weapon} at level 10."
+  },
+  "creep": {
+    "rat": "Plague Rat",
+    "peasant": "Angry Peasant",
+    "monk": "Drunken Monk",
+    "wolf": "Mangy Wolf",
+    "goose": "Furious Goose",
+    "landsknecht": "Unwashed Mercenary",
+    "poacher": "Poacher",
+    "raubritter": "Robber Baron",
+    "barbarossa": "Barbarossa the Beardless",
+    "johann": "King John Lackland",
+    "ablass": "The Indulgence Peddler",
+    "blackKnight": "Sir Nevertheless, the Stubborn Knight",
+    "pig": "Runaway Sow",
+    "oxram": "Ox Cart",
+    "sheep": "Stray Sheep",
+    "cavetroll": "The Cave Troll",
+    "battleChicken": "The Giant Chicken",
+    "titheCount": "The Tithe Count"
+  },
+  "hud": {
+    "kills": "Kills",
+    "level": "Level",
+    "dawn": "Nightfall in {t}",
+    "limit": "Final fight: {t} left",
+    "buddy": "Side by side: +10 % damage",
+    "left": "left",
+    "phase": "Phase {n}/3",
+    "evo": {
+      "pair": "{weapon}: relic held, evolves at level 10.",
+      "ready": "{weapon}: evolution ready, the card comes with the next level-up."
+    }
+  },
+  "msg": {
+    "boss": "{type|creep} has arrived!",
+    "ring": "Rat plague! They come from every side.",
+    "mob": "A mob of {type|creep} is closing in!",
+    "chest": "Chest opened: {list}",
+    "heal": "Snack break! Health restored.",
+    "ghost": "Fallen! Your grave is marked green: an ally revives you by standing there for 3 s. Meanwhile you can float around as a ghost.",
+    "fallen": "{name} has fallen! Stand at the green grave for 3 s to revive them.",
+    "revived": "Revived!",
+    "revivedOther": "{name} is back on their feet!",
+    "flock": "Stray sheep! Each one is worth a lot of experience.",
+    "stampede": "Watch out: {type|creep} charging across the field!",
+    "barrage": "Catapult fire! Dodge the shadows.",
+    "knight1": "Sir Nevertheless: “Give up? Never heard of it. It's not on my coat of arms.”",
+    "knight2": "“Arms are for people who want to wave. I don't want to wave.”",
+    "knight3": "“I haven't gotten shorter. You're just standing too high.”",
+    "evolve": "Evolution: {name}!",
+    "limit2": "2 minutes left! Defeat Sir Nevertheless, or the night is lost."
+  },
+  "pause": {
+    "quit": "Give up",
+    "leave": "Leave room"
+  },
+  "end": {
+    "win": "Victory!",
+    "winText": "Sir Nevertheless lies on the ground and insists this was all part of his plan. The castle stands.",
+    "loss": "Fallen",
+    "lossText": "The attack was stronger than you. Tomorrow is another day.",
+    "timeUp": "Time is up",
+    "timeUpText": "Sir Nevertheless held out to the very end, and the night is over. Tomorrow is another day.",
+    "cut": "Cut short",
+    "cutText": "This is what your group made it to. This night does not go on the high score list.",
+    "time": "Survived",
+    "kills": "Kills",
+    "bosses": "Bosses",
+    "level": "Level",
+    "score": "Points",
+    "newBest": "New personal best!",
+    "again": "Another day",
+    "menu": "To the menu",
+    "lobby": "To the lobby",
+    "lossGroup": "Everyone has fallen. Tomorrow is another day.",
+    "groupScore": "Group points",
+    "player": "Player",
+    "dmg": "Damage",
+    "rank": "Rank {rank} on the high score list, entered as {name}!",
+    "rankNoName": "Rank {rank} on the high score list! Enter a name next time and you will be on it.",
+    "rankBadName": "Rank {rank} on the high score list, but the name does not fit (3–10 letters or digits, nothing offensive).",
+    "dailyRank": "Rank {rank} in the daily challenge, entered as {name}!",
+    "dailyRankNoName": "Rank {rank} in the daily challenge! Enter a name next time and you will be on it.",
+    "dailyRankBadName": "Rank {rank} in the daily challenge, but the name does not fit (3–10 letters or digits, nothing offensive).",
+    "tempo": "Boss tempo",
+    "winBonus": "Victory",
+    "dmgDone": "Damage dealt",
+    "taken": "Damage taken",
+    "takenShort": "Taken",
+    "evos": "Evolutions",
+    "scoreHint": "Time counts up to 20:00, the final duel earns no time points. Each boss gives up to 3,000 tempo bonus, the faster it falls. Damage taken does not count, XP gems only through levels.",
+    "syncFail": "Result could not be sent"
+  },
+  "lobby": {
+    "title": "Waiting room · {room}",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "hero": "Your hero",
+    "go": "Let’s go",
+    "leave": "Leave",
+    "you": "you",
+    "hostHint": "You are the host: the round runs in your browser. Start once everyone is here.",
+    "wait": "Waiting for the host to begin the battle …",
+    "running": "A night is still running. Wait for the next one.",
+    "locked": "with password"
+  },
+  "err": {
+    "room": "Room code: letters, digits and hyphens only.",
+    "connect": "Connection failed. Please try again.",
+    "full": "The room is full (8 players).",
+    "running": "A round is running in this room. Try again in a moment.",
+    "hostLeft": "The connection to the host is gone.",
+    "elsewhere": "You are playing on in another tab now.",
+    "crash": "Something went wrong at the host.",
+    "password": "Wrong password.",
+    "gameGone": "That game is gone."
+  },
+  "chat": {
+    "send": "Send",
+    "ph": "Message …",
+    "quick": {
+      "help": "Help!",
+      "here": "Over here!",
+      "thanks": "Thanks!",
+      "revive": "Revive me!"
+    }
+  },
+  "games": {
+    "open": "Open games",
+    "openHint": "Click a game to join. A lock asks for the password.",
+    "none": "No open games right now. Start one on the right, others see it right away.",
+    "noList": "The list is not available right now. Just start a game and share the invite link.",
+    "new": "New game",
+    "gameName": "Game name",
+    "reroll": "Roll a new name",
+    "password": "Password (optional)",
+    "pwPlaceholder": "empty = open to everyone",
+    "pwHint": "With a password your game is private: it is listed with a lock, and only people who know the password can join.",
+    "create": "Start game",
+    "solo": "Play alone",
+    "players": "Players",
+    "lobby": "Camp",
+    "running": "Running",
+    "full": "full",
+    "join": "Join",
+    "pwAsk": "Password",
+    "online": "{n} players in Puddlehold right now",
+    "back": "‹ Back",
+    "nameRefused": "That game name is not allowed. Your game is now called “{room}”.",
+    "renamed": "The game is now called “{room}”."
+  },
+  "evolve": {
+    "glatze": {
+      "name": "Halo Dome",
+      "desc": "The gleam is now so holy it dazzles to the front and back."
+    },
+    "pfeil": {
+      "name": "Tax Volley",
+      "desc": "A whole volley that cuts through many enemies."
+    },
+    "kraeuter": {
+      "name": "Spelt Miracle",
+      "desc": "More and bigger vials full of blessing."
+    },
+    "flamme": {
+      "name": "Pyre",
+      "desc": "A wide, glowing ring that burns much hotter."
+    },
+    "muenzen": {
+      "name": "Indulgence Storm",
+      "desc": "A storm of coins circles around you."
+    },
+    "meteor": {
+      "name": "Doomsday",
+      "desc": "Meteors rain down, just as foretold."
+    },
+    "quietschen": {
+      "name": "Armour Avalanche",
+      "desc": "A deafening clatter that nearly freezes everyone."
+    },
+    "unkraut": {
+      "name": "Poison Swamp",
+      "desc": "Huge puddles that linger for a long time."
+    },
+    "laute": {
+      "name": "Hell's Concert",
+      "desc": "So off-key that nobody wants to walk any more."
+    },
+    "klaps": {
+      "name": "Bear Maul",
+      "desc": "A blow that sweeps away half the horde."
+    },
+    "maceSmash": {
+      "name": "Ox-Head Thunder",
+      "desc": "Thunders to the front and back and stuns."
+    },
+    "hammerThrow": {
+      "name": "Forge Storm",
+      "desc": "A huge hammer that hurls everything away."
+    },
+    "anchorHook": {
+      "name": "Kraken Anchor",
+      "desc": "Heavy anchors in a wide circle."
+    },
+    "pickpocket": {
+      "name": "Bazaar Raid",
+      "desc": "Quick fingers in every direction."
+    },
+    "mockingVerse": {
+      "name": "Mocking Epic",
+      "desc": "A whole epic that rips through the ranks."
+    },
+    "honeyDraught": {
+      "name": "Honey Flood",
+      "desc": "Whole honey pots fall from the sky."
+    },
+    "literalWish": {
+      "name": "Goat Rain",
+      "desc": "You wished for lots of goats? Here you go."
+    },
+    "waterPump": {
+      "name": "Deluge",
+      "desc": "Jets of water that wash everything back."
+    },
+    "goldPurse": {
+      "name": "Treasury",
+      "desc": "More and heavier gold purses."
+    },
+    "thrillingTale": {
+      "name": "A Thousand and One Nights",
+      "desc": "A story that makes everyone stand still."
+    }
+  },
+  "daily": {
+    "title": "Daily challenge",
+    "line": "Today: {hero} · {mod}",
+    "start": "Play the daily challenge",
+    "banner": "Daily challenge: {mod}. {desc}",
+    "mod": {
+      "horde": {
+        "name": "Horde",
+        "desc": "Far more enemies than usual."
+      },
+      "tough": {
+        "name": "Thick Hides",
+        "desc": "Enemies take one and a half times as much."
+      },
+      "swift": {
+        "name": "Forced March",
+        "desc": "Enemies walk faster."
+      },
+      "fragile": {
+        "name": "Glass Chin",
+        "desc": "You have much less health."
+      },
+      "famine": {
+        "name": "Famine",
+        "desc": "No snacks and no healing."
+      }
+    },
+    "group": "Daily challenge: {mod}. {desc} Everyone plays their own hero.",
+    "groupStart": "Play with a group"
+  },
+  "gm": {
+    "title": "Survivor",
+    "sub": "{hero}, level {lvl}",
+    "time": "Time",
+    "soloHint": "The night ends as a defeat and shows in the summary.",
+    "groupHint": "You leave the room; the others fight on.",
+    "touch": {
+      "drag": {
+        "k": "Drag thumb",
+        "d": "Walk"
+      },
+      "tap": {
+        "k": "Tap",
+        "d": "Pick a card"
+      }
+    },
+    "keys": {
+      "move": {
+        "k": "WASD / arrows",
+        "d": "Walk, weapons fire on their own"
+      },
+      "card": {
+        "k": "1 – 4",
+        "d": "Pick a card"
+      },
+      "pause": {
+        "k": "Esc / P",
+        "d": "Menu, pause when alone"
+      },
+      "sound": {
+        "k": "M",
+        "d": "Sound on/off"
+      },
+      "music": {
+        "k": "N",
+        "d": "Music on/off"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Chat (group)"
+      }
+    }
+  }
+}

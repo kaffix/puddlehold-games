@@ -1,0 +1,94 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C8-proj1.",
+ "map": {
+  "proj_arrow_0": "proj_arrow_0",
+  "proj_arrow_1": "proj_arrow_1",
+  "proj_arrow_2": "proj_arrow_2",
+  "proj_arrow_3": "proj_arrow_3",
+  "proj_taxArrow_0": "proj_taxArrow_0",
+  "proj_taxArrow_1": "proj_taxArrow_1",
+  "proj_taxArrow_2": "proj_taxArrow_2",
+  "proj_taxArrow_3": "proj_taxArrow_3",
+  "proj_boulder_0": "proj_boulder_0",
+  "proj_boulder_1": "proj_boulder_1",
+  "proj_boulder_2": "proj_boulder_2",
+  "proj_boulder_3": "proj_boulder_3",
+  "proj_bottle_0": "proj_bottle_0",
+  "proj_bottle_1": "proj_bottle_1",
+  "proj_bottle_2": "proj_bottle_2",
+  "proj_bottle_3": "proj_bottle_3"
+ },
+ "drop": [
+  "proj_arrow",
+  "proj_taxArrow",
+  "proj_boulder",
+  "proj_bottle",
+  "fx_orb"
+ ],
+ "anchor": {
+  "proj_arrow_0": [
+   0.5,
+   0.5
+  ],
+  "proj_arrow_1": [
+   0.5,
+   0.5
+  ],
+  "proj_arrow_2": [
+   0.5,
+   0.5
+  ],
+  "proj_arrow_3": [
+   0.5,
+   0.5
+  ],
+  "proj_taxArrow_0": [
+   0.5,
+   0.5
+  ],
+  "proj_taxArrow_1": [
+   0.5,
+   0.5
+  ],
+  "proj_taxArrow_2": [
+   0.5,
+   0.5
+  ],
+  "proj_taxArrow_3": [
+   0.5,
+   0.5
+  ],
+  "proj_boulder_0": [
+   0.5,
+   0.5
+  ],
+  "proj_boulder_1": [
+   0.5,
+   0.5
+  ],
+  "proj_boulder_2": [
+   0.5,
+   0.5
+  ],
+  "proj_boulder_3": [
+   0.5,
+   0.5
+  ],
+  "proj_bottle_0": [
+   0.5,
+   0.5
+  ],
+  "proj_bottle_1": [
+   0.5,
+   0.5
+  ],
+  "proj_bottle_2": [
+   0.5,
+   0.5
+  ],
+  "proj_bottle_3": [
+   0.5,
+   0.5
+  ]
+ }
+}

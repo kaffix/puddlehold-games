@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Idle-Dorf</title>
+  <meta name="description" content="Bau dein Dorf vom Rübenfeld bis zur Burg aus. Die Speicher füllen sich auch, wenn du weg bist.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/village/">
+  <meta property="og:title" content="Puddlehold: Idle-Dorf">
+  <meta property="og:description" content="Bau dein Dorf vom Rübenfeld bis zur Burg aus. Die Speicher füllen sich auch, wenn du weg bist.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-village.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="village.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <p id="boot" class="boot">Lädt …</p>
+  <div id="atmosphere"></div>
+  <div id="vhud">
+    <div id="vtop">
+      <span class="tb"><img src="../assets/herpderp/coins.png" alt=""><b id="goldNum">0</b></span>
+      <span class="tb rate" id="rate"></span>
+      <span class="tb"><img src="../assets/herpderp/vill1.png" alt=""><b id="folkNum">0</b></span>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+    <section id="sheet" class="panel">
+      <div class="vdetail">
+        <div class="vslot"><img id="selImg" alt=""></div>
+        <div class="vinfo">
+          <div class="vname"><b id="selName"></b></div>
+          <div id="selDesc"></div>
+          <div id="selStat" class="vstat"></div>
+        </div>
+      </div>
+      <div class="vbtns">
+        <button id="btnCollect" class="btn" type="button"></button>
+        <button id="btnBuy" class="btn" type="button"></button>
+        <button id="btnFound" class="btn hidden" type="button"></button>
+      </div>
+    </section>
+  </div>
+  <div id="modal" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="modalTitle"></h2>
+      <p id="modalSub" class="hsub" hidden></p>
+      <div class="hscroll"><p id="modalBody" class="hhow"></p></div>
+      <div class="hbtns">
+        <button id="modalOk" class="phm-btn phm-big" type="button"></button>
+        <button id="modalAlt" class="phm-btn phm-quiet hidden" type="button"></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="village.js"></script>
+</body>
+</html>

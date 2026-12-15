@@ -1,0 +1,43 @@
+{
+ "_comment": "Boss sheet. Mapping onto the game bosses by role. Boxes at 1/1.72. The skeleton in pink tights is not cut (no matching unit). The stubborn knight (blackKnight) stays procedural (its phases lose limbs).",
+ "coord_scale": 1.72,
+ "default_size": 0.28,
+ "boxes": {
+  "barbarossa_idle": [
+   70,
+   50,
+   340,
+   425
+  ],
+  "johann_idle": [
+   350,
+   30,
+   660,
+   425
+  ],
+  "titheCount_idle": [
+   690,
+   60,
+   940,
+   425
+  ],
+  "ablass_idle": [
+   1030,
+   50,
+   1270,
+   425
+  ],
+  "relicGuard_idle": [
+   850,
+   460,
+   1200,
+   830
+  ]
+ },
+ "anchor": {
+  "johann_idle": [
+   0.5,
+   0.97
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-C4-natur-deko.",
+ "all": true,
+ "drop": [
+  "pine",
+  "oak",
+  "oak2",
+  "bush",
+  "bush2",
+  "hedge",
+  "rock",
+  "boulder",
+  "woodpile",
+  "fence",
+  "pillar",
+  "statue",
+  "brazier"
+ ]
+}

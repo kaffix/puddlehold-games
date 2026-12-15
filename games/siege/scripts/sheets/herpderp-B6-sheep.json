@@ -1,0 +1,18 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-B6-sheep.",
+ "drop": [
+  "sheep"
+ ],
+ "map": {
+  "sheep_idle": "sheep",
+  "sheep_walk1": "sheep_walk1",
+  "sheep_walk2": "sheep_walk2",
+  "sheep_walk3": "sheep_walk3",
+  "sheep_walk4": "sheep_walk4",
+  "sheep_walk5": "sheep_walk5",
+  "sheep_walk6": "sheep_walk6",
+  "sheep_eat1": "sheep_eat1",
+  "sheep_eat2": "sheep_eat2",
+  "sheep_eat3": "sheep_eat3"
+ }
+}

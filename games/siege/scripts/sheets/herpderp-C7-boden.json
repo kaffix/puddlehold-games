@@ -1,0 +1,23 @@
+{
+ "_comment": "HerpDerp ground tiles (HD-C boden).",
+ "tiles": {
+  "tex_grass": "gras-1x.png",
+  "tex_lush": "gras_saftig-1x.png",
+  "tex_dirt": "erde-1x.png",
+  "tex_mud": "schlamm-1x.png",
+  "tex_hay": "heu-1x.png",
+  "tex_cobble": "kopfstein-1x.png",
+  "tex_sand": "sand-1x.png",
+  "tex_darkstone": "stein_dunkel-1x.png",
+  "tex_water": "wasser-1x.png",
+  "tex_edge_dirt_n": "uebergang_gras_erde_n-1x.png",
+  "tex_edge_water_n": "uebergang_gras_wasser_n-1x.png",
+  "tex_edge_dirt_e": "uebergang_gras_erde_e-1x.png",
+  "tex_edge_water_e": "uebergang_gras_wasser_e-1x.png",
+  "tex_edge_dirt_s": "uebergang_gras_erde_s-1x.png",
+  "tex_edge_water_s": "uebergang_gras_wasser_s-1x.png",
+  "tex_edge_dirt_w": "uebergang_gras_erde_w-1x.png",
+  "tex_edge_water_w": "uebergang_gras_wasser_w-1x.png"
+ },
+ "tiles_dir": "/mnt/project-files/sprites/sheets/chatgpt/herpderp/boden"
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Matschkegeln</title>
+  <meta name="description" content="Ziel, lass los, und eine Salve Matschkugeln prallt durch die Kegel. Alle fünf Runden ein Extra, alle zehn der Kegelkönig.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/kegeln/">
+  <meta property="og:title" content="Puddlehold: Matschkegeln">
+  <meta property="og:description" content="Ziel, lass los, und eine Salve Matschkugeln prallt durch die Kegel. Alle fünf Runden ein Extra, alle zehn der Kegelkönig.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-kegeln.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="kegeln.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="atmosphere"></div>
+<div id="hurt-edge" aria-hidden="true"></div>
+
+<div id="topbar" class="hidden">
+  <span class="stat"><img class="ico" src="sprites/heart.png" alt="" id="hud-heart"><b id="hud-hearts">3</b></span>
+  <span class="stat"><img class="ico" src="sprites/icon_round.png" alt=""><b id="hud-wave">1</b></span>
+  <span class="stat"><img class="ico" src="sprites/icon_points.png" alt=""><b id="hud-score">0</b></span>
+</div>
+
+<div id="flybar" class="hidden">
+  <button class="phm-btn" type="button" id="recall" data-t="recall"></button>
+</div>
+
+<!-- Start, perk and result windows: shared window parts (css/phone.css), own overlay -->
+<div id="menu" class="mk-screen">
+  <div class="phm-panel hpanel mk-panel">
+    <h2 data-t="title"></h2>
+    <div class="hscroll">
+      <p class="hhow" data-t="howto"></p>
+      <div class="hcard mk-board"><h3 data-t="best"></h3><ol id="board-menu"></ol><p class="dev" data-dev></p></div>
+    </div>
+    <div class="hbtns"><button class="phm-btn phm-big" type="button" id="play" data-t="play"></button></div>
+  </div>
+</div>
+
+<div id="perk" class="mk-screen hidden">
+  <div class="phm-panel hpanel mk-panel">
+    <h2 data-t="perkTitle"></h2>
+    <p class="hsub" data-t="perkHint"></p>
+    <div class="hscroll"><div id="perk-list" class="mk-perks"></div></div>
+  </div>
+</div>
+
+<div id="over" class="mk-screen hidden">
+  <div class="phm-panel hpanel mk-panel">
+    <h2 id="over-title"></h2>
+    <div class="hscroll">
+      <div class="phm-stats" style="--n:3">
+        <div class="phm-stat"><small data-t="points"></small><b id="over-score"></b></div>
+        <div class="phm-stat"><small data-t="rounds"></small><b id="over-wave"></b></div>
+        <div class="phm-stat"><small data-t="kills"></small><b id="over-kills"></b></div>
+      </div>
+      <div id="name-row" class="mk-name hidden">
+        <label for="name" data-t="enterName"></label>
+        <input id="name" maxlength="16" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="hcard mk-board"><h3 data-t="best"></h3><ol id="board-over"></ol><p class="dev" data-dev></p></div>
+    </div>
+    <div class="hbtns">
+      <button class="phm-btn phm-big" type="button" id="again" data-t="again"></button>
+      <button class="phm-btn phm-quiet" type="button" id="tomenu" data-t="menu"></button>
+    </div>
+  </div>
+</div>
+<script type="module" src="kegeln.js"></script>
+</body>
+</html>

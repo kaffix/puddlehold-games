@@ -1,0 +1,12 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 06-burg-beschaedigt: frame name -> asset key.",
+ "map": {
+  "castle_damaged": "keep_damaged"
+ },
+ "anchor": {
+  "keep_damaged": [
+   0.5,
+   0.97
+  ]
+ }
+}

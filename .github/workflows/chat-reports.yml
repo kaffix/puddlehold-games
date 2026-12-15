@@ -1,0 +1,47 @@
+name: Chat-Meldungen
+
+# Once a day: if players reported chat lines (Melden-Knopf) in the last 24 hours, open an issue in
+# this repo with the counts (no names or texts, see worker/scripts/report-digest.js). GitHub mails
+# the issue to the repo owner, no mail service needed.
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      WRANGLER: npx --yes wrangler@4.20.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cloudflare secrets missing
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set, skipped"
+      - name: New reports to an issue
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          ID=$($WRANGLER d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));const d=l.find(x=>x.name==='puddlehold-chronik');process.stdout.write(d?d.uuid:'')")
+          test -n "$ID"
+          sed -i "s/__D1_ID__/$ID/" wrangler.toml
+          SINCE=$(( $(date +%s) - 86400 ))
+          $WRANGLER d1 execute puddlehold-chronik --remote --json --command "SELECT ts, game, ch, line_id, reason, hidden FROM reports WHERE ts > $SINCE ORDER BY id" > rows.json 2>/dev/null || { echo "reports table not there yet"; exit 0; }
+          node scripts/report-digest.js < rows.json > digest.md
+          if [ -s digest.md ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Chat-Meldungen $(date -u +%d.%m.%Y)" --body-file digest.md
+          else
+            echo "no new reports"
+          fi

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' https: wss: http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Puddlehold: Siege Happens</title>
+  <meta name="description" content="Helden verteidigen gemeinsam die Burg gegen Wellen aus Gänsen, Hühnern und Raubrittern.">
+  <link rel="stylesheet" href="vendor/puddlehold-lobby/lobby.css">
+  <link rel="stylesheet" href="vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="tiltshift" class="tiltshift" aria-hidden="true"><div class="ts top"></div><div class="ts bottom"></div></div>
+  <div id="loading" data-i18n="menu.loading"></div>
+  <div id="net-stall" class="net-stall hidden" role="status" data-i18n="msg.stall"></div>
+
+  <!-- Menu = the Puddlehold lobby (draft C, same in every game; client/vendor/puddlehold-lobby) -->
+  <div id="menu" class="screen hidden">
+    <div class="menu-bg"></div>
+    <div class="menu-wrap">
+      <div id="menu-lobby"></div>
+      <div id="menu-error" class="error hidden"></div>
+      <nav class="menu-legal-bar" aria-label="Impressum, Datenschutz">
+        <a href="https://puddlehold.com/impressum.html" target="_blank" rel="noopener" data-i18n="menu.imprint"></a>
+        <a href="https://puddlehold.com/datenschutz.html" target="_blank" rel="noopener" data-i18n="menu.privacy"></a>
+        <a href="https://puddlehold.com/chatregeln.html" target="_blank" rel="noopener" data-i18n="menu.chatRules"></a>
+      </nav>
+    </div>
+    <div id="sins" class="sins hidden">
+      <div class="panel sins-panel">
+        <div class="sins-head">
+          <h3 data-i18n="sins.button"></h3>
+          <span class="sins-total"><span data-i18n="sins.total"></span> <b id="sins-total"></b></span>
+          <button class="btn tiny" id="sins-close">×</button>
+        </div>
+        <div id="sins-cats" class="sins-cats"></div>
+        <div id="sins-detail" class="sins-detail"></div>
+        <div class="sins-foot">
+          <p class="muted small" data-i18n="sins.hostNote"></p>
+          <button id="sins-done" class="btn" data-i18n="sins.done"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero select -->
+  <div id="heroes" class="screen hidden">
+    <div class="menu-bg"></div>
+    <div class="panel wide hero-panel">
+      <h2 data-i18n="select.title"></h2>
+      <div class="hero-select">
+        <div id="hero-grid" class="hero-grid"></div>
+        <div id="hero-detail" class="hero-detail"></div>
+      </div>
+      <div class="row end">
+        <button id="btn-back" class="btn" data-i18n="select.back"></button>
+        <button id="btn-start" class="btn big" data-i18n="select.start" disabled></button>
+      </div>
+      <div id="connect-error" class="error"></div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="tb-item"><span data-i18n="hud.wave"></span> <b id="hud-wave">0</b></div>
+      <div class="tb-item"><span data-i18n="hud.next"></span> <b id="hud-next">0</b>s</div>
+      <div class="tb-item castle">
+        <span data-i18n="hud.castle"></span>
+        <div class="bar"><div id="hud-castle" class="fill hp"></div><span id="hud-castle-txt"></span></div>
+      </div>
+      <div class="tb-item"><span data-i18n="hud.barracks"></span> <span id="hud-barracks" class="barracks"></span></div>
+      <div class="tb-item"><span data-i18n="hud.kills"></span> <b id="hud-kills">0</b></div>
+      <div class="tb-item clock"><b id="hud-time">0:00</b></div>
+      <div class="tb-item hidden" id="hud-ablass-box"><span data-i18n="hud.ablass"></span> <b id="hud-ablass"></b></div>
+      <div class="tb-item room hidden" id="hud-room-box" title=""><span data-i18n="hud.room"></span> <b id="hud-room"></b></div>
+      <button id="btn-quest" class="btn tiny" title="J"><i class="tbi tbi-quest"></i></button>
+      <button id="btn-lock" class="btn tiny"><i class="tbi tbi-lock"></i></button>
+      <button id="btn-help" class="btn tiny" title="H"><i class="tbi tbi-help"></i></button>
+    </div>
+    <div id="phase-banner" class="hidden"></div>
+    <div id="bossbar" class="hidden"><div class="boss-name" id="boss-name"></div><div class="bar boss"><div id="boss-fill" class="fill"></div><span id="boss-txt"></span></div></div>
+    <div id="right-col"><div id="players"></div><div id="questlog" class="hidden"></div></div>
+    <div id="feed"></div>
+    <div id="respawn" class="hidden"></div>
+    <div id="bottom">
+      <div class="portrait-box">
+        <canvas id="portrait" width="224" height="224"></canvas>
+        <div class="lvl" id="hud-lvl">1</div>
+      </div>
+      <div class="vitals">
+        <div class="hero-name" id="hud-name"></div>
+        <div class="bar"><div id="hud-hp" class="fill hp"></div><span id="hud-hp-txt"></span></div>
+        <div class="bar"><div id="hud-mp" class="fill mp"></div><span id="hud-mp-txt"></span></div>
+        <div class="bar thin"><div id="hud-xp" class="fill xp"></div></div>
+        <div class="stats" id="hud-stats"></div>
+      </div>
+      <div class="abilities" id="hud-abilities"></div>
+      <div class="inv-col"><div class="relics" id="hud-relics"></div><div class="bless hidden" id="hud-bless"></div><div class="inventory" id="hud-inv"></div></div>
+      <div class="side">
+        <div class="gold"><span class="coin"></span><b id="hud-gold">0</b></div>
+        <button id="btn-shop" class="btn plaque" data-i18n="hud.shop"></button>
+        <div class="tps" id="hud-tps"></div>
+      </div>
+    </div>
+    <div class="mini-frame" id="mini-corner"><canvas id="minimap" width="480" height="400"></canvas></div>
+    <div id="shop" class="panel hidden">
+      <div class="shop-head">
+        <h3 data-i18n="shop.title"></h3>
+        <div class="tabs" id="shop-tabs"></div>
+        <button class="btn tiny" id="shop-close">×</button>
+      </div>
+      <div class="shop-note" id="shop-note"></div>
+      <div class="shop-items" id="shop-items"></div>
+      <div class="muted small"><span data-i18n="shop.hint"></span> <span data-i18n="shop.stackHint"></span></div>
+    </div>
+    <div id="draft" class="panel ornate hidden">
+      <h3 data-i18n="relic.title"></h3>
+      <p class="muted small" data-i18n="relic.hint"></p>
+      <div id="draft-cards" class="draft-cards"></div>
+    </div>
+    <div id="tooltip" class="hidden"></div>
+    <div id="chat" class="hidden"><div id="chat-log"></div><input id="chat-input" maxlength="140"></div>
+    <div id="help" class="panel ornate hidden"></div>
+  </div>
+
+  <div id="end" class="screen hidden">
+    <div class="panel ornate">
+      <h1 id="end-title"></h1>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div id="end-record" class="hidden">
+        <p id="end-record-title"></p>
+        <form id="end-record-form" class="row" autocomplete="off">
+          <input id="inp-nick" type="text" maxlength="10" minlength="3" required spellcheck="false">
+          <button class="btn" id="btn-nick" type="submit" data-i18n="end.enter"></button>
+        </form>
+        <p class="fine" id="end-record-hint" data-i18n="end.nickHint"></p>
+      </div>
+      <div id="end-top" class="hidden"></div>
+      <button class="btn big" id="btn-again" data-i18n="end.again"></button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

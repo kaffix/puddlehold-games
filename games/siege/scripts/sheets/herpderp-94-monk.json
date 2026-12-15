@@ -1,0 +1,33 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-94-monk.",
+ "map": {
+  "monk_idle": "monk_idle",
+  "monk_walk1": "monk_walk1",
+  "monk_walk2": "monk_walk2",
+  "monk_walk3": "monk_walk3",
+  "monk_walk4": "monk_walk4",
+  "monk_walk5": "monk_walk5",
+  "monk_walk6": "monk_walk6",
+  "monk_attack1": "monk_attack1",
+  "monk_attack2": "monk_attack2",
+  "monk_attack3": "monk_attack3",
+  "monk_attack4": "monk_bottle_fly",
+  "monk_attack5": "monk_attack4",
+  "monk_hit1": "monk_hit1",
+  "monk_hit2": "monk_hit2",
+  "monk_dead1": "monk_dead1",
+  "monk_dead2": "monk_dead2",
+  "monk_dead3": "monk_dead3",
+  "monk_dead4": "monk_dead4"
+ },
+ "drop": [
+  "monk",
+  "proj_bottle"
+ ],
+ "anchor": {
+  "monk_bottle_fly": [
+   0.5,
+   0.5
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+# ChatGPT Raid item icons + upgrade FX (2026-11-02)
+
+Style refs attached to every request: `sprites/sheets/herpderp/referenz.jpg`, `HD-D3-icons-items-2x.png` (from herpderp-hud-interface.zip) and `HD-D4-icons-items2-2x.png` (from herpderp-items2.zip). No loose `item_*.png` files exist on this PC, so these two HerpDerp item icon sheets were used.
+One new ChatGPT chat per image, all first tries. PNGs are saved exactly as ChatGPT delivered them (transparent PNG). The icon sheets come out 1254x1254 instead of 1024x1024. The background is fully transparent except for an invisible black alpha-1 haze in some empty areas, which can be cleared if needed (alpha <= 8 -> 0).
+
+| file | quality | chat | note |
+|---|---|---|---|
+| icons_a.png | OK | https://chatgpt.com/c/6ae8c6b6-03dc-83eb-b19f-985d7ce0a621 | 9 items in the right order, all diagonal, same size, clear gaps. Coin pommel on Reeve's Blade, millstone hammer reads well |
+| icons_b.png | OK | https://chatgpt.com/c/6ae8c73f-56d4-83eb-83cd-94b99040da5e | 9 items in order. Peg-leg charm on the cutlass, glowing forge hammer, red tassel on Benkei's naginata. Moon Blade has yellow glint strokes around it (the "faint glow") |
+| icons_c.png | OK | https://chatgpt.com/c/6ae8c7a8-b008-83ed-98c6-7ef9e6c2bf59 | 9 items in order. Rubber duck on the Puddle Bow, lamp + purple smoke on the Conjurer's Bow. The yumi is long and thin but not visibly asymmetric; short bow and hunting-style bows look similar |
+| icons_d.png | OK | https://chatgpt.com/c/6ae8c81a-4478-83ed-8903-60031633f0ae | 9 garments in order, front-on, no person. Very consistent. Red samurai armour also has a gold crest, so it is close to the Shogun's armour (black-gold) |
+| fx_upgrade.png | OK | https://chatgpt.com/c/6ae8c86d-0db4-83ed-bc58-155f56b8f61b | 1536x1024, 5x5 grid as requested (appear, grow, peak, fade, almost gone), rows sparks / glint / fire / ice / lightning. Cells are 307x205 (1536/5 x 1024/5), so not square. Peak frames are big but stay inside their cells. Linework is a bit smoother than the gritty icons |
+
+## Prompts
+
+Common style text (end of every prompt):
+"HerpDerp style exactly like the attached references: cartoony doodle game icons, thick dark-brown outline (#2b1a0e), flat colours with one darker shade band and one small highlight, chunky readable shapes, slight hand-painted grit, NOT realistic, no fine detail. Transparent background. No text, no labels, no grid lines, no frames or slots around the items."
+
+Icon sheet prefix (images 1-4):
+"Create ONE image: a 1024x1024 game item icon sheet with an invisible 3x3 grid, exactly 9 items, one item centred per cell, all items the same visual size, clear empty gap between cells, nothing cut off at the edges. Weapons lie DIAGONALLY (grip bottom-left, tip top-right) like classic RPG inventory icons; armour is shown front-on as the garment alone (no person, no mannequin). Order left to right, top to bottom: "
+
+icons_a items: "1 short sword (rusty grey blade, brown grip) | 2 hand axe (one-handed, wooden haft, crescent head) | 3 war hammer (wooden haft, big iron block head) | 4 twin daggers (two short daggers crossed) | 5 long spear (leaf-shaped iron tip) | 6 field scythe (wooden snath, big curved blade) | 7 Reeve's Blade (legendary golden sword with a coin on the pommel) | 8 Millstone Hammer (legendary hammer whose head is a round grey millstone) | 9 scimitar (curved Arabian sword)."
+
+icons_b items: "1 two curved jambiya daggers crossed | 2 Peg-Leg's Cutlass (pirate cutlass with a basket guard and a little wooden peg-leg charm) | 3 Penny-Pincher's Letter Openers (two golden letter-opener daggers with coin pommels) | 4 katana (black wrapped grip, round tsuba) | 5 naginata (Japanese polearm with curved blade) | 6 Hothead's Forge Hammer (big blacksmith hammer with glowing orange head) | 7 Benkei's Naginata (huge heavy naginata with red tassel) | 8 Moon Blade (pale silver sword with crescent moon guard, faint glow) | 9 hunting bow (simple wooden longbow with string)."
+
+icons_c items: "1 short bow (small curved bow with string) | 2 heavy crossbow (wooden stock, iron bow, bolt loaded) | 3 Puddle Bow (legendary blue bow with water drops and a little rubber duck charm) | 4 composite horse bow (recurved, horn and sinew, Ottoman style) | 5 Conjurer's Bow (bow with a little oil lamp and purple smoke) | 6 yumi longbow (very tall asymmetric Japanese bow, bamboo) | 7 leather jerkin (brown leather vest) | 8 chain mail (grey chain shirt) | 9 plate armour (steel breastplate with pauldrons). The bows and the crossbow lie diagonally; the three armour pieces in the bottom row are shown front-on as the garment alone."
+
+icons_d items: "1 mage robe (blue-purple robe with stars) | 2 scout's cloak (green hooded cloak) | 3 Usurper's Armour (legendary dark-red and black armour with a crown motif) | 4 desert robe (sand-coloured robe with head scarf) | 5 crocodile hide (armour made of green crocodile scales) | 6 Grand Vizier's Robe (rich purple-gold robe with a tall turban) | 7 samurai armour (red lacquered do with shoulder plates) | 8 Thousand-Masks Kimono (white kimono with fox masks pattern) | 9 Shogun's Armour (black-gold samurai armour with a big crest helmet). All nine are armour/clothing shown front-on as the garment alone, no person inside; headwear (scarf, turban, helmet) sits just above the garment."
+
+fx_upgrade: "Create ONE image, landscape 1536x1024: a game VFX sprite sheet of weapon-upgrade effects (no weapons, effects only). Invisible grid of exactly 5 columns x 5 rows, equal cells, each effect centred in its cell with empty space around it, nothing touching the cell borders, same scale across a row. Each row is one animation of 5 frames left to right: appear, grow, peak, fading, almost gone. Row 1: star sparks burst (white/cream star sparks with dark outline, so they can be tinted later). Row 2: legendary glint (a 4-point shine star flashing and fading). Row 3: fire embers (orange-red flame licks and embers). Row 4: ice shards (pale blue crystals and frost puffs). Row 5: lightning crackle (yellow zig-zag sparks). " + common style text.

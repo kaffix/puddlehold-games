@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-kuschelbaer.",
+ "all": true,
+ "drop": [
+  "fx_bearHug",
+  "fx_deadlyLove",
+  "fx_fluffyArmor",
+  "fx_teddySlap"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

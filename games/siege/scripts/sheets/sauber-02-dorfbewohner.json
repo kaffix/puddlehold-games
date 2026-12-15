@@ -1,0 +1,23 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 02-dorfbewohner: frame name -> asset key.",
+ "map": {
+  "vill1_bauer_idle": "vill1",
+  "vill1_bauer_walk1": "vill1_walk1",
+  "vill1_bauer_walk2": "vill1_walk2",
+  "vill2_baeuerin_idle": "vill2",
+  "vill2_baeuerin_walk1": "vill2_walk1",
+  "vill2_baeuerin_walk2": "vill2_walk2",
+  "vill3_greis_idle": "vill3",
+  "vill3_greis_walk1": "vill3_walk1",
+  "vill3_greis_walk2": "vill3_walk2",
+  "vill4_kind_idle": "vill4",
+  "vill4_kind_walk1": "vill4_walk1",
+  "vill4_kind_walk2": "vill4_walk2",
+  "vill5_schmied_idle": "vill5",
+  "vill5_schmied_walk1": "vill5_walk1",
+  "vill5_schmied_walk2": "vill5_walk2",
+  "vill6_magd_idle": "vill6",
+  "vill6_magd_walk1": "vill6_walk1",
+  "vill6_magd_walk2": "vill6_walk2"
+ }
+}

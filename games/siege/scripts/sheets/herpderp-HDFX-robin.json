@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-robin.",
+ "all": true,
+ "drop": [
+  "fx_arrowRain",
+  "fx_bushCamo",
+  "fx_smugMockery",
+  "fx_taxShot"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

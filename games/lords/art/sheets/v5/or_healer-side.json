@@ -1,0 +1,224 @@
+{
+ "source": "HD3-lords-or_healer-side",
+ "scale": "1x = Spielpixel; 2x = nearest neighbor (ss 2). ax/ay = Fuss Mitte (ay = h-2)",
+ "colors": 87,
+ "edgeShare": 0.834,
+ "frames": [
+  {
+   "name": "or_healer_idle1",
+   "x": 6,
+   "y": 6,
+   "w": 67,
+   "h": 58,
+   "ax": 34,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_idle2",
+   "x": 79,
+   "y": 6,
+   "w": 66,
+   "h": 58,
+   "ax": 33,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_idle3",
+   "x": 151,
+   "y": 6,
+   "w": 64,
+   "h": 58,
+   "ax": 32,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_idle4",
+   "x": 221,
+   "y": 6,
+   "w": 64,
+   "h": 58,
+   "ax": 32,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_walk1",
+   "x": 6,
+   "y": 71,
+   "w": 66,
+   "h": 59,
+   "ax": 33,
+   "ay": 57
+  },
+  {
+   "name": "or_healer_walk2",
+   "x": 78,
+   "y": 72,
+   "w": 65,
+   "h": 58,
+   "ax": 33,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_walk3",
+   "x": 149,
+   "y": 71,
+   "w": 65,
+   "h": 59,
+   "ax": 33,
+   "ay": 57
+  },
+  {
+   "name": "or_healer_walk4",
+   "x": 220,
+   "y": 71,
+   "w": 64,
+   "h": 59,
+   "ax": 32,
+   "ay": 57
+  },
+  {
+   "name": "or_healer_walk5",
+   "x": 290,
+   "y": 72,
+   "w": 65,
+   "h": 58,
+   "ax": 33,
+   "ay": 56
+  },
+  {
+   "name": "or_healer_walk6",
+   "x": 361,
+   "y": 71,
+   "w": 66,
+   "h": 59,
+   "ax": 33,
+   "ay": 57
+  },
+  {
+   "name": "or_healer_walk7",
+   "x": 433,
+   "y": 70,
+   "w": 66,
+   "h": 60,
+   "ax": 33,
+   "ay": 58
+  },
+  {
+   "name": "or_healer_walk8",
+   "x": 505,
+   "y": 70,
+   "w": 65,
+   "h": 60,
+   "ax": 33,
+   "ay": 58
+  },
+  {
+   "name": "or_healer_attack1",
+   "x": 6,
+   "y": 145,
+   "w": 65,
+   "h": 61,
+   "ax": 33,
+   "ay": 59
+  },
+  {
+   "name": "or_healer_attack2",
+   "x": 77,
+   "y": 145,
+   "w": 75,
+   "h": 61,
+   "ax": 38,
+   "ay": 59
+  },
+  {
+   "name": "or_healer_attack3",
+   "x": 158,
+   "y": 143,
+   "w": 111,
+   "h": 63,
+   "ax": 56,
+   "ay": 61
+  },
+  {
+   "name": "or_healer_attack4",
+   "x": 275,
+   "y": 146,
+   "w": 96,
+   "h": 60,
+   "ax": 48,
+   "ay": 58
+  },
+  {
+   "name": "or_healer_attack5",
+   "x": 377,
+   "y": 136,
+   "w": 88,
+   "h": 70,
+   "ax": 44,
+   "ay": 68
+  },
+  {
+   "name": "or_healer_attack6",
+   "x": 471,
+   "y": 146,
+   "w": 70,
+   "h": 60,
+   "ax": 35,
+   "ay": 58
+  },
+  {
+   "name": "or_healer_hit1",
+   "x": 6,
+   "y": 212,
+   "w": 73,
+   "h": 63,
+   "ax": 37,
+   "ay": 61
+  },
+  {
+   "name": "or_healer_hit2",
+   "x": 85,
+   "y": 214,
+   "w": 66,
+   "h": 61,
+   "ax": 33,
+   "ay": 59
+  },
+  {
+   "name": "or_healer_dead1",
+   "x": 157,
+   "y": 223,
+   "w": 75,
+   "h": 52,
+   "ax": 38,
+   "ay": 50
+  },
+  {
+   "name": "or_healer_dead2",
+   "x": 238,
+   "y": 234,
+   "w": 95,
+   "h": 41,
+   "ax": 48,
+   "ay": 39
+  },
+  {
+   "name": "or_healer_dead3",
+   "x": 339,
+   "y": 239,
+   "w": 104,
+   "h": 36,
+   "ax": 52,
+   "ay": 34
+  },
+  {
+   "name": "or_healer_dead4",
+   "x": 449,
+   "y": 240,
+   "w": 101,
+   "h": 35,
+   "ax": 51,
+   "ay": 33
+  }
+ ]
+}

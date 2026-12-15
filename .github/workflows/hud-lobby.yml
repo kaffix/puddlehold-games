@@ -1,0 +1,33 @@
+name: HUD and lobby copies
+
+# Every game keeps a copy of the shared menu (hud/) and lobby (lobby/) in vendor/puddlehold-hud/ and
+# vendor/puddlehold-lobby/; this fails when a copy differs from the source. Fix: scripts/hud-lobby-import.sh
+on:
+  pull_request:
+    paths:
+      - 'hud/**'
+      - 'lobby/**'
+      - 'games/*/client/vendor/puddlehold-hud/**'
+      - 'games/*/client/vendor/puddlehold-lobby/**'
+      - 'games/*/src/vendor/puddlehold-hud/**'
+      - 'games/*/src/vendor/puddlehold-lobby/**'
+      - 'games/cards/vendor/puddlehold-hud/**'
+      - 'games/gaul/vendor/puddlehold-hud/**'
+      - 'games/gaul/vendor/puddlehold-lobby/**'
+      - 'scripts/hud-lobby-import.sh'
+      - '.github/workflows/hud-lobby.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  copies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # add -N makes a copy that exists only after the import (a new file) show up in the diff too
+      - run: |
+          bash scripts/hud-lobby-import.sh
+          git add -N .
+          git diff --exit-code

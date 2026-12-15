@@ -1,0 +1,10 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-C2-burg-ruine.",
+ "all": true,
+ "drop": [
+  "keep_ruin"
+ ],
+ "map": {
+  "keep_ruined": "keep_ruin"
+ }
+}

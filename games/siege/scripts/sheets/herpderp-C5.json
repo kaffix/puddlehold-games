@@ -1,0 +1,23 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-C5-props-pads.",
+ "all": true,
+ "drop": [
+  "cart_empty",
+  "cart_hay",
+  "hay",
+  "barrels",
+  "crate",
+  "crate2",
+  "sacks",
+  "chest",
+  "coins",
+  "silver",
+  "pad_portal",
+  "pad_duel",
+  "pad_farm",
+  "pad_castle"
+ ],
+ "map": {
+  "pad_guild": "pad_duel"
+ }
+}

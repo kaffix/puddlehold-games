@@ -1,0 +1,9 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 6 (neutral camps): 73-lager-props.",
+ "all": true,
+ "drop": [
+  "campfire",
+  "stonecircle",
+  "cave"
+ ]
+}

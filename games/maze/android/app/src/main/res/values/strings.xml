@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Puddlehold: Maze</string>
+    <string name="title_activity_main">Puddlehold: Maze</string>
+    <string name="package_name">de.irrgartenwacht.game</string>
+    <string name="custom_url_scheme">de.irrgartenwacht.game</string>
+</resources>

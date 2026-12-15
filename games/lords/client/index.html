@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' https: wss: http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Puddlehold: Lords of the Puddle</title>
+  <meta name="description" content="Bau dein Lehen auf, heb Landsknechte aus und erobere die Pfütze.">
+  <link rel="stylesheet" href="vendor/puddlehold-lobby/lobby.css">
+  <link rel="stylesheet" href="vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="css/rts.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="atmosphere"></div>
+  <div id="loading" data-i18n="menu.loading"></div>
+
+  <!-- Main menu = the Puddlehold lobby (draft C, same in every game; client/vendor/puddlehold-lobby) -->
+  <section id="menu" class="screen hidden">
+    <div class="menu-wrap">
+      <p id="touch-note" class="menu-msg touch-note hidden" data-i18n="menu.touchNote"></p>
+      <div id="menu-lobby"></div>
+      <p id="menu-msg" class="menu-msg hidden"></p>
+      <div class="menu-foot">
+        <details class="howto">
+          <summary data-i18n="menu.howto"></summary>
+          <div data-i18n="menu.howtoText" class="howto-text"></div>
+        </details>
+      </div>
+      <nav class="menu-legal-bar" aria-label="Impressum, Datenschutz">
+        <a href="https://puddlehold.com/impressum.html" target="_blank" rel="noopener" data-i18n="menu.imprint"></a>
+        <a href="https://puddlehold.com/datenschutz.html" target="_blank" rel="noopener" data-i18n="menu.privacy"></a>
+        <a href="https://puddlehold.com/chatregeln.html" target="_blank" rel="noopener" data-i18n="menu.chatRules"></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby" class="screen hidden">
+    <div class="panel lobby-panel">
+      <h2><span id="lobby-title" data-i18n="lobby.title"></span> <span id="lobby-room"></span> <button id="btn-invite" class="btn small hidden" type="button" data-i18n="lobby.invite"></button></h2>
+      <div class="lobby-cols">
+        <div class="lobby-main">
+          <table id="lobby-players"></table>
+          <div class="row lobby-ai">
+            <select id="sel-ai-level">
+              <option value="easy" data-i18n="ai.easy"></option>
+              <option value="normal" data-i18n="ai.normal" selected></option>
+              <option value="hard" data-i18n="ai.hard"></option>
+            </select>
+            <button id="btn-add-ai" class="btn" data-i18n="lobby.addAi"></button>
+          </div>
+          <div class="row lobby-opts">
+            <label><span data-i18n="opt.map"></span>
+              <select id="sel-map">
+                <option value="normal" data-i18n="opt.mapNormal"></option>
+                <option value="large" data-i18n="opt.mapLarge"></option>
+                <option value="huge" data-i18n="opt.mapHuge"></option>
+              </select></label>
+            <label><span data-i18n="opt.res"></span>
+              <select id="sel-res">
+                <option value="low" data-i18n="opt.resLow"></option>
+                <option value="normal" data-i18n="opt.resNormal"></option>
+                <option value="high" data-i18n="opt.resHigh"></option>
+              </select></label>
+          </div>
+        </div>
+        <div class="lobby-chat">
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="120" autocomplete="off" data-i18n-ph="chat.placeholder"><button class="btn small" data-i18n="chat.send"></button></form>
+        </div>
+      </div>
+      <div id="lobby-hint" class="hint"></div>
+      <p id="lobby-hostnote" class="fine hidden" data-i18n="lobby.hostNote"></p>
+      <div class="row">
+        <button id="btn-leave" class="btn" type="button"></button>
+        <button id="btn-ready" class="btn big hidden" data-i18n="lobby.ready"></button>
+        <button id="btn-go" class="btn big" data-i18n="lobby.start"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="res" id="res-gold"><i class="ico ico-gold"></i><b id="r-gold">0</b></div>
+      <div class="res" id="res-wood"><i class="ico ico-wood"></i><b id="r-wood">0</b></div>
+      <div class="res" id="res-supply"><i class="ico ico-food"></i><b id="r-supply">0/0</b></div>
+      <div id="clock">0:00</div>
+      <button id="btn-room" class="room-tag hidden" type="button"></button>
+      <div class="tb-btns">
+        <button id="btn-lock" class="rbtn" type="button"><i class="tbi tbi-lock"></i></button>
+        <button id="btn-help" class="rbtn" type="button" data-tip="hud.help"><i class="tbi tbi-help"></i></button>
+      </div>
+    </div>
+    <div id="msgs"></div>
+    <div id="chat-feed"></div>
+    <form id="game-chat" class="hidden"><div id="chat-hist"></div><span id="game-chat-to"></span><input id="game-chat-input" maxlength="120" autocomplete="off" data-i18n-ph="chat.hint"></form>
+    <div id="right-col">
+      <div id="players" class="hpanel">
+        <button id="players-head" class="ph" type="button" aria-expanded="true"><span data-i18n="hud.players"></span><i class="chev"></i></button>
+        <div id="players-list"></div>
+      </div>
+      <div id="tips" class="hpanel">
+        <button id="tips-head" class="ph" type="button" aria-expanded="true"><span data-i18n="hud.tips"></span><i class="chev"></i></button>
+        <div id="tips-body">
+          <div id="tip-now"></div>
+          <div class="tip-nav"><span id="tip-n"></span><button id="tip-next" class="rbtn sm" type="button">&#8250;</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="help" class="hidden">
+      <div class="panel help-panel">
+        <h2 data-i18n="hud.help"></h2>
+        <div id="help-body" class="sc-grid"></div>
+        <button id="help-close" class="btn plaque" type="button" data-i18n="hud.close"></button>
+      </div>
+    </div>
+    <div id="bottom">
+      <div id="info"></div>
+      <div id="card"></div>
+      <div id="minimap-wrap"><canvas id="minimap" width="200" height="200"></canvas></div>
+    </div>
+    <button id="idle-btn" class="slot cbtn hidden" type="button"><span id="idle-n" class="cnt">0</span></button>
+    <div id="tooltip" class="hidden"></div>
+    <div id="result" class="hidden">
+      <div class="panel result-panel">
+        <h1 id="result-title"></h1>
+        <p id="result-time"></p>
+        <p id="result-rank" hidden></p>
+        <div id="result-record" hidden>
+          <p id="result-record-title"></p>
+          <form id="result-record-form" class="row" autocomplete="off">
+            <input id="inp-nick" type="text" maxlength="10" minlength="3" required spellcheck="false" aria-labelledby="result-record-title">
+            <button class="btn" id="btn-nick" type="submit" data-i18n="result.enter"></button>
+          </form>
+          <p class="fine" id="result-record-hint"></p>
+        </div>
+        <table id="result-stats"></table>
+        <button id="btn-result-menu" class="btn big" data-i18n="hud.quit"></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

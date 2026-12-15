@@ -1,0 +1,19 @@
+ChatGPT chat: https://chatgpt.com/c/6ae883cb-ca28-83ed-970c-beb378bc7148
+Date: 2026-11-02 (ChatGPT "Instant" mode)
+
+Attached style references (with prompt 1):
+- sprites/sheets/herpderp/roh3/hd5-lancelot.png
+- sprites/sheets/herpderp/referenz.jpg
+- gpt-raid/hd/weapon_sword_hd.png
+- gpt-raid/hd/weapon_hammer_hd.png
+
+=== Prompt 1 -> ranged_sheet.png (2172x724, magenta background) ===
+Create an image: a pixel-art weapon sprite sheet in EXACTLY the same style as the attached weapons and the rusty knight Lancelot: chunky low-detail 4-bit look, thick dark-brown outline #2b1a0e (2-3 sprite pixels), flat colours with ONE darker shade band and ONE small highlight, hard pixel edges, slight hand-painted grit. Transparent background (or flat magenta #FF00FF), no shadows, no text, no labels, no hands, no arrows. Five separate items in one row, each standing UPRIGHT (vertical), generous gap between them, sizes relative to the knight who is 62 units tall: 1) hunting bow 44 tall: classic D-shaped wooden longbow, brown wood #8a5a2b, leather grip wrap in the middle, WITHOUT bowstring. 2) short bow 32 tall: recurve bow with curled tips, lighter wood #9b6b36, leather grip, WITHOUT bowstring. 3) puddle bow 44 tall: magic bow made of blue wood #4f8fb8 with small water-drop ornaments at the tips and a glowing blue gem in the grip, WITHOUT bowstring. 4) heavy crossbow seen from the SIDE lying horizontally, stock at the LEFT, front with the steel bow arm at the RIGHT, dark wood #5e4a35 with iron fittings, 40 long, string drawn, no bolt. 5) sling: leather pouch hanging from two cords with a loop, 20 long, a small grey stone in the pouch.
+
+Result: all 5 items correct on first try (no bowstrings, crossbow side-on stock left), no redo needed.
+Order left->right: hunting bow, short bow, puddle bow, heavy crossbow, sling.
+
+=== Prompt 2 -> legend_sheet.png (1536x1024, transparent background) ===
+Great, same style exactly. New image: two LEGENDARY melee weapons lying HORIZONTAL, grip at the LEFT, head/blade pointing RIGHT, transparent background, nothing else: 1) Reeve's Blade, 36 long: noble longsword, golden crossguard and pommel #e3c25a, polished blade, red gem in the guard. 2) Millstone Hammer, 44 long: thick wooden haft, the head is a round grey millstone disc #8c8270 seen from the side (a thick stone cylinder with a square hole, iron bands), chunky and heavy.
+
+Result: correct on first try. Top: Reeve's Blade, bottom: Millstone Hammer.

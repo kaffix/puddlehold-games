@@ -1,0 +1,15 @@
+name: CI survivor
+
+on:
+  pull_request:
+    paths: ['games/survivor/**', 'scripts/build-game.sh', 'scripts/smoke.mjs', 'scripts/smoke-ci.sh', 'scripts/phone-games.sh', '.github/workflows/game-ci.yml', '.github/workflows/ci-survivor.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/game-ci.yml
+    with:
+      game: survivor

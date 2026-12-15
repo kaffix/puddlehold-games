@@ -1,0 +1,12 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-C6-lager.",
+ "all": true,
+ "drop": [
+  "campfire_0",
+  "campfire_1",
+  "campfire_2",
+  "campfire_3",
+  "stonecircle",
+  "cave"
+ ]
+}

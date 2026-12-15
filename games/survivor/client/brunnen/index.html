@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Brunnengräber</title>
+  <meta name="description" content="Grab den Dorfbrunnen bis zur Wasserader, sammle Erz und Kristalle und kauf bessere Hacken.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/brunnen/">
+  <meta property="og:title" content="Puddlehold: Brunnengräber">
+  <meta property="og:description" content="Grab den Dorfbrunnen bis zur Wasserader, sammle Erz und Kristalle und kauf bessere Hacken.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-brunnen.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="brunnen.css">
+  <!-- always needed first: the shaft tiles, the surface and the list of rectangles (BG-05) -->
+  <link rel="preload" href="sheets/world.webp" as="image">
+  <link rel="preload" href="sheets/surface.webp" as="image">
+  <link rel="preload" href="sheets/sheets.json" as="fetch" crossorigin>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="atmosphere"></div>
+  <div id="hurt-edge" aria-hidden="true"></div>
+  <div id="fade" aria-hidden="true"></div>
+  <!-- until the first sheets are in (the script then sets the language) -->
+  <div id="loading"><p class="hcard">Lädt … / Loading …</p></div>
+  <!-- Survivor's HUD: Puste strip on top, status tab, banner; the rope button bottom right -->
+  <div id="hud" class="hidden">
+    <div class="xpbar puste"><div id="puste-fill" class="fill"></div><span id="puste-text"></span></div>
+    <div id="topbar">
+      <span class="tb"><img src="sprites/icon_depth.png" alt=""><b id="depthNum">0</b><small id="depthUnit"></small></span>
+      <span class="tb"><img src="sprites/icon_bag.png" alt=""><b id="bagNum">0</b></span>
+      <span class="tb"><img src="sprites/icon_coin.png" alt=""><b id="coinNum">0</b></span>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+    <button id="btnUp" class="phm-btn rope" type="button"><img src="sprites/up_rope.png" alt=""><span id="btnUpTxt"></span></button>
+  </div>
+  <!-- Werkstatt at the surface: receipt, upgrades, back down -->
+  <div id="shop" class="screen hidden">
+    <!-- title, purse and button stay put, the middle scrolls: the button is always on screen -->
+    <div class="panel hpanel">
+      <h2 id="shopTitle"></h2>
+      <p id="shopSub" class="hsub"></p>
+      <div class="purse"><img src="sprites/icon_coin.png" alt=""><b id="shopCoins">0</b></div>
+      <div class="hscroll">
+        <div class="hnote">
+          <p id="shopHow" class="hhow hidden"></p>
+          <div id="receipt" class="receipt hcard hidden"></div>
+        </div>
+        <div id="ups" class="ups"></div>
+      </div>
+      <div class="hbtns"><button id="btnDown" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+  <!-- The well is done -->
+  <div id="win" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="winTitle"></h2>
+      <div class="hscroll">
+        <p id="winSub" class="hsub"></p>
+        <div class="phm-stats" style="--n:3">
+          <div class="phm-stat"><small id="winShiftsLbl"></small><b id="winShifts"></b></div>
+          <div class="phm-stat"><small id="winFindsLbl"></small><b id="winFinds"></b></div>
+          <div class="phm-stat"><small id="winEarnedLbl"></small><b id="winEarned"></b></div>
+        </div>
+        <div class="book hcard"><h3 id="bookTitle"></h3><ol id="book"></ol><p id="bookDev" class="dev"></p></div>
+      </div>
+      <div class="hbtns"><button id="btnNew" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+  <script type="module" src="brunnen.js"></script>
+</body>
+</html>

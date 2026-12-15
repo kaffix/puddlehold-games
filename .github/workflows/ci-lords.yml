@@ -1,0 +1,15 @@
+name: CI lords
+
+on:
+  pull_request:
+    paths: ['games/lords/**', 'scripts/build-game.sh', 'scripts/smoke.mjs', 'scripts/smoke-ci.sh', 'scripts/stamp-modules.mjs', '.github/workflows/game-ci.yml', '.github/workflows/ci-lords.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/game-ci.yml
+    with:
+      game: lords

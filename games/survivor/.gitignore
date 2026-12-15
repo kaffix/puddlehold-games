@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+# sprite atlas is build output (npm run atlas / Pages workflow)
+client/assets/*/atlas.json
+client/assets/*/atlas-*.webp
+__pycache__/

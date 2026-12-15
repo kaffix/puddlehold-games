@@ -1,0 +1,28 @@
+{
+  "name": "lords",
+  "version": "0.1.0",
+  "description": "Puddlehold: Lords of the Puddle - real-time strategy for the browser, up to 8 players",
+  "type": "module",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-syntax.js && node scripts/check-i18n.js && node scripts/check-sprites.js",
+    "build:static": "node scripts/build-static.js",
+    "electron": "electron .",
+    "sprites": "python3 scripts/rts-sprites.py",
+    "sprites:lords": "python3 scripts/lords-sprites.py",
+    "sprites:factions": "python3 scripts/sheet-import.py --all && python3 scripts/v5-import.py && python3 scripts/site-stages.py && python3 scripts/pixclean.py factions && python3 scripts/neutral-emblems.py",
+    "ui-themes": "python3 scripts/ui-themes.py",
+    "lobby:import": "node scripts/import-lobby.js ../..",
+    "hud:import": "node scripts/import-hud.js ../.."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

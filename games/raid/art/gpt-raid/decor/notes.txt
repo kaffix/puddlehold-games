@@ -1,0 +1,134 @@
+World props from ChatGPT (2026-11-02) for the Sultanate, the Shogunate and the gates of all worlds.
+Refs attached to the first prompt: sprites/sheets/herpderp/referenz.jpg, sprites/sheets/herpderp/roh3/hd5-lancelot.png
+raw/ = untouched ChatGPT sheets, hd/ = full-resolution cut-outs, cut.py makes src/assets/decor (4 image px per world px).
+
+STYLE (start of every prompt)
+Use the attached reference images for the style: HerpDerp cartoon pixel art, thick near-black outlines,
+flat cel shading with one lit side (light from the top left), chunky readable shapes, slightly goofy.
+Isometric game props seen from the same 3/4 top-down angle as the references.
+Transparent background (real alpha, no checkerboard), no ground tiles, no cast shadows, no text, no labels.
+Every prop stands alone with wide empty space around it, all props at the same scale.
+
+1) sultanat.png - one row of 9 props, left to right:
+ 1. tall date palm, straight ringed trunk, drooping fronds in dusty olive green, a cluster of orange dates
+ 2. date palm leaning to the right, same style
+ 3. twin date palm, two trunks from one root
+ 4. dry saltbush shrub in khaki, ochre and dusty grey, absolutely no green
+ 5. thorny camel-thorn bush, dry brown and grey twigs, a few tiny pale yellow flowers, no green
+ 6. dead desert brushwood clump in pale tan, no green
+ 7. sandstone rock, warm ochre and tan layers, wind-worn, no moss, no plants
+ 8. small sandstone boulder, same colours, no moss
+ 9. Egyptian-style stone obelisk on a small plinth, cream sandstone with carved marks
+ Sizes: palms about twice as tall as the obelisk, shrubs about as tall as a person's hip.
+
+2) shogunat.png - one row of 7 props:
+ 1. Japanese cherry tree in full pink blossom, dark twisted trunk
+ 2. smaller cherry tree, leaning, petals falling
+ 3. clump of green bamboo, five stalks of different heights
+ 4. charred dead tree on a volcano slope, black and dark grey, glowing ember spots
+ 5. black basalt rock with a faint red glow in the cracks, no moss
+ 6. small basalt boulder, same colours
+ 7. Japanese stone lantern (toro), grey granite, warm light glowing inside
+ Then: 3) the same stone lantern unlit (light out), same pose, separate image shogunat_lantern_off.png
+
+4) gates.png - 2 rows x 3 columns. Gates seen in isometric view; the gate plane runs from upper left
+to lower right (like a wall edge in the references). Top row: only the frame (two posts + lintel),
+NO grille. Bottom row: only the portcullis grille that fits exactly into the frame above it.
+ columns: 1. medieval European: rough timber posts and beam with iron bands
+          2. Ottoman sultanate: sandstone posts with turquoise tile band and a pointed arch lintel
+          3. Japanese shogunate: black lacquered wooden posts and beam with small bronze caps
+ grilles: iron portcullis with spiked bottom ends; 3rd one may be dark wood lattice.
+
+5) puzzle.png - the puzzle pieces, 2 rows. Top row "off/idle", bottom row "on/active", same pose and place:
+ 1. desert wind stone: carved sandstone standing slab with a rune (ankh-like); bottom: rune glowing light blue
+ 2. tomb wind stone: darker weathered sandstone, same rune; bottom: glowing blue
+ 3. Japanese paper lantern on a wooden post, unlit (dull red-brown paper); bottom: lit warm orange
+ 4. crystal on a stone base, dull purple; bottom: bright glowing violet
+ 5. big iron cage (room for a standing person), door open and empty (top) / closed with a sad medieval
+    peasant standing fully INSIDE behind the bars, nothing sticking out (bottom)
+ 6. golden sun disc on a sandstone pedestal (top only, bottom row empty)
+ 7. bronze hand mirror on a wooden stand, mirror facing to the lower left (top) / facing to the lower right (bottom)
+ 8. bronze temple bell hanging in a small red wooden frame, still (top) / swinging (bottom); a white band
+    around the bell's rim (recoloured in game)
+ 9. banner on a pole with a white cloth (recoloured in game), (top only)
+10. rolled-out parchment scroll with a red seal (top only)
+
+6) planks.png - ground texture, seen straight from above (NOT isometric), square, seamlessly tileable
+   on all four sides: weathered wooden boardwalk planks running left to right, 4 planks per tile,
+   warm brown wood with darker grain, thick dark gaps between the planks, a few iron nails at the
+   ends, slightly sun-bleached for the desert. Same flat HerpDerp colours as the attached ground
+   textures (tex_sand, tex_cobble). Fully opaque, no border, no shadow.
+
+7) walls.png - wall surface textures for the isometric wall blocks (the game skews them onto the
+   block faces, so paint them FLAT, seen straight from the front, NOT isometric). 3 rows, each one
+   square tile seamlessly tileable left-right and top-bottom, fully opaque:
+ 1. warm desert sandstone ashlar: big irregular blocks, cracked edges, sand dust in the joints
+ 2. old dark weathered tomb sandstone, eroded, some carved hieroglyph-like marks (no real script)
+ 3. white palace plaster with a band of turquoise and cobalt geometric tiles
+   Plus a 4th row: matching wall-top textures seen from straight above (sandstone, dark sandstone,
+   plaster with blue edge), and separately one sandstone merlon (crenellation block) as an isometric
+   prop with transparent background, plus a rounded Ottoman merlon variant.
+
+8) traps.png - isometric floor traps and blocks, 2 rows (top = idle, bottom = active):
+ 1. stone pressure plate slightly raised / pressed flush
+ 2. spike trap: iron grate with spikes retracted / spikes out
+ 3. second spike trap variant (darker, fire vents) retracted / flames up
+ 4. block of clear blue ice (one tile cube) (top only)
+ 5. stone wall block with an arrow slit on the left face (top) / on the right face (bottom)
+
+9) grounds.png - top-down seamless textures (like 6): bubbling lava with dark crust plates,
+   quicksand with a soft swirl, mine rail track pieces (straight, curve, crossing) on dirt.
+
+10) walls_more.png - flat front-view seamless surfaces like 7 for: grey castle stone (Mumpitz),
+   wooden palisade logs, bamboo fence, trimmed green hedge; plus matching tops.
+
+10) sultanat_walls.png (2026-11-03: gate "almost perfect", wants a real painted gate and
+    Sultanate-style walls). All FLAT front views (NOT isometric): the game skews them onto the
+    faces of its cube wall blocks. Square tiles, fully opaque except where noted, 4 in one row:
+ 1. Ottoman gate portal facade filling the whole square: warm sandstone ashlar wall with a tall
+    pointed (ogee) arch opening in the middle, a dressed-stone surround, a turquoise and cobalt
+    tile panel and a small carved star above the arch. The arch opening itself is pure magenta
+    #FF00FF (it becomes the hole for the portcullis), arch about 80% of the tile height.
+ 2. Ottoman city wall face, tileable left-right and top-bottom: warm sandstone ashlar blocks with
+    a narrow band of turquoise geometric tiles near the top edge.
+ 3. Ottoman tower face, same stone, a narrow pointed arrow-slit window in the middle and the same
+    tile band, tileable left-right.
+ 4. Matching wall top seen from straight above: worn sandstone walkway slabs, tileable.
+ Below, one isometric prop on magenta: a single Ottoman merlon (pointed, leaf-shaped crenellation
+ of sandstone) as seen in the references' 3/4 view.
+
+11) shogunat_walls.png (2026-11-03: white Shogunate walls looked like glass panes, gate out of
+    place). Same layout as 10, Japanese Edo castle (like Himeji): gate facade (black lacquered posts,
+    magenta rectangular opening), wall face (white plaster, dark board band, stone base, tiled eave),
+    tower face with slatted window, kawara roof top. Magenta is about #F60EFD (keyed with tolerance).
+
+12) walls_kingdom/sultanate/shogunate.png (2026-11-03): isometric wall, tower and gate blocks per set
+    (cut.py wall_blocks). Only towers and gates are used as whole sprites; walls run smooth with
+    the flat surfaces of 13.
+13) walls_tex_kingdom/sultanate.png: flat faces, tops and merlons painted to match those blocks
+    (cut.py wall_tex2: wall_kd/hg/ott2/pal/tomb2, top_*, merlon_kd/ott2/pal).
+
+14) concept_1..5.png (2026-11-04: wall drafts "undeutlich unpassend"): five wall/gate concepts
+    in HerpDerp style with the knight for scale. The owner picked concept 2 (smooth block wall, arch gate
+    in the wall).
+15) wall2_kingdom/hedge/sultanate/palace/tomb/shogunate.png: concept 2 per set on magenta, top row
+    wall toward lower left, wall toward lower right, corner, gate (opening magenta); bottom row
+    grille, merlon, flat-top wall. cut.py wall2 unskews the wall fronts into two-tile strips
+    (tex/w2_<set>_l/_r/_f/_top) and cuts the gate with its opening (w2_<set>_gate/_hole/_grille).
+16) raw/gate3_<world>.png: gateway facades painted by ChatGPT from the game's own wall strip, one
+    sheet per world: narrow gate (3 tiles, opening in the middle one), wide gate (4 tiles) and the
+    grille. cut.py w2_gates shifts their colour toward the strip, finds the opening and writes
+    tex/w2_<set>_g1/_g3/_grille plus manifest w2_<set>.g1/.g3 (opening u0, u1, top v). The game
+    draws them per tile on the wall line like the wall strips.
+17) concept 1 for every world (2026-11-04: "ja alle welten"): raw/c1_<world>.png, painted by
+    ChatGPT after concept_1.png (layout and style) and the world's wall2 sheet (colours): one row of
+    wall to the lower left, wall to the lower right, corner tower, gatehouse (gate on the lower-left
+    face). cut.py c1 makes strips w2_<set>1_l/_r, blk_<set>1_tower/_gate/_hole; c1_open clears the
+    painted grille or door (flood fill; the Shogunate door by polygon, C1_DOOR).
+
+18. 2026-11-04: Entwurf 1 passt nicht zusammen ("alles gleich groß wie die Mauern", Prinzip wie
+    Diablo 2 / Stronghold 2). Baukasten statt Einzelbilder: jedes Mauerfeld ist ein Block gleicher
+    Höhe und Dicke (wall2Tile), Ecken entstehen aus den Blöcken, Tore stehen als Fassade in der
+    Mauer (bis zur Mauerhöhe, Zinnen laufen darüber weiter), über Tor und Durchgang liegt die
+    Mauerkrone. Entwurf-1-Türme/Torhäuser aus dem Spiel genommen; cut.py c1() und raw/c1_*.png
+    bleiben als Quelle.

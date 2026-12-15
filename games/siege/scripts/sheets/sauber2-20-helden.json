@@ -1,0 +1,11 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 2: 20-helden.",
+ "all": true,
+ "drop": [
+  "karl",
+  "robin",
+  "hildegard",
+  "jeanne",
+  "nostradamus"
+ ]
+}

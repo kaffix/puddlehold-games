@@ -1,0 +1,786 @@
+/* Puddlehold: Maze UI. Primary target: phone browsers in portrait, one column, tuned for tall 20:9 phones; the header row
+   carries status, speed and a settings drop-down, so the board sits directly under it.
+   Landscape (phones and desktop 1280x720 to 2560x1440) gets two columns, board left and HUD right, scaled by --z on desktop.
+   Look: "HerpDerp" skin (as in Feudal Siege): flat brown slabs with a thick ink outline and a flat drop shadow,
+   fat orange pill buttons, parchment cards, gold ink-outlined headings, gold ornaments only on large panels.
+   Fonts: Jersey 10 and Micro 5 are pixel faces, sharp only at 56/3 px (x2) and 11 px (x2), so only those sizes are used.
+   Sizing: the board is width-limited (fills the container, no side bars). All rows below it share the
+   remaining height through --u (44..64 px); only if even 44 px rows do not fit does the board shrink. */
+:root {
+  /* palette */
+  --bg: #24150a;
+  --ink: #2b1a0e;
+  --wood: #6e3f1c;
+  --wood-l: #8f5a2c;
+  --wood-d: #3a2210;
+  --slot: #5a3a1c;
+  --off: #55361a;      /* disabled slab */
+  --fg: #fff6dc;
+  --mute: #eed9a8;
+  --dim: #c7ad84;
+  --gold: #ffd43a;
+  --gold-d: #b8860b;
+  --orange: linear-gradient(#ffb64a, #ec8c22);
+  --orange-dn: linear-gradient(#e07f1f, #c86a14);
+  --parch: linear-gradient(#fff5d0, #efd48f);
+  --parch-ink: #3a220c;
+  --parch-mute: #6b4a22;
+  --life: #ff7a60;
+  --red: #c4271a;
+  --opp: #6a2618;
+  --bogen: #3f8fe0;
+  --katapult: #ec6a1c;
+  --netz: #2bb3c9;
+  --gift: #5aa52a;
+  --ink-outline: 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 1px 0 var(--ink), 0 -1px 0 var(--ink),
+    1px 1px 0 var(--ink), -1px 1px 0 var(--ink), 1px -1px 0 var(--ink), -1px -1px 0 var(--ink);
+  --hd-panel: url(./herpderp/panel.png);
+  --hd-parch: url(./herpderp/parchment.png);
+  --hd-slot: url(./herpderp/slot.png);
+  /* Readable text (15.11.2026): sans face for all text at --px, big numbers at --nx2;
+     Jersey 10 (--title) only for gold titles, at its sharp sizes --tpx and --px2. */
+  --px: 16px;
+  --tpx: 18.667px;
+  --px2: 37.333px;
+  --nx2: 28px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --title: 'Jersey 10', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --micro: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --drop: 0 3px 0 var(--ink);
+  /* layout metrics (tiers by height below) */
+  --g: 8px;            /* side gutter */
+  --bw: 3px;           /* board frame */
+  --gap: 6px;          /* gap between rows */
+  --pt: 6px;           /* page padding top / bottom */
+  --pb: 8px;
+  --hd: 42px;          /* header row */
+  --opp-h: 0px;        /* opponent strip incl. its gap (multiplayer) */
+  --tb: 50px;          /* icon bar button */
+  --tp: 4px;           /* icon bar padding */
+  --ng: 5;             /* number of gaps between rows */
+  --pu: 1.15;          /* tower row height relative to --u */
+  --umin: 44px;
+  --umax: 64px;
+  --radius: 12px;
+  /* viewport height: dvh where the browser has it (Safari 15.4+, Chrome 108+), plain vh before (ZAU-02) */
+  --vh: 100vh;
+  --z: 1;              /* desktop UI scale (1 / 1.5 / 2 keeps the pixel fonts on whole pixels) */
+  color-scheme: dark;
+  font-synthesis: none;
+
+  /* derived sizes */
+  --tools-h: calc(var(--tb) + 2 * var(--tp));
+  --fixed: calc(var(--pt) + var(--pb) + var(--hd) + var(--opp-h) + var(--tools-h) + 2 * var(--bw) + var(--ng) * var(--gap));
+  --units: calc(2 + var(--pu));
+  --sw0: calc(min(100vw - 2 * var(--g), 500px) - 2 * var(--bw));
+  /* board inner width: container width, or less only if the rows below could not keep 44 px */
+  --sw: min(var(--sw0), calc((var(--vh) - var(--fixed) - var(--umin) * var(--units)) * 11 / 15));
+  --left: calc(var(--vh) - var(--fixed) - var(--sw) * 15 / 11);
+  --u: clamp(var(--umin), calc((var(--left) - 2px) / var(--units)), var(--umax));
+}
+@supports (height: 100dvh) { :root { --vh: 100dvh; } }
+/* wire.ts sets .mp on <html> as well: :has() is missing before Safari 15.4 and Firefox 121 */
+:root.mp { --opp-h: 52px; --ng: 6; }
+
+/* mid-height phones (e.g. 360x800, 393x873) */
+@media (max-height: 859px) {
+  :root { --gap: 5px; --hd: 40px; --tb: 48px; --pt: 5px; --pb: 6px; }
+  :root.mp { --opp-h: 46px; }
+}
+/* short phones (360x740, 390x844): everything compact, rows stay at 44 px */
+@media (max-height: 779px) {
+  :root { --gap: 3px; --hd: 32px; --tb: 44px; --tp: 3px; --pt: 3px; --pb: 2px; --pu: 1; --drop: 0 2px 0 var(--ink); }
+  :root.mp { --opp-h: 36px; }
+  :root .tools { gap: 4px; padding-left: 6px; padding-right: 6px; } /* more room for the area label */
+}
+
+/* portrait phones: the header row holds the status chips, speed and restart; the shared system buttons (src/vendor/puddlehold-hud)
+   sit fixed top right, so the row keeps 48 px free for them. No icon bar under the board: the board gets that row. The title is left out (no room). */
+@media (orientation: portrait) {
+  :root { --tools-h: 0px; --hd: 44px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+/* browsers without CSS zoom (Firefox before 126) keep the unscaled layout instead of a broken one */
+@supports not (zoom: 1) { :root { --z: 1 !important; } }
+b, strong, h1, h2, h3, summary { font-weight: 400; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  /* no pull-to-refresh or overscroll bounce: a swipe on the board must never reload the game (ZAU-11) */
+  overscroll-behavior: none;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #3a2210, var(--bg) 70%) var(--bg);
+  color: var(--fg);
+  font: 600 var(--px)/1.15 var(--font);
+  -webkit-font-smoothing: antialiased;
+  padding-block: var(--pt) var(--pb);
+  padding-left: max(var(--g), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--g), env(safe-area-inset-right, 0px));
+}
+
+.app { zoom: var(--z); height: calc(100% / var(--z)); max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; position: relative; }
+.app > * { flex: none; }
+
+/* header: title plus three slab chips */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--hd); }
+h1 { font: var(--px2)/1 var(--title); margin: 0; color: var(--gold); white-space: nowrap; text-shadow: var(--ink-outline), 2px 3px 0 var(--ink); }
+.chips { display: flex; gap: 5px; margin-left: auto; }
+.st {
+  display: inline-flex; align-items: center; gap: 5px; padding: 0 10px 0 6px; height: calc(var(--hd) - 4px);
+  background: var(--wood); border: 3px solid var(--ink); border-radius: 999px; box-shadow: inset 0 2px 0 var(--wood-l), var(--drop);
+}
+.st b { font: 700 24px/1 var(--font); font-variant-numeric: tabular-nums; min-width: 1.2ch; text-align: right; text-shadow: var(--ink-outline); }
+#lives { color: #ffb3a3; }
+#gold { color: var(--gold); }
+#wave { color: var(--fg); }
+/* pixel icons (12 x 12 art) only at whole multiples, never smoothed */
+.ic, .pxi { width: 24px; height: 24px; flex: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* board in an ink frame; its width is the stage width, so there are no side bars */
+.zone { position: relative; }
+.boardwrap {
+  position: relative; margin: 0 auto; width: min(100%, calc(var(--sw) + 2 * var(--bw)));
+  border: var(--bw) solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--wood-d); line-height: 0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+/* undo the desktop UI zoom for the board: Phaser's FIT scaling and pointer mapping expect an unzoomed parent */
+#stage { zoom: calc(1 / var(--z)); aspect-ratio: 11 / 15; width: 100%; margin: 0; line-height: 0; border-radius: calc(var(--radius) - var(--bw)) calc(var(--radius) - var(--bw)) 0 0; overflow: hidden; }
+canvas { display: block; touch-action: manipulation; max-width: 100%; }
+/* Puddlehold pixel cursors, same files as Schlammschlacht (ledestru/dotp scripts/cursors.py); hotspots must match there.
+   BoardScene sets .aim on the canvas while build mode is on. */
+#stage canvas { cursor: url(./herpderp/cursor_move.png) 2 2, default; }
+#stage canvas.aim { cursor: url(./herpderp/cursor_aim.png) 14 14, crosshair; }
+
+/* Menu demo (class set by main.ts while the attract board runs): the board is the full-height backdrop, the HUD is hidden and
+   the menu panel sits left of the board so the creep path stays visible. attract.ts only sets it when the panel fits
+   (at least DEMO_PANEL_MIN px free left of the board); games never get this class. */
+:root.demo .app > :not(.zone), :root.demo .tools, :root.demo .banner, :root.demo .msg { display: none; }
+:root.demo .boardwrap { border-color: transparent; background: none; box-shadow: none; overflow: visible; }
+:root.demo #stage { position: fixed; inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; z-index: 0; }
+:root.demo .menu {
+  position: fixed; top: 50%; bottom: auto; left: auto; right: calc(50% + min(100vh * 11 / 30, 50vw) + 14px); width: min(360px, calc(50vw - min(100vh * 11 / 30, 50vw) - 30px));
+  transform: translateY(-50%); max-height: 96vh; padding: 18px 10px;
+}
+
+/* icon bar under the board: brown strip with an ink seam */
+.tools {
+  display: flex; gap: 6px; justify-content: flex-end; align-items: center; padding: var(--tp) 8px; height: var(--tools-h); line-height: 1;
+  background: var(--wood); box-shadow: inset 0 3px 0 var(--ink), inset 0 5px 0 var(--wood-l); position: relative; z-index: 2;
+}
+.tools .about {
+  flex: 1 1 0; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: flex-start; gap: 5px; padding: 0 2px; overflow: hidden;
+  background: none; border: none; box-shadow: none; color: var(--mute); border-radius: 8px;
+}
+.tools .about:active { transform: none; }
+.tools .about .bio { font: var(--tpx)/1.2 var(--title); color: var(--gold); text-shadow: var(--ink-outline); white-space: nowrap; min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; /* long area names shorten instead of running into the info symbol */ }
+.tools .about .pxi { width: 24px; height: 24px; }
+.ib {
+  width: max(44px, calc(var(--tb) - 4px)); height: var(--tb); flex: none; min-height: 0; padding: 0; display: grid; place-items: center;
+  border-radius: 12px; position: relative;
+}
+.ib[aria-pressed='false'] { background: var(--off); color: var(--dim); box-shadow: var(--drop); }
+.ib.armed { background: linear-gradient(#ff7a60, #d42a1c); color: var(--fg); }
+/* restart keeps a gap to speed: two quick taps must not hit both (ZAU-43) */
+.ib#reset { margin-left: 10px; }
+
+/* overlays on the board */
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  text-align: center; padding: 30px 28px; line-height: 1.2; z-index: 3;
+  background: rgba(43, 26, 14, 0.55); border: 12px solid transparent;
+  border-image: var(--hd-panel) 36 fill / 36px round;
+}
+.overlay[hidden] { display: none; }
+.overlay h2 { font: var(--px2)/1.1 var(--title); margin: 0; color: var(--gold); text-shadow: var(--ink-outline), 2px 3px 0 var(--ink); }
+.overlay p { margin: 0; color: var(--fg); max-width: 30ch; }
+.hs { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 30ch; margin: 0; }
+.hs[hidden], .hs .hsrow[hidden] { display: none; }
+.hs p { color: var(--gold); white-space: pre-line; }
+.hsrow { display: flex; gap: 8px; width: 100%; }
+.hsrow input {
+  flex: 1; min-width: 0; min-height: 48px; font: 600 var(--px)/1 var(--font); text-align: center;
+  background: var(--parch); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 4px 8px; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+.hsrow input::placeholder { color: #a8875a; opacity: 1; }
+.hsrow button { flex: none; min-height: 48px; }
+.banner {
+  position: absolute; left: -3px; right: -3px; top: 34%; z-index: 2; pointer-events: none; text-align: center; line-height: 1.1; padding: 8px 16px 10px;
+  background: var(--wood); border-block: 3px solid var(--ink); box-shadow: inset 0 2px 0 var(--wood-l), 0 4px 0 rgba(0, 0, 0, 0.3);
+  animation: bn 2.6s ease-out forwards;
+}
+.banner[hidden] { display: none; }
+.banner b { display: block; font: var(--px2)/1 var(--title); color: var(--gold); text-shadow: var(--ink-outline), 2px 3px 0 var(--ink); }
+.banner span { display: block; color: var(--fg); text-shadow: var(--ink-outline); margin-top: 4px; }
+.banner span:empty { display: none; }
+@keyframes bn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  10% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* wave row: preview, creep shop toggle (multiplayer) and start button docked at the right edge.
+   The outline is an inset ring (not a border) so the buttons keep the full row height as touch target. */
+.next {
+  display: flex; align-items: center; gap: 8px; padding: 0 0 0 7px; height: var(--u); line-height: 1;
+  background: var(--wood); border-radius: var(--radius); overflow: hidden;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 5px 0 var(--wood-l), var(--drop);
+}
+.next canvas { width: calc(var(--u) - 12px); height: calc(var(--u) - 12px); flex: none; background: var(--wood-d); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink); }
+.next .nt { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.next .k { display: block; font: var(--tpx)/1 var(--title); color: var(--gold); white-space: nowrap; text-shadow: 1px 1px 0 var(--ink); }
+.next.live .k { color: #ffb3a3; }
+.next .nl { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.next .nm { flex: 0 1 auto; min-width: 0; font: 600 var(--px)/1 var(--font); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next .cn { flex: none; font: 600 var(--px)/1 var(--font); color: var(--gold); font-variant-numeric: tabular-nums; }
+.next .cn:empty { display: none; }
+.next .s { display: none; font: 600 var(--px)/1 var(--font); color: var(--mute); white-space: nowrap; }
+/* messages sit on the icon bar (never over the board, which would hide the castle row); taps pass through to the icons */
+.msg {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; min-height: var(--tools-h); padding: 6px 10px 3px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 600 var(--px)/1.1 var(--font); color: var(--parch-ink); background: #fff1c2; box-shadow: inset 0 3px 0 var(--ink);
+}
+.msg:empty { display: none; }
+.msg.err { color: #8a1a10; box-shadow: inset 0 3px 0 var(--ink), inset 6px 0 0 #e2554a; }
+
+/* buttons: fat orange pills with an ink outline that sink on press (not inside the shared lobby, which has its own skin) */
+button:where(:not(.phl *, .phm-menu *, .phm-sys *)) {
+  font: 600 var(--px)/1.1 var(--font); color: var(--ink); background: var(--orange); border: 3px solid var(--ink); border-radius: 12px;
+  padding: 8px 12px; cursor: pointer; min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--drop), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+@media (hover: hover) { button:where(:not(.phl *, .phm-menu *, .phm-sys *)):hover:not(:disabled) { filter: brightness(1.08); } }
+button:where(:not(.phl *, .phm-menu *, .phm-sys *)):active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); background: var(--orange-dn); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:where(:not(.phl *, .phm-menu *, .phm-sys *)):disabled { background: var(--off); color: var(--dim); box-shadow: var(--drop); cursor: default; }
+.primary { background: var(--orange); }
+.next #go {
+  flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: clamp(100px, 30vw, 124px);
+  padding: 0 10px; border-radius: var(--radius); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.next #go:active:not(:disabled) { transform: none; }
+.next #go:disabled { box-shadow: none; }
+
+.next #go .gt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; min-width: 0; }
+.next #go .gl { white-space: nowrap; }
+.next #go .gc { white-space: nowrap; font: 600 var(--px)/1 var(--font); font-variant-numeric: tabular-nums; }
+.next #go .gc:empty { display: none; }
+.next #go.timed { padding-block: 0; }
+
+/* hero bar: portrait + name + level + xp tube | two ability slots (icon, name, key or cooldown) */
+.herobar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; height: var(--u); }
+.herobar button { height: 100%; min-height: 0; }
+.hb {
+  display: flex; align-items: center; gap: 4px; padding: 0 3px 6px 4px; text-align: left; position: relative; line-height: 1;
+  --pic: clamp(28px, calc(var(--u) - 18px), 40px);
+  background: var(--wood); color: var(--fg); box-shadow: inset 0 2px 0 var(--wood-l), var(--drop);
+}
+.hb:active:not(:disabled) { background: var(--wood-d); }
+.hb canvas { width: var(--pic); height: var(--pic); flex: none; background: var(--wood-d); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink); }
+.hb .t { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.hb .n { font: var(--tpx)/1 var(--title); color: var(--gold); white-space: nowrap; text-shadow: var(--ink-outline); }
+.hb .c { font: 600 var(--px)/1 var(--font); color: var(--fg); white-space: nowrap; }
+.hb.sel { border-color: var(--gold); box-shadow: inset 0 0 0 2px var(--ink), var(--drop); } /* inside the rim: the selection sheet covers the hero row edge to edge */
+/* level and skill-point badge share one line under the name */
+.hb .lc { display: flex; align-items: center; gap: 3px; }
+.chip {
+  flex: none; height: 16px; min-width: 18px; padding: 0 2px; display: grid; place-items: center; font: 700 12px/12px var(--micro);
+  background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+}
+.chip[hidden] { display: none; }
+/* xp: rounded tube with an ink rim and a glossy yellow fill */
+.xp { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 6px; background: #2a1708; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.xp i { display: block; height: 100%; width: 0; background: linear-gradient(#ffe06a, #d9a01a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.ab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 3px 2px; position: relative; overflow: hidden; line-height: 1;
+  background: var(--slot); color: var(--fg); border-width: 3px; border-image: var(--hd-slot) 8 fill / 8px; box-shadow: var(--drop);
+}
+.ab:active:not(:disabled) { background: var(--wood-d); }
+.ab:disabled { background: var(--off); border-image: none; color: var(--dim); }
+.ab:disabled .pxi { filter: grayscale(1) brightness(0.8); }
+.ab .an { font: 600 var(--px)/1 var(--font); white-space: nowrap; text-shadow: var(--ink-outline); }
+.ab:disabled .an { text-shadow: none; }
+.ab .as { position: absolute; top: 4px; right: 6px; font: 700 12px/0.6 var(--micro); color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ab.ready { border-image: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--gold), var(--drop); }
+.ab.ready .as { color: var(--gold); }
+.ab .cd { position: absolute; left: 0; bottom: 0; height: 4px; background: linear-gradient(#ffe06a, #d9a01a); transition: width 0.2s linear; }
+
+/* hero pick and start menu cover the board (the icon bar stays reachable): brown panel with gold corner ornaments */
+.pick, .menu {
+  position: absolute; left: 0; right: 0; top: 0; bottom: var(--tools-h); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; line-height: 1.2; overflow-y: auto;
+  background: var(--wood); border: 12px solid transparent; border-image: var(--hd-panel) 36 fill / 36px round;
+}
+/* safe: if the content is ever taller, it overflows at the bottom (scrollable) instead of being cut off at the top */
+.pick, .menu { justify-content: safe center; }
+.pick { z-index: 4; gap: 10px; padding: 12px 6px; }
+/* size containers only in portrait: the landscape panels have their own layout and enough room */
+@media (orientation: portrait) { .pick, :root:not(.demo) .menu { container-type: size; } }
+.menu { z-index: 5; gap: 12px; padding: 18px 12px; text-align: center; }
+.pick[hidden], .menu[hidden], .mscreen[hidden] { display: none; }
+/* Zaunwacht card picker: same panel as the hero pick, three parchment cards in a row */
+.cards { z-index: 4; }
+.cards .kg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.kc {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 10px; text-align: center; line-height: 1.1;
+  background: var(--parch); color: var(--parch-ink); border-radius: 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); min-width: 0;
+}
+.kc.rare { box-shadow: 0 0 0 3px var(--gold), 0 4px 0 rgba(0, 0, 0, 0.35); }
+.kc:active:not(:disabled) { background: linear-gradient(#efd48f, #e3c070); }
+.kc canvas { width: clamp(44px, 14vw, 64px); height: clamp(44px, 14vw, 64px); }
+.kc b { font: 600 var(--px)/1.05 var(--font); color: var(--parch-ink); overflow-wrap: anywhere; }
+.kc .y { color: var(--parch-ink); font-size: 0.9em; overflow-wrap: anywhere; }
+.kc .z { color: var(--parch-mute); font-size: 0.85em; }
+.cards #cardsRe:disabled { opacity: 0.45; }
+.pick h2, .menu h2 { font: var(--px2)/1 var(--title); color: var(--gold); margin: 0; text-shadow: var(--ink-outline), 2px 3px 0 var(--ink); }
+.pick .pickact { display: flex; width: 100%; justify-content: flex-start; }
+.pickback { background: var(--parch); color: var(--ink); min-height: 48px; padding: 8px 16px; font: 600 var(--px)/1 var(--font); }
+.pickback[hidden] { display: none; }
+.pick .pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+/* hero cards: parchment with an ink rim */
+.hc {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; text-align: center; line-height: 1.05;
+  background: var(--parch); color: var(--parch-ink); border-radius: 16px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.hc:active:not(:disabled) { background: linear-gradient(#efd48f, #e3c070); }
+.hc canvas { width: clamp(52px, 17vw, 76px); height: clamp(52px, 17vw, 76px); background: rgba(124, 192, 106, 0.55); border: 2px solid var(--ink); border-radius: 50%; }
+.hc b { font: 700 22px/1.05 var(--font); overflow-wrap: anywhere; hyphens: auto; color: var(--parch-ink); }
+.hc .y { color: var(--parch-ink); }
+.hc .z { color: var(--parch-mute); }
+.hc.last { box-shadow: 0 0 0 4px var(--gold), 0 4px 0 rgba(0, 0, 0, 0.35); }
+/* phone browsers lose 100-200 px to the address and navigation bars, so the pick panel (board height minus icon bar)
+   is often too short for the full cards: shrink step by step by panel height, so the four heroes always fit without scrolling */
+@container (max-height: 500px) {
+  .hc { padding: 6px 4px 8px; }
+  .hc canvas { width: clamp(48px, 15vw, 60px); height: clamp(48px, 15vw, 60px); }
+  .pick .pg { gap: 8px; }
+}
+@container (max-height: 440px) { .hc .z { display: none; } }
+@container (max-height: 400px) {
+  .hc .y { display: none; }
+  .hc canvas { width: 52px; height: 52px; }
+}
+@container (max-height: 320px) {
+  .pick h2 { display: none; }
+  .hc { padding: 4px 4px 6px; }
+  .hc canvas { width: 44px; height: 44px; }
+}
+@container (max-height: 220px) { .hc canvas { width: 36px; height: 36px; } }
+/* narrow board (short phones shrink it): long hero names like "Zauberer" would push the cards wider than the panel */
+@container (max-width: 290px) { .hc b { font-size: var(--px); } }
+.menu h2 { margin: 0 0 4px; }
+#menuBody { width: 100%; max-width: 330px; }
+.mscreen { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.mbtn { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; text-align: center; min-height: 64px; justify-content: center; line-height: 1; }
+.mbtn b { font: 600 var(--px)/1 var(--font); color: var(--ink); }
+.mbtn span { color: #5a3410; }
+.mbtn:not(.primary) { background: var(--parch); }
+.mlink { background: none; border: none; box-shadow: none; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; min-height: 48px; }
+.mlink:active:not(:disabled) { background: none; box-shadow: none; }
+/* Puddlehold chips (same look as the DE/EN buttons on puddlehold.com): parchment, ink rim, gold when active. */
+.phchip {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 0; height: 32px; min-width: 42px; padding: 0 10px; line-height: 1;
+  font: 600 var(--px)/1 var(--font); background: #ead6a4; color: #5a4120; border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 0 3px 0 var(--ink); text-decoration: none; cursor: pointer;
+}
+@media (hover: hover) { .phchip:hover { filter: brightness(1.08); transform: translateY(-1px); } }
+.phchip:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); background: #ead6a4; }
+.phchip.on { background: var(--gold); color: var(--ink); cursor: default; }
+.mtop { display: flex; align-items: center; gap: 6px; width: 100%; }
+.mtop .phchip { white-space: nowrap; }
+.phl-foot .phchip { height: 40px; }
+.mtop-gap { flex: 1; }
+.mfoot { display: flex; justify-content: center; }
+.joinrow { display: flex; gap: 8px; }
+.joinrow input {
+  flex: 1; min-width: 0; min-height: 64px; font: 700 var(--nx2)/1 var(--font); letter-spacing: 0.25em; text-align: center; text-transform: uppercase;
+  background: var(--parch); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 8px; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+.joinrow input::placeholder { color: #a8875a; opacity: 1; }
+.joinrow .mbtn { flex: none; justify-content: center; }
+.bigcode {
+  font: 700 var(--nx2)/1 var(--font); font-size: calc(2 * var(--px2)); letter-spacing: 0.22em; color: var(--ink); text-align: center;
+  padding: 10px 10px 10px 24px; background: var(--parch); border: 12px solid transparent; border-image: var(--hd-parch) 16 fill / 12px round;
+}
+.wait { color: var(--fg); line-height: 1.2; }
+.diag { white-space: pre-line; text-align: left; line-height: 1.15; color: var(--mute); background: var(--wood-d); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 8px; overflow-wrap: anywhere; }
+#menuNote { line-height: 1.2; color: var(--mute); max-width: 330px; min-height: 18px; }
+#menuNote.err { color: #ffb3a3; }
+/* start menu on short phone browsers: same idea as the pick panel (the demo menu sizes itself, so it is no container) */
+@media (orientation: portrait) and (max-height: 700px) { :root:not(.demo) .menu { gap: 8px; padding: 12px 10px; } }
+@media (orientation: portrait) and (max-height: 580px) { :root:not(.demo) .menu { gap: 6px; padding: 8px 8px; } }
+@container (max-height: 440px) {
+  .menu h2 { margin: 0; }
+  .mscreen { gap: 8px; }
+  .mbtn { min-height: 52px; padding: 6px 10px; }
+  .joinrow input { min-height: 52px; }
+  .bigcode { font-size: calc(3 * var(--px)); padding: 6px 6px 6px 18px; }
+}
+@container (max-height: 380px) { .diag { display: none; } }
+@container (max-height: 340px) {
+  .menu h2 { font-size: var(--tpx); }
+  #menuMulti .mbtn span { display: none; }
+  .mbtn, .joinrow input { min-height: 48px; }
+  .mlink { min-height: 44px; }
+  .bigcode { font-size: var(--px2); padding: 2px 4px 2px 14px; }
+}
+@container (max-height: 300px) {
+  #menuMulti h2, #menuWait h2 { display: none; }
+  .mscreen { gap: 6px; }
+  .mbtn, .joinrow input { min-height: 44px; padding-block: 2px; }
+}
+@container (max-height: 270px) { .mbtn span { display: none; } }
+@container (max-height: 225px) { .menu h2 { display: none; } }
+
+/* opponent strip (multiplayer): one slim row above the board; the status text is kept short in i18n */
+.opp {
+  display: flex; align-items: center; gap: 6px; padding: 0 8px 0 5px; height: calc(var(--opp-h) - var(--gap)); line-height: 1;
+  background: var(--opp); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: inset 0 2px 0 #8e3a26, var(--drop);
+}
+.opp[hidden] { display: none; }
+.opp canvas.mm { display: none; }
+.opp > canvas { width: calc(var(--opp-h) - var(--gap) - 10px); height: calc(var(--opp-h) - var(--gap) - 10px); flex: none; }
+.opp .od { display: flex; flex-direction: column; justify-content: center; gap: 0; min-width: 0; flex: 1; }
+.opp .oh { display: flex; align-items: baseline; gap: 5px; font: 600 var(--px)/1 var(--font); color: var(--fg); white-space: nowrap; min-width: 0; text-shadow: var(--ink-outline); }
+.opp .ol { flex: none; color: #ffb3a3; }
+.opp .os { flex: none; color: var(--fg); white-space: nowrap; }
+.opp .os.warn { color: #ffb3a3; }
+.opp .oz { font: 600 var(--px)/1 var(--font); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opp .ok { flex: none; font: 600 var(--px)/1 var(--font); color: var(--gold); white-space: nowrap; text-shadow: var(--ink-outline); }
+@media (max-height: 779px) { .opp .oz { display: none; } }
+
+/* creep shop: drawer over the lower half in the build phase */
+.shscrim { position: fixed; inset: 0; z-index: 20; background: rgba(20, 12, 6, 0.55); }
+.shscrim[hidden] { display: none; }
+.shop {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 70vh; max-height: 70dvh; overflow-y: auto;
+  max-width: 500px; margin: 0 auto; background: var(--wood); border: 3px solid var(--ink); border-bottom: 0;
+  border-radius: 16px 16px 0 0; padding: 10px 6px max(14px, env(safe-area-inset-bottom, 0px)); box-shadow: inset 0 2px 0 var(--wood-l), 0 -4px 0 rgba(0, 0, 0, 0.3);
+}
+.shop.open:not([hidden]) { display: block; }
+.shh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 2px 10px; }
+.sht { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.05; }
+.shh b { font: var(--px2)/1 var(--title); color: var(--gold); text-shadow: var(--ink-outline), 2px 2px 0 var(--ink); }
+.shh span { color: var(--mute); }
+.shx { flex: none; padding: 8px 16px; min-height: 48px; }
+.shopbtn {
+  flex: none; align-self: stretch; padding: 0 10px; white-space: nowrap; min-height: 0; color: var(--ink);
+  background: var(--parch); border-radius: var(--radius); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+.shopbtn:active:not(:disabled) { transform: none; background: linear-gradient(#efd48f, #e3c070); }
+.shopbtn[hidden] { display: none; }
+.shopbtn[aria-expanded='true'] { background: var(--gold); }
+.shg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } /* "Hauptmann" just fits four across on 360 px phones */
+.sb {
+  overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-width: 0; line-height: 1;
+  background: var(--parch); color: var(--parch-ink); border-width: 2px; border-radius: 10px;
+}
+.sb:active:not(:disabled) { background: linear-gradient(#efd48f, #e3c070); }
+.sb canvas { width: 52px; height: 52px; flex: none; }
+.sb .sn { max-width: 100%; height: 2.1em; line-height: 1.05; display: flex; align-items: center; justify-content: center; text-align: center; hyphens: manual; }
+.sb .sc { color: var(--parch-ink); display: flex; align-items: center; gap: 4px; }
+.sb .sc i, .pk .c i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid var(--ink); display: block; flex: none; }
+.sb.poor .sc { color: var(--red); }
+.sb .sl { color: var(--parch-mute); font-variant-numeric: tabular-nums; }
+.sb.has { box-shadow: 0 0 0 3px var(--gold), var(--drop); }
+.sb.has .sl { color: var(--parch-ink); }
+.sb.full .sl { color: var(--red); }
+.sb:disabled { background: #c9b088; color: #5a4120; }
+.shint { display: block; margin: 10px 2px 0; line-height: 1.15; color: var(--mute); }
+@media (max-height: 620px) { .shint { display: none; } .shh { margin-bottom: 4px; } .shop { padding-top: 6px; } }
+
+/* tower selection: short phones show icon and cost in one row, taller ones icon, name and cost stacked */
+.picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: calc(var(--u) * var(--pu)); }
+.picks #build { display: contents; }
+.picks.x5 { grid-template-columns: repeat(5, 1fr); }
+.picks.x6 { grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.picks.x7 { grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.picks.x8 { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.picks.x7 .pk, .picks.x8 .pk { padding-left: 1px; padding-right: 1px; }
+.pk[data-t='zaun'] { --c: #8a6a3f; }
+.pk[data-t='moench'] { --c: #c9a45a; }
+.pk[data-t='lands'] { --c: #d14a3a; }
+.pk[hidden] { display: none; }
+.pk[data-i='fackel'] { --c: #f0a020; }
+.pk[data-i='stachel'] { --c: #b8864a; }
+.pk {
+  overflow: hidden; position: relative; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; padding: 0 2px;
+  min-width: 0; height: 100%; min-height: 0; line-height: 1; --c: var(--gold);
+  background: var(--parch); color: var(--parch-ink); box-shadow: var(--drop), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+.pk:active:not(:disabled) { background: linear-gradient(#efd48f, #e3c070); }
+.pk canvas { --pi: min(calc(var(--u) * var(--pu) - 12px), clamp(28px, calc((100vw - 34px) / 4 - 46px), 44px)); width: var(--pi); height: var(--pi); flex: none; }
+.pk .n { display: none; font: 600 var(--px)/1 var(--font); white-space: nowrap; }
+.pk .c { font: 600 var(--px)/1 var(--font); color: var(--parch-ink); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.pk.poor .c { color: var(--red); }
+.pk.sel { background: linear-gradient(#fffbe6, #ffe08a); box-shadow: 0 0 0 3px var(--c), var(--drop); }
+.pk[data-t='bogen'] { --c: var(--bogen); }
+.pk[data-t='katapult'] { --c: var(--katapult); }
+.pk[data-t='netz'] { --c: var(--netz); }
+.pk[data-t='gift'] { --c: var(--gift); }
+.pk .xp { left: 6px; right: 6px; }
+@media (min-height: 780px) { :root { --pu: 1.4; } }
+/* stacked tower buttons (icon, name, cost) only when the row is tall enough for a 28 px icon; in portrait this keys off the
+   real row height (browser bars can leave 44 px rows on a 780 px viewport), in landscape off the viewport as before */
+@media (orientation: portrait) {
+  .picks { container-type: size; }
+  @container (min-height: 81px) {
+    .pk { flex-direction: column; gap: 1px; padding: 2px 2px 3px; }
+    .pk canvas { --pi: min(calc(var(--u) * var(--pu) - 53px), 48px); width: var(--pi); height: var(--pi); }
+    .pk .n { display: block; }
+  }
+}
+@media (orientation: landscape) and (min-height: 780px) {
+  .pk { flex-direction: column; gap: 1px; padding: 2px 2px 3px; }
+  .pk canvas { --pi: min(calc(var(--u) * var(--pu) - 53px), 48px); width: var(--pi); height: var(--pi); }
+  .pk .n { display: block; }
+}
+@media (min-height: 900px) { :root { --pu: 1.55; } }
+
+/* selection sheet (tower / hero): replaces the icon bar and covers the tower and hero rows, never the wave button */
+.info {
+  position: absolute; left: 0; right: 0; top: calc(100% - var(--tools-h) - var(--bw)); z-index: 8;
+  min-height: calc(var(--tools-h) + var(--bw) + var(--gap) + var(--u) * var(--pu));
+  max-height: calc(var(--tools-h) + var(--bw) + 2 * var(--gap) + var(--u) * (1 + var(--pu)));
+  overflow-y: auto; background: var(--wood); border: 3px solid var(--ink); border-radius: var(--radius); line-height: 1.1;
+  padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 5px; box-shadow: inset 0 2px 0 var(--wood-l), 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.info[hidden] { display: none; }
+.info.full { min-height: calc(var(--tools-h) + var(--bw) + 2 * var(--gap) + var(--u) * (1 + var(--pu))); }
+/* portrait (no icon bar under the board): both cards cover the tower and hero rows, are anchored at the wave row and grow
+   upward over the board edge only as far as their content needs, instead of scrolling inside */
+@media (orientation: portrait) {
+  .info, .info.full {
+    top: auto; bottom: calc(-2 * var(--gap) - var(--u) * (1 + var(--pu)));
+    min-height: calc(var(--bw) + 2 * var(--gap) + var(--u) * (1 + var(--pu))); max-height: calc(100% + 2 * var(--gap) + var(--u) * (1 + var(--pu)));
+  }
+}
+.info .ih { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.info .h { font: var(--tpx)/1.1 var(--title); color: var(--gold); min-width: 0; text-shadow: var(--ink-outline); }
+.info .s { color: var(--mute); font-variant-numeric: tabular-nums; }
+.info .ix { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; margin: -4px 0; font: 700 var(--nx2)/1 var(--font); border-radius: 10px; }
+.info .row { display: flex; gap: 8px; padding-bottom: 3px; }
+.info .row button { flex: 1; min-width: 0; min-height: 46px; padding: 4px 6px; white-space: nowrap; }
+/* skill grid: three columns, name over level (descriptions live in the tooltip / aria label) */
+.grid2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding-bottom: 2px; }
+.up { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; text-align: center; padding: 1px 4px; min-width: 0; min-height: 44px; line-height: 1; }
+.up .ur { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.up .un { white-space: nowrap; }
+.up .uc { color: #5a3410; white-space: nowrap; }
+.up:disabled .uc { color: var(--dim); }
+.up .ud { display: none; }
+/* idle hint under the wave row: only if there is room */
+.hint { flex: 1 1 0; min-height: 0; overflow: hidden; line-height: 1.15; color: var(--mute); padding: 0 6px; text-align: center; }
+
+/* tall phones: a third line with the enemy count replaces the count badge (not in multiplayer, where the row is narrower) */
+@media (min-height: 860px) {
+  .next .s { display: block; }
+  .next .cn { display: none; }
+}
+.mp .next .s { display: none; }
+.mp .next .cn { display: inline; }
+@media (max-height: 859px) { .info .d { display: none; } }
+.mp .next { gap: 6px; }
+.mp .next canvas { width: calc(var(--u) - 18px); height: calc(var(--u) - 18px); }
+.mp .next #go { min-width: clamp(92px, 27vw, 112px); }
+@media (max-height: 779px) {
+  .info { padding: 3px 8px 4px; gap: 3px; }
+  .info .ix { margin: -6px 0; }
+}
+@media (max-width: 419px) {
+  h1 { display: none; }
+  .chips { margin: 0 auto; }
+}
+
+/* portrait header (see --tools-h above): chips left, speed and restart right */
+@media (orientation: portrait) {
+  h1 { display: none; }
+  .hud { gap: 6px; position: relative; padding-right: 48px; }
+  .chips { margin: 0; flex: 1 1 auto; min-width: 0; gap: 4px; }
+  .st { height: 38px; padding: 0 8px 0 5px; gap: 3px; }
+  .hud .tools { flex: none; height: auto; padding: 0; gap: 6px; background: none; box-shadow: none; }
+  .hud .ib { width: 44px; height: 44px; }
+  /* the legal link stays reachable as a bare info button in the header (the area name is in the menu title) */
+  .hud .tools .about { flex: none; width: 36px; min-width: 0; min-height: 0; height: 44px; justify-content: center; padding: 0; }
+  .hud .tools .about .bio { display: none; }
+
+  .chips { gap: 2px; }
+  /* narrow phones: slimmer chips so lives, 4-digit gold and "30/30" fit next to the two buttons; the wave flag goes */
+  @media (max-width: 400px) {
+    .hud, .hud .tools { gap: 4px; }
+    .chips { gap: 3px; }
+    .st { padding: 0 6px 0 4px; gap: 2px; }
+    .st.wv .ic { display: none; }
+    .st.wv { padding-left: 7px; }
+  }
+  /* up to 400 px there is no room for the info button: legal stays in the start and pause menu */
+
+  /* messages: a strip over the top edge of the board (the gate row), no longer on the icon bar */
+  /* translucent so the gate row and the first creeps stay visible underneath (ZAU-36) */
+  .msg { bottom: auto; top: 0; min-height: 40px; box-shadow: inset 0 -3px 0 var(--ink); background: rgba(255, 241, 194, 0.72); }
+  .msg.err { box-shadow: inset 0 -3px 0 var(--ink), inset 6px 0 0 #e2554a; background: rgba(255, 241, 194, 0.88); }
+  /* card pick: a sheet at the bottom, the own guards stay visible above it (ZAU-33) */
+  .pick.cards { top: auto; max-height: 56%; container-type: normal; justify-content: flex-start; gap: 6px; padding: 6px 4px; border-width: 10px; }
+  .cards h2 { font-size: var(--px); }
+  .cards .kc { padding: 6px 4px 8px; gap: 3px; }
+  .cards .kc canvas { width: 36px; height: 36px; }
+  .cards .kc .z { display: none; }
+  /* header buttons: at least 40 x 40, and the restart button keeps a gap to speed (ZAU-42, ZAU-43) */
+  .hud .tools .about { width: 40px; }
+  .hud .ib { width: 40px; }
+  @media (max-width: 400px) { .hud .tools .about { display: none; } }
+  @media (max-width: 384px) { .hud .ib { width: 40px; } .hud .ib#reset { margin-left: 6px; } .chips { gap: 3px; } }
+}
+
+/* landscape phones: board on the left at full height, HUD column on the right; menus and the selection
+   sheet cover the HUD column instead of the small board */
+@media (orientation: landscape) {
+  :root {
+    --gap: 6px; --cg: 12px;
+    --lh: calc(var(--vh) / var(--z) - var(--pt) - var(--pb));
+    --sw: calc((var(--lh) - var(--tools-h) - 2 * var(--bw)) * 11 / 15);
+    --lw: calc(var(--sw) + 2 * var(--bw));
+    --rw: min(500px, calc(100vw / var(--z) - max(var(--g), env(safe-area-inset-left, 0px)) - max(var(--g), env(safe-area-inset-right, 0px)) - var(--lw) - var(--cg)));
+    --u: clamp(var(--umin), calc((var(--lh) - var(--hd) - var(--opp-h) - 4 * var(--gap)) / var(--units)), 60px);
+  }
+  .app {
+    max-width: none; display: grid; justify-content: center; column-gap: var(--cg); row-gap: var(--gap);
+    grid-template-columns: var(--lw) var(--rw); grid-template-rows: var(--hd) auto minmax(0, 1fr) auto auto auto;
+  }
+  .zone { grid-column: 1; grid-row: 1 / -1; }
+  .hud { grid-column: 2; grid-row: 1; }
+  .opp { grid-column: 2; grid-row: 2; }
+  .hint { grid-column: 2; grid-row: 3; align-self: center; }
+  .picks { grid-column: 2; grid-row: 4; }
+  .herobar { grid-column: 2; grid-row: 5; }
+  .next { grid-column: 2; grid-row: 6; }
+  .boardwrap { width: var(--lw); overflow: visible; }
+  /* 6 px wider than the column so the selection rings and drop shadows of the rows beneath do not peek out */
+  .menu, .pick { left: calc(100% + var(--bw) + var(--cg) - 6px); right: auto; width: calc(var(--rw) + 12px); top: calc(-1 * var(--bw)); bottom: calc(-1 * var(--bw)); }
+  .pick .pg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .hc b { font-size: var(--px); }
+  .info { left: calc(100% + var(--cg)); right: auto; width: var(--rw); top: auto; bottom: calc(var(--u) + 2px); min-height: calc(var(--u) * (1 + var(--pu)) + 2 * var(--gap) - 2px); max-height: calc(100% - var(--u) - 2px); }
+  .info.full { min-height: calc(var(--u) * (1 + var(--pu)) + 2 * var(--gap) - 2px); }
+  .shop { max-width: 680px; }
+  .shg { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  h1 { display: none; }
+  .chips { margin: 0 auto; }
+}
+
+@media (orientation: landscape) and (min-width: 1800px) and (min-height: 1000px) { :root { --z: 1.5; } }
+/* wave preview list: desktop only (see the desktop block below) */
+.waves { display: none; }
+
+/* desktop browsers (landscape, at least 1100x640 CSS px before the UI zoom): the board takes the full height,
+   the right column gets a wave preview and a roomy selection panel instead of the phone's overlay sheet */
+@media (orientation: landscape) and (min-width: 1100px) and (min-height: 640px) {
+  :root { --rw: min(620px, calc(100vw / var(--z) - max(var(--g), env(safe-area-inset-left, 0px)) - max(var(--g), env(safe-area-inset-right, 0px)) - var(--lw) - var(--cg))); }
+  /* tiers above key off raw viewport height, which differs from the zoomed layout height; pin the row sizes */
+  :root { --pu: 1.4; }
+  .app { grid-template-rows: var(--hd) auto auto minmax(0, 1fr) auto auto auto; }
+  /* the selection panel lives in .zone (phone: overlay anchored to it); here both zone children become grid items */
+  .zone { display: contents; }
+  .boardwrap { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+  .waves { display: flex; flex-direction: column; gap: 4px; grid-column: 2; grid-row: 3; padding: 8px 10px; background: var(--wood); border-radius: var(--radius); box-shadow: inset 0 0 0 3px var(--ink), inset 0 5px 0 var(--wood-l), var(--drop); }
+  .waves .wt { font: 600 var(--px)/1 var(--font); color: var(--gold); text-shadow: 1px 1px 0 var(--ink); padding: 0 2px 2px; }
+  .waves .wr { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+  .waves .wr[hidden] { display: none; }
+  .waves .wr canvas { width: 32px; height: 32px; flex: none; background: var(--wood-d); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink); }
+  .waves .wn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 600 var(--px)/1 var(--font); color: var(--fg); }
+  .waves .wc { flex: none; font: 600 var(--px)/1 var(--font); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .waves .wr.boss .wn { color: #ffb3a3; }
+  .waves .wr:first-of-type { padding-bottom: 2px; }
+  .hint { grid-row: 4; align-self: start; padding: 10px 14px; text-align: left; font: 600 var(--px)/1.25 var(--font); }
+  .infoon .hint { display: none; }
+  /* selection panel: part of the column (no overlay), large type, full description */
+  .info, .info.full { position: static; grid-column: 2; grid-row: 4; left: auto; width: auto; min-height: 0; max-height: none; align-self: stretch; padding: 8px 12px 10px; gap: 6px; }
+  .info .h { font: calc(var(--px) * 1.5)/1.05 var(--font); }
+  .info .s { font: 600 var(--px)/1.25 var(--font); }
+  .info .d { display: block; color: var(--fg); }
+  .info .row button { min-height: 48px; font-size: var(--px); }
+  .info .ix { width: 44px; height: 44px; }
+  .picks { grid-row: 5; } .herobar { grid-row: 6; } .next { grid-row: 7; }
+}
+
+@media (orientation: landscape) and (min-width: 2400px) and (min-height: 1350px) { :root { --z: 2; } }
+
+/* legal overlay: fixed layer above everything; only its body scrolls, the game page itself never does */
+.legal { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; justify-content: center; overscroll-behavior: contain; }
+.legal[hidden] { display: none; }
+.lg-in { width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; padding: max(6px, env(safe-area-inset-top, 0px)) max(var(--g), env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(var(--g), env(safe-area-inset-left, 0px)); }
+.lg-bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.lg-bar h2 { margin: 0; font: 700 var(--nx2)/1 var(--font); color: var(--gold); min-width: 0; overflow-wrap: anywhere; text-shadow: var(--ink-outline), 2px 3px 0 var(--ink); }
+.lg-back { flex: none; min-width: 88px; min-height: 48px; }
+.lg-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 16px; line-height: 1.25; color: var(--fg);
+  -webkit-overflow-scrolling: touch; background: var(--wood); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: inset 0 2px 0 var(--wood-l);
+}
+.lg-body:focus { outline: none; }
+.lg-index { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.lg-item { min-height: 56px; text-align: left; padding: 10px 14px; }
+.lg-version { margin: 18px 0 0; text-align: center; color: var(--mute); }
+.lg-draft { margin: 0 0 12px; padding: 8px 10px; border: 2px dashed #ffb3a3; color: #ffb3a3; border-radius: 10px; }
+.lg-sec h3 { margin: 16px 0 4px; font: 600 var(--px)/1.2 var(--font); color: var(--gold); text-shadow: var(--ink-outline); }
+.lg-sec p, .lg-intro { margin: 6px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.lg-sec ul { margin: 6px 0; padding-left: 20px; }
+.lg-sec li { margin: 4px 0; overflow-wrap: anywhere; }
+.lg-lic { border: 2px solid var(--ink); border-radius: 10px; margin: 8px 0; background: var(--wood-d); }
+.lg-lic summary { min-height: 48px; display: flex; align-items: center; padding: 6px 12px; cursor: pointer; color: var(--gold); overflow-wrap: anywhere; }
+.lg-lic .lg-copy { margin: 0; padding: 0 12px 6px; color: var(--mute); overflow-wrap: anywhere; }
+.lg-lic pre { margin: 0; padding: 8px 12px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 600 var(--px)/1.2 var(--font); color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner { animation: none; }
+  .ab .cd { transition: none; }
+}
+
+/* Start menu = the shared Puddlehold lobby (src/vendor/puddlehold-lobby): it covers the whole window, the menu demo
+   board stays visible around it. The waiting screen of a 1v1 match keeps the normal menu panel. */
+.menu.lobbyon, :root.demo .menu.lobbyon {
+  position: fixed; inset: 0; left: 0; right: 0; top: 0; bottom: 0; width: auto; max-height: none; transform: none;
+  display: flex; flex-direction: column; justify-content: safe center; align-items: stretch; overflow-y: auto; container-type: normal; padding: max(12px, env(safe-area-inset-top, 0px)) 12px 12px;
+  background: rgba(20, 12, 4, 0.55); border: 0; border-image: none; z-index: 20;
+}
+/* same specificity as .menu.lobbyon, so [hidden] has to be restated or the empty backdrop stays over the game */
+.menu.lobbyon[hidden] { display: none; }
+.menu.lobbyon #menuBody { max-width: none; }
+.menu.lobbyon #menuNote:empty { display: none; }
+/* the shared lobby keeps its own size like in the other games: undo the desktop UI zoom (QUE-02) */
+.menu .phl { font-family: var(--font); line-height: 1.15; margin-block: auto; zoom: calc(1 / var(--z)); }
+.menu .phl h2 { font-size: var(--phl-px2); margin: 0; display: block; color: var(--phl-gold); text-shadow: var(--phl-outline); }
+.menu .phl input { font-family: var(--font); }
+.menu.native .phl-home { display: none; }
+.phl button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.phl-foot .phchip { margin: 0 auto; }
+.mjoin { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 0; color: var(--phl-muted); }
+.mjoin span { display: flex; gap: 6px; }
+.mjoin input { flex: 1; text-transform: uppercase; letter-spacing: 2px; }
+
+/* shared system buttons (src/vendor/puddlehold-hud): hidden while the start menu covers the game; menu.css sets display: flex without a [hidden] rule */
+.phm-sys[hidden] { display: none; }
+/* the shared menu's key cap font stack ends in an invalid `inherit`, so the font is set here; caps never shrink */
+
+/* maze variants and the daily maze, under the lobby's mode list */
+.mvar { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.mvar p { margin: 0; line-height: 1.2; }
+.mvar-h { font-weight: bold; }
+.mvar-n { opacity: 0.8; font-size: 0.9em; }
+.mvar-b { display: flex; align-items: center; gap: 8px; }
+.mvar-b select { font: 600 var(--px)/1 var(--font); padding: 0 8px; min-height: 40px; background: #ead6a4; color: #5a4120; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+.mvar-c { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; line-height: 1.2; }
+.mvar-c input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #d9a441; }
+.mvar-top { margin: 0; padding-left: 1.4em; }
+.mvar-c b { display: block; }
+
+/* landscape phone hint (ZAU-37): the 11 x 15 board is tall, portrait gives it about 50 % more cell size */
+.turn { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  :root:not(.demo) .turn {
+    display: block; position: fixed; right: max(8px, env(safe-area-inset-right, 0px)); top: 42px; z-index: 20; max-width: 240px; min-height: 40px;
+    padding: 6px 10px; font: 600 var(--px)/1.15 var(--font); text-align: left; color: var(--parch-ink); background: var(--parch); border: 3px solid var(--ink); border-radius: 10px; box-shadow: var(--drop);
+  }
+}

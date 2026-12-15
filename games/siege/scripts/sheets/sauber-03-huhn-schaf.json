@@ -1,0 +1,17 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 03-huhn-schaf: frame name -> asset key.",
+ "map": {
+  "hen_0": "hen_0",
+  "hen_1": "hen_1",
+  "sheep_0": "sheep_0",
+  "sheep_1": "sheep_1"
+ },
+ "reuse": {
+  "hen": {
+   "of": "hen_0"
+  },
+  "sheep": {
+   "of": "sheep_0"
+  }
+ }
+}

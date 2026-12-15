@@ -1,0 +1,18 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-B5-hen.",
+ "drop": [
+  "hen"
+ ],
+ "map": {
+  "hen_idle": "hen",
+  "hen_walk1": "hen_walk1",
+  "hen_walk2": "hen_walk2",
+  "hen_walk3": "hen_walk3",
+  "hen_walk4": "hen_walk4",
+  "hen_walk5": "hen_walk5",
+  "hen_walk6": "hen_walk6",
+  "hen_eat1": "hen_eat1",
+  "hen_eat2": "hen_eat2",
+  "hen_eat3": "hen_eat3"
+ }
+}

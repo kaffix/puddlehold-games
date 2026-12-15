@@ -1,0 +1,9 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 04-einzelposen: frame name -> asset key.",
+ "map": {
+  "monk_attack2": "monk_attack2",
+  "pig_attack": "pig_attack",
+  "chicken_attack": "chicken_attack",
+  "oxram_attack": "oxram_attack"
+ }
+}

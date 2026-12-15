@@ -1,0 +1,15 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-proj2.",
+ "all": true,
+ "drop": [
+  "proj_coin",
+  "proj_note",
+  "proj_orb",
+  "proj_scroll",
+  "proj_vial"
+ ],
+ "anchor_all": [
+  0.5,
+  0.5
+ ]
+}

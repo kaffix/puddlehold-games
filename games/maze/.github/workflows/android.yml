@@ -1,0 +1,148 @@
+name: Android
+# Phone work is paused (desktop only); build the APK/AAB on demand only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BUILD_TOOLS: 36.0.0
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:app
+      - run: npx cap sync android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;${{ env.BUILD_TOOLS }}"
+          accept-android-sdk-licenses: true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Prepare optional signing
+        id: signing
+        env:
+          KS_B64: ${{ secrets.IRRGARTEN_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.IRRGARTEN_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.IRRGARTEN_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.IRRGARTEN_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KS_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "::add-mask::$KS_PASS"
+            echo "::add-mask::$KEY_PASS"
+            echo "::add-mask::$KS_ALIAS"
+            KS_FILE="$RUNNER_TEMP/irrgarten-upload.jks"
+            printf '%s' "$KS_B64" | base64 -d > "$KS_FILE"
+            chmod 600 "$KS_FILE"
+            {
+              echo "IRRGARTEN_KEYSTORE=$KS_FILE"
+              echo "IRRGARTEN_KEYSTORE_PASSWORD=$KS_PASS"
+              echo "IRRGARTEN_KEY_ALIAS=$KS_ALIAS"
+              echo "IRRGARTEN_KEY_PASSWORD=$KEY_PASS"
+            } >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No signing secrets set: release artifacts stay unsigned."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --stacktrace
+      - name: Build release AAB
+        working-directory: android
+        run: ./gradlew bundleRelease --stacktrace
+      - name: Build signed release APK
+        if: steps.signing.outputs.signed == 'true'
+        working-directory: android
+        run: ./gradlew assembleRelease --stacktrace
+      - name: Verify targetSdk and permissions
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAPT2="$ANDROID_HOME/build-tools/$BUILD_TOOLS/aapt2"
+          "$AAPT2" dump badging "$APK" > badging.txt
+          grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission)" badging.txt
+          grep -q "^targetSdkVersion:'36'" badging.txt || { echo "::error::targetSdk is not 36"; exit 1; }
+          # Merged libraries add a signature-level permission named <appId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; it is app-internal and allowed.
+          PERMS=$(grep -oP "^uses-permission: name='\K[^']+" badging.txt | grep -v '\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION$' | sort -u || true)
+          echo "Permissions: $PERMS"
+          if [ "$PERMS" != "android.permission.INTERNET" ]; then
+            echo "::error::Unexpected permissions (only INTERNET allowed): $PERMS"
+            exit 1
+          fi
+      - name: Collect artifacts and sizes
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/Puddlehold-Maze-debug.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/Puddlehold-Maze-release.aab
+          if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk out/Puddlehold-Maze-release.apk
+          fi
+          {
+            echo "### Android build"
+            echo "| File | Size |"
+            echo "|---|---|"
+            for f in out/*; do echo "| $(basename "$f") | $(du -h "$f" | cut -f1) |"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-build
+          path: out/
+      - name: Publish release android-latest
+        env:
+          SIGNED: ${{ needs.build.outputs.signed }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          SHA="${GITHUB_SHA}"
+          DATE=$(date -u +'%Y-%m-%d %H:%M UTC')
+          {
+            echo "Commit: \`$SHA\`"
+            echo "Datum: $DATE"
+            echo "Version: $VERSION"
+            echo
+            if [ "$SIGNED" = "true" ]; then
+              echo "Release-APK und AAB sind signiert. Die Debug-APK nutzt einen wechselnden Debug-Schluessel."
+            else
+              echo "Test-Build, nicht für den Play Store signiert. Die Debug-APK ist mit einem pro Build wechselnden Debug-Schluessel signiert; ein Update über eine ältere Version erfordert Deinstallation."
+            fi
+          } > notes.md
+          gh release delete android-latest --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create android-latest out/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SHA" \
+            --prerelease \
+            --title "Android latest ($VERSION)" \
+            --notes-file notes.md

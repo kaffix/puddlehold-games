@@ -1,0 +1,920 @@
+{
+  "menu": {
+    "allGames": "← Alle Spiele",
+    "logo": "Schlammschlacht",
+    "subtitle": "Ein Puddlehold-Spiel",
+    "tagline": "Vier gegen vier auf drei Straßen. Reißt die Burg der anderen ein, bevor sie eure einreißen.",
+    "name": "Dein Name",
+    "team": "Seite",
+    "teamAny": "Egal",
+    "difficulty": "Bots",
+    "join": "Beitreten",
+    "defaultName": "Ritter",
+    "p2pConnecting": "Verbinde …",
+    "privacy": "Datenschutz",
+    "loading": "Lade Grafik …",
+    "imprint": "Impressum",
+    "chatRules": "Chat-Regeln",
+    "nameHint": "Nach einer Partie unter den besten zehn fragen wir, ob und unter welchem Namen (3–10 Zeichen) sie in die öffentliche Bestenliste kommt. Bitte keinen echten Namen.",
+    "pcBest": "Am Handy spielbar, am besten aber am PC mit Maus und Tastatur."
+  },
+  "team": {
+    "0": "Mumpitz",
+    "1": "Morast"
+  },
+  "select": {
+    "pick": "Wähle einen Helden, dann stehen hier seine Fähigkeiten.",
+    "title": "Wähle deinen Helden",
+    "back": "‹ Zurück",
+    "start": "Los geht’s"
+  },
+  "lobby": {
+    "title": "Warteraum",
+    "bot": "Bot",
+    "pick": "Held wählen (ein Bot mit dem Helden tauscht mit dir):",
+    "switch": "Seite wechseln",
+    "bots": "Bots",
+    "start": "Los geht’s",
+    "wait": "Warte auf den Gastgeber …",
+    "chatHint": "Nachricht an alle …",
+    "chatEmpty": "Noch keine Nachrichten.",
+    "open": "Offene Spiele",
+    "openHint": "Klick auf ein Spiel und du bist dabei. Mit Schloss fragt es nach dem Passwort.",
+    "none": "Gerade ist kein Spiel offen. Eröffne rechts eins, andere sehen es sofort.",
+    "noList": "Die Liste ist gerade nicht erreichbar. Eröffne einfach ein Spiel und teile den Einladungslink.",
+    "new": "Neues Spiel",
+    "gameName": "Spielname",
+    "reroll": "Neuen Namen würfeln",
+    "password": "Passwort (optional)",
+    "pwPlaceholder": "leer = offen für alle",
+    "pwHint": "Mit Passwort ist dein Spiel privat: Es steht mit Schloss in der Liste, und nur wer das Passwort kennt, kommt rein.",
+    "create": "Spiel eröffnen",
+    "solo": "Allein spielen",
+    "players": "Spieler",
+    "lobby": "Lager",
+    "running": "Läuft",
+    "full": "voll",
+    "join": "Beitreten",
+    "pwAsk": "Passwort",
+    "online": "{n} Spieler gerade in Puddlehold",
+    "status": "Status"
+  },
+  "hud": {
+    "kda": "K/T/A",
+    "lhdn": "LH/DN",
+    "chickenBuff": "Hühnersegen",
+    "shop": "Laden (B)",
+    "lvl": "Stufe",
+    "dmg": "Schaden",
+    "armor": "Rüstung",
+    "as": "Angr./s",
+    "respawn": "Du bist gefallen. Wiederbelebung in {s} s …",
+    "goldShort": "Gold",
+    "room": "Spiel",
+    "roomSolo": "Einzelspiel",
+    "roomCopy": "Klicken kopiert den Einladungslink",
+    "musicOn": "Musik an",
+    "musicOff": "Musik aus",
+    "lockOn": "Maus im Spielfenster halten",
+    "lockOff": "Maus freigeben (Esc)",
+    "chatEmpty": "Noch keine Nachrichten.",
+    "chatAll": "Alle",
+    "learn": "Fähigkeit lernen (Shift+{k})",
+    "skillPt": "1 Fähigkeitspunkt frei",
+    "skillPts": "{n} Fähigkeitspunkte frei",
+    "skillHow": "Shift+{k} oder grünes + klicken",
+    "skillAuto": "sonst automatisch in {s} s",
+    "center": "Held",
+    "stop": "Halt",
+    "amove": "Angriff",
+    "hidden": "Verborgen"
+  },
+  "shop": {
+    "title": "Laden",
+    "basics": "Grundlagen",
+    "gear": "Ausrüstung",
+    "hint": "Klick: kaufen · Shift+Klick: 5 Verbrauchsgüter · Rechtsklick im Inventar oder „Verkaufen“: verkaufen.",
+    "tooFar": "Zu weit weg: Der Laden ist an deiner Burg (Schwarzmarkt-Ware nur im Wald).",
+    "atMarket": "Schwarzmarkt: hier gibt es alles, auch die teuren Stücke.",
+    "marketOnly": "nur am Schwarzmarkt im Wald",
+    "sellHint": "Bei offenem Laden: Rechtsklick oder „Verkaufen“ für 50 %",
+    "useHint": "Klick oder Taste {n}: benutzen",
+    "sell": "Verkaufen",
+    "sellWhere": "Verkaufen geht nur am offenen Laden.",
+    "sellPick": "Gegenstand im Inventar wählen: er wird für 50 % verkauft."
+  },
+  "end": {
+    "again": "Zum Hauptmenü",
+    "victory": "Sieg!",
+    "defeat": "Niederlage",
+    "victoryText": "Die Burg der anderen liegt in Trümmern. {side} feiert nach {time} Minuten.",
+    "defeatText": "Eure Burg ist gefallen. Nach {time} Minuten heißt es: Wunden lecken.",
+    "player": "Spieler",
+    "hero": "Held",
+    "record": "Neuer Rekord! Platz {r} in der Bestenliste.",
+    "enter": "Eintragen",
+    "nickHint": "Spitzname, 3–10 Zeichen. Kein echter Name: der Eintrag ist öffentlich auf puddlehold.com.",
+    "nickBad": "Spitzname ungültig oder nicht erlaubt.",
+    "nickExpired": "Zu spät, der Platz ist schon vergeben.",
+    "nickNetwork": "Die Chronik ist gerade nicht erreichbar.",
+    "top": "Bestenliste",
+    "kills": "Kills",
+    "win": "Sieg",
+    "loss": "Niederlage",
+    "recordSaved": "Platz {r} in der Bestenliste, eingetragen als {name}!"
+  },
+  "err": {
+    "noTarget": "Kein Ziel in Reichweite des Mauszeigers.",
+    "tooFar": "Der Laden ist an der Burg.",
+    "gold": "Nicht genug Gold.",
+    "full": "Inventar voll.",
+    "roomFull": "Der Raum ist voll (8 Spieler).",
+    "room": "Ungültiger Raum.",
+    "connect": "Keine Verbindung zum Spiel. Bitte später noch einmal versuchen.",
+    "noServer": "Server nicht erreichbar: nur Einzelspieler möglich.",
+    "disconnected": "Verbindung zum Server verloren.",
+    "crash": "Der Raum wurde wegen eines Fehlers geschlossen.",
+    "hostLeft": "Der Gastgeber hat das Spiel verlassen.",
+    "teamFull": "Auf der anderen Seite ist kein Platz frei.",
+    "heroTaken": "Diesen Helden spielt schon jemand.",
+    "notLearned": "Noch nicht gelernt (Shift+Taste oder +).",
+    "market": "Das gibt es nur am Schwarzmarkt im Wald.",
+    "tpCancel": "Teleport abgebrochen.",
+    "silenced": "Verstummt: gerade keine Fähigkeiten.",
+    "wrongPassword": "Falsches Passwort.",
+    "version": "Andere Version als der Gastgeber. Bitte die Seite neu laden; hilft das nicht, muss der Gastgeber neu laden.",
+    "gameGone": "Dieses Spiel gibt es nicht mehr.",
+    "hostCut": "Die Verbindung zum Raum ist abgerissen; die Mitspieler spielen beim neuen Gastgeber weiter."
+  },
+  "msg": {
+    "start": "Die Schlacht beginnt! Die ersten Soldaten marschieren in 15 s.",
+    "joined": "{name} kämpft für {side}.",
+    "left": "{name} hat das Weite gesucht. Ein Bot übernimmt.",
+    "firstBlood": "Erstes Blut! {name} ({side}) eröffnet die Jagd.",
+    "streak3": "{name} ist auf einem Rachezug! (3)",
+    "streak4": "{name} ist nicht zu bremsen! (4)",
+    "streak5": "{name} wütet! (5)",
+    "streak6": "{name} ist eine Naturgewalt! (6)",
+    "streak7": "{name} ist praktisch unsterblich! (7)",
+    "streak8": "{name} ist JENSEITS VON GUT UND BÖSE! (8+)",
+    "streakEnded": "Die Serie von {name} ist beendet.",
+    "aegis": "{name} ({side}) trägt jetzt den Ablassbrief: eine Sünde wird vergeben.",
+    "aegisUsed": "{name} stirbt, aber der Ablassbrief rettet die Seele. Zurück ins Leben!",
+    "trollGold": "{name} ({side}) erschlägt den Höhlentroll!",
+    "trollAwake": "Der Höhlentroll ist am Flussufer erwacht.",
+    "chickenAwake": "Das Riesen-Kampfhuhn scharrt im Fluss.",
+    "chickenDown": "{side} besiegt das Kampfhuhn: Hühnersegen ×{n}!",
+    "rune": "Eine Pfützenflasche treibt im Fluss.",
+    "rune_haste": "{name} trinkt die Flasche der Eile.",
+    "rune_double": "{name} trinkt die Flasche des Doppelschadens.",
+    "rune_invis": "{name} trinkt die Flasche der Unsichtbarkeit.",
+    "rune_regen": "{name} öffnet die Quellflasche: dort sprudelt kurz eine Heilquelle für das Team.",
+    "towerDown": "Ein Turm von {side} an der {lane|lane} ist gefallen!",
+    "barracksDown": "Die Kaserne von {side} an der {lane|lane} ist zerstört: dort marschieren jetzt Elite-Soldaten!",
+    "blessed": "Lager geräumt: {bless|bless}!",
+    "welcomeSingle": "Willkommen! Du kämpfst mit drei Bots gegen vier Bots.",
+    "welcomeMulti": "Spiel „{room}“ betreten. Enter öffnet den Chat (Shift+Enter: an alle).",
+    "helpHint": "H zeigt die Steuerung. Shift+Q/W/E/R lernt Fähigkeiten, Tab zeigt die Tabelle.",
+    "p2pHost": "Du bist Gastgeber von „{room}“. Lass diesen Tab offen, sonst endet das Spiel für alle.",
+    "soundHint": "M schaltet den Ton an oder aus, N die Musik. Lautstärke im Pausenmenü (Esc).",
+    "soundOn": "Ton an.",
+    "soundOff": "Ton aus (M schaltet ihn wieder an).",
+    "musicOn": "Musik an.",
+    "musicOff": "Musik aus (N schaltet sie wieder an).",
+    "pickTarget": "Ziel wählen: Linksklick wirkt, Rechtsklick oder Esc bricht ab.",
+    "mouseLocked": "Die Maus bleibt jetzt im Spielfenster. Esc oder ⌖ gibt sie wieder frei.",
+    "mouseFree": "Maus freigegeben.",
+    "mouseLockFailed": "Der Browser erlaubt das Sperren der Maus gerade nicht.",
+    "skillPoint": "Stufe {l}! Neuer Fähigkeitspunkt: Shift+Q/W/E/R oder das grüne + an der Fähigkeit.",
+    "hostMigrating": "Der Gastgeber ist weg. Das Spiel wird übernommen …",
+    "hostMigrated": "Weiter geht’s: ein Mitspieler ist jetzt Gastgeber.",
+    "hostMigratedYou": "Weiter geht’s: Du bist jetzt Gastgeber.",
+    "nameRefused": "Dieser Spielname ist nicht erlaubt. Dein Spiel heißt jetzt „{room}“.",
+    "nameChanged": "Das Spiel heißt jetzt „{name}“.",
+    "roomCopied": "Einladungslink für „{room}“ kopiert.",
+    "lateHero": "Dein Wunschheld ist schon vergeben. Du übernimmst {name} von einem Bot.",
+    "wish0": "{name} wünscht sich Feuer vom Himmel!",
+    "wish1": "{name} wünscht allen gute Besserung!",
+    "wish2": "{name} wünscht sich, unverwundbar zu sein, und zieht alle Blicke auf sich!",
+    "pickTargetTouch": "Ziel antippen. Noch einmal auf die Fähigkeit tippen bricht ab.",
+    "amove": "Angriffsbewegung: Linksklick auf das Ziel, Esc bricht ab.",
+    "amoveTouch": "Angriffsbewegung: Ziel auf der Karte antippen."
+  },
+  "help": {
+    "title": "Steuerung",
+    "move": {
+      "k": "Links-/Rechtsklick",
+      "d": "Bewegen oder Gegner angreifen"
+    },
+    "attack": {
+      "k": "Klick auf Gegner",
+      "d": "Angreifen; den letzten Schlag setzen bringt Gold"
+    },
+    "deny": {
+      "k": "Klick auf eigenen Soldaten",
+      "d": "Unter 50 % Leben: selbst erledigen (Wegschnappen), der Gegner bekommt nichts"
+    },
+    "amove": {
+      "k": "A, dann Klick",
+      "d": "Angriffsbewegung: unterwegs alles angreifen"
+    },
+    "q": {
+      "k": "Q / W / E / R",
+      "d": "Fähigkeiten. Flächenzauber: halten zum Zielen, loslassen zum Wirken"
+    },
+    "cast": {
+      "k": "Klick auf Fähigkeit",
+      "d": "Fähigkeit wählen, dann Linksklick auf die Karte"
+    },
+    "learn": {
+      "k": "Shift+Q / Shift+W / Shift+E / Shift+R",
+      "d": "Fähigkeit lernen oder verbessern (ein Punkt pro Stufe, Ultimate ab Stufe 6/11/16)"
+    },
+    "items": {
+      "k": "1 – 6",
+      "d": "Gegenstand benutzen (Trank, Vogelscheuche, Schriftrolle)"
+    },
+    "stop": {
+      "k": "S / X",
+      "d": "Anhalten / Position halten"
+    },
+    "shop": {
+      "k": "B",
+      "d": "Laden (an der eigenen Burg; Schwarzmarkt im Wald)"
+    },
+    "buy": {
+      "k": "Shift+Klick",
+      "d": "5 Verbrauchsgüter kaufen"
+    },
+    "tp": {
+      "k": "Schriftrolle",
+      "d": "Heimreise zum Brunnen (3 s, Bewegen bricht ab)"
+    },
+    "ward": {
+      "k": "Vogelscheuche",
+      "d": "Sicht im Nebel des Krieges"
+    },
+    "camera": {
+      "k": "Pfeile / Bildrand / Leertaste",
+      "d": "Kamera schwenken / Held zentrieren"
+    },
+    "zoom": {
+      "k": "Mausrad / + und −",
+      "d": "Zoom"
+    },
+    "score": {
+      "k": "Tab",
+      "d": "Tabelle (halten)"
+    },
+    "chat": {
+      "k": "Enter",
+      "d": "Chat ans Team (Mehrspieler)"
+    },
+    "sound": {
+      "k": "M / N",
+      "d": "Ton an/aus · Musik an/aus"
+    },
+    "help": {
+      "k": "H",
+      "d": "Diese Hilfe"
+    },
+    "pause": {
+      "k": "Esc",
+      "d": "Menü / Pause (Einzelspieler)"
+    },
+    "goal": "Ziel: Burg der Gegenseite zerstören. Türme fallen in Reihenfolge (außen, innen, Kaserne, Burgwache). Letzte Schläge bringen Gold; im Wald warten Lager, Schwarzmarkt, Höhlentroll (Ablassbrief) und Kampfhuhn.",
+    "sec": {
+      "hero": "Held",
+      "shop": "Laden und Gegenstände",
+      "misc": "Kamera und Sonstiges",
+      "touch": "Am Handy"
+    },
+    "touch": {
+      "tap": {
+        "k": "Tippen",
+        "d": "Bewegen, Gegner angreifen, eigenen Soldaten unter 50 % wegschnappen"
+      },
+      "drag": {
+        "k": "Ziehen",
+        "d": "Karte verschieben"
+      },
+      "pinch": {
+        "k": "Zwei Finger",
+        "d": "Zoomen"
+      },
+      "abil": {
+        "k": "Fähigkeit antippen",
+        "d": "Selbstzauber wirkt sofort, sonst danach das Ziel antippen; noch einmal tippen bricht ab"
+      },
+      "info": {
+        "k": "Erster Tipp",
+        "d": "Im Laden und bei Ausrüstung zeigt der erste Tipp die Beschreibung, der zweite kauft"
+      },
+      "buttons": {
+        "k": "Held · Halt · Angriff",
+        "d": "Kamera zum Helden (auch Tipp aufs Porträt), stehen bleiben, Angriffsbewegung"
+      },
+      "sell": {
+        "k": "Laden: Verkaufen",
+        "d": "Danach den Gegenstand im Inventar antippen"
+      }
+    }
+  },
+  "lane": {
+    "top": "oberen Straße",
+    "mid": "Mitte",
+    "bot": "unteren Straße",
+    "base": "Burg"
+  },
+  "map": {
+    "market": "Schwarzmarkt"
+  },
+  "rune": {
+    "haste": "Eile",
+    "double": "Doppelschaden",
+    "invis": "Unsichtbar",
+    "regen": "Quelle"
+  },
+  "creep": {
+    "peasant": "Wütender Bauer",
+    "monk": "Betrunkener Mönch",
+    "catapult": "Schweres Katapult",
+    "landsknecht": "Ungewaschener Landsknecht",
+    "poacher": "Wilddieb",
+    "oxram": "Ochsen-Rammbock",
+    "wolf": "Räudiger Wolf",
+    "rat": "Pest-Ratte",
+    "goose": "Wütende Gans",
+    "pig": "Preisgekröntes Schwein",
+    "raubritter": "Raubritter",
+    "cavetroll": "Höhlentroll",
+    "battleChicken": "Riesen-Kampfhuhn",
+    "tower": "Turm",
+    "barracks": "Kaserne",
+    "burg": "Burg",
+    "ward": "Vogelscheuche",
+    "palaceGuard": "Eitle Palastwache",
+    "bazaarArcher": "Basar-Bogenschütze",
+    "camelRam": "Kamel-Rammbock"
+  },
+  "item": {
+    "potHealth": "Heiltrank",
+    "potMana": "Manatrank",
+    "scarecrow": "Vogelscheuche",
+    "tpScroll": "Heimreise-Schriftrolle",
+    "boots": "Bauernstiefel",
+    "mail": "Kettenhemd aus zweiter Hand",
+    "dagger": "Blutzehnt-Dolch",
+    "cowl": "Mönchskutte",
+    "gauntlets": "Schmiedehandschuhe",
+    "slippers": "Tanzschuhe",
+    "amulet": "Weihwasser-Amulett",
+    "chainSword": "Kettenblitz-Schwert",
+    "guardShield": "Stadtwachen-Schild",
+    "pilgrimStaff": "Pilgerstab",
+    "spyglass": "Fernrohr des Hofastronomen",
+    "greatsword": "Zweihänder des Zweifels",
+    "tyrantCrown": "Krone des Tyrannen",
+    "ablass": "Ablassbrief"
+  },
+  "itemd": {
+    "scarecrow": "Aufstellen (am Mauszeiger, bis 6 Felder): sieht 6 Minuten lang alles in der Nähe, auch Unsichtbare",
+    "tpScroll": "3 s Kanalisieren, dann zurück zum Brunnen",
+    "ablass": "Beim nächsten Tod sofort wiederbelebt (verbraucht)"
+  },
+  "hero": {
+    "karl": {
+      "name": "Kaiser Karl der Kahle",
+      "role": "Stärke · Tank"
+    },
+    "hildegard": {
+      "name": "Hildegard von Bingen",
+      "role": "Intelligenz · Heilerin"
+    },
+    "robin": {
+      "name": "Robin von Loxley",
+      "role": "Geschick · Fernkampf"
+    },
+    "jeanne": {
+      "name": "Jeanne d'Arc",
+      "role": "Stärke · Kämpferin"
+    },
+    "nostradamus": {
+      "name": "Nostradamus",
+      "role": "Intelligenz · Magier"
+    },
+    "lancelot": {
+      "name": "Sir Lancelot der Rostige",
+      "role": "Stärke · Tank"
+    },
+    "glyphosat": {
+      "name": "Alchemist Paracelsus",
+      "role": "Intelligenz · Gift"
+    },
+    "papst": {
+      "name": "Papst Johannes der Gierige",
+      "role": "Intelligenz · Gold-Support"
+    },
+    "barde": {
+      "name": "Barde Falschgesang",
+      "role": "Geschick · Kontrolle"
+    },
+    "kuschelbaer": {
+      "name": "Folterknecht Kuschelbaer",
+      "role": "Stärke · Störer"
+    },
+    "rostam": {
+      "name": "Rostam der Zu-Starke",
+      "role": "Stärke · Tank"
+    },
+    "kaveh": {
+      "name": "Kaveh der Schmied",
+      "role": "Stärke · Anführer"
+    },
+    "sindbad": {
+      "name": "Sindbad der Seefahrer",
+      "role": "Stärke · Kämpfer"
+    },
+    "alibaba": {
+      "name": "Ali Baba",
+      "role": "Geschick · Meuchler"
+    },
+    "antara": {
+      "name": "Antara der Reimschütze",
+      "role": "Geschick · Fernkampf"
+    },
+    "ibnsina": {
+      "name": "Ibn Sina der Leibarzt",
+      "role": "Intelligenz · Heiler"
+    },
+    "dschinn": {
+      "name": "Schwafelbart der Dschinn",
+      "role": "Intelligenz · Magier"
+    },
+    "dschasari": {
+      "name": "Al-Dschasari der Tüftler",
+      "role": "Intelligenz · Tüftler"
+    },
+    "harun": {
+      "name": "Kalif Harun der Unerkannte",
+      "role": "Intelligenz · Gold-Support"
+    },
+    "scheherazade": {
+      "name": "Scheherazade",
+      "role": "Intelligenz · Störerin"
+    }
+  },
+  "ability": {
+    "roar": {
+      "name": "Kaiserliche Provokation",
+      "desc": "Alle Gegner in der Nähe müssen Karl 4 s lang angreifen; er erhält dabei Bonus-Rüstung."
+    },
+    "herbHeal": {
+      "name": "Dinkelsegen",
+      "desc": "Heilt alle Verbündeten in der Nähe (skaliert mit INT) und flickt etwas Burgmauer."
+    },
+    "arrowRain": {
+      "name": "Pfeilregen der Gerechtigkeit (Ultimate)",
+      "desc": "Vier Pfeilsalven in 3 s auf ein weites Gebiet (skaliert mit GES)."
+    },
+    "taxShot": {
+      "name": "Steuerflucht-Schuss",
+      "desc": "Starker Schuss mit Steuerbescheid. Stirbt das Ziel, gibt es vierfache Beute plus Bonus."
+    },
+    "holyAura": {
+      "name": "Heilige Aura",
+      "desc": "Passiv: Verbündete in der Nähe erhalten Rüstung und Regeneration."
+    },
+    "divineShield": {
+      "name": "Eiserner Glaube",
+      "desc": "4 s lang unverwundbar."
+    },
+    "doomMeteor": {
+      "name": "Vorhergesagter Einschlag",
+      "desc": "Nach 1 s schlägt ein Meteor ein: hoher Flächenschaden und kurze Betäubung."
+    },
+    "baldGleam": {
+      "name": "Glatzenspiegel",
+      "desc": "Die Sonne blitzt von der kaiserlichen Glatze: Gegner im Umkreis nehmen Schaden und sind kurz geblendet (betäubt)."
+    },
+    "nettleField": {
+      "name": "Bitterwurz",
+      "desc": "Bittere Wurzeln brechen 5 s lang aus dem Boden: Schaden über Zeit, Gegner darin sind verlangsamt."
+    },
+    "revelation": {
+      "name": "Vision der Harmonie (Ultimate)",
+      "desc": "Alle verbündeten Helden auf der Karte erhalten 30 % ihres Lebens und 50 % Mana zurück und werden von Betäubung befreit."
+    },
+    "bannerCharge": {
+      "name": "Banner des Mutes",
+      "desc": "Jeanne stürmt mit dem Banner zum Ziel, betäubt es und trifft alle drumherum. Verbündete in der Nähe laufen und schlagen 4 s schneller."
+    },
+    "blazingFaith": {
+      "name": "Säuberung von Orléans (Ultimate)",
+      "desc": "Heiliges Feuer trifft und betäubt alle Gegner um Jeanne. Verbündete Helden in der Nähe werden um 30 % geheilt und greifen 8 s schneller an. 8 s lang brennt jede Sekunde Feuer um Jeanne, wohin sie auch geht."
+    },
+    "plagueProphecy": {
+      "name": "Fluch des Unglücks",
+      "desc": "Verflucht ein Gebiet 5 s lang: der Schaden wird jede Sekunde stärker, und Verfluchte verfehlen oft."
+    },
+    "endOfDays": {
+      "name": "Apokalypse 1599 (Ultimate)",
+      "desc": "Nach 2 s Vorwarnung schlägt ein Weltuntergang in riesigem Umkreis ein und betäubt alle Überlebenden."
+    },
+    "civilService": {
+      "name": "Schwerer Amtsschimmel",
+      "desc": "Ein Aktenberg landet: Gegner im Feld waten 4 s lang durch Papierkram (stark verlangsamt), dann knallt der Stempel: Schaden und Betäubung."
+    },
+    "lastShirt": {
+      "name": "Das letzte Hemd (Ultimate)",
+      "desc": "Karl gibt alles: heilt sich um 30 %, kann 6 s lang nicht sterben, greift schneller an und zwingt alle Gegner im weiten Umkreis, ihn anzugreifen."
+    },
+    "chamomileAura": {
+      "name": "Kamillenaura",
+      "desc": "Ein Kamillenfeld für 6 s: Verbündete darin regenerieren Leben und Mana, Betäubungen fallen ab."
+    },
+    "bushCamo": {
+      "name": "Busch-Tarnung",
+      "desc": "Robin wird 4 s lang zum Busch: Gegner verlieren ihn aus den Augen, er läuft schneller, und der erste Schuss danach trifft doppelt."
+    },
+    "smugMockery": {
+      "name": "Selbstgefälliger Spott",
+      "desc": "Robin verspottet alle im Zielgebiet: 6 s lang nehmen sie 25 % mehr Schaden und teilen 25 % weniger aus."
+    },
+    "holyFlame": {
+      "name": "Heilige Flamme",
+      "desc": "Ein Flammenstoß in Blickrichtung. Der Boden brennt danach 3 s weiter."
+    },
+    "astroShield": {
+      "name": "Astrologischer Schild",
+      "desc": "Alle Verbündeten in der Nähe erhalten 6 s lang einen Schild, der Schaden schluckt (skaliert mit INT)."
+    },
+    "creakClatter": {
+      "name": "Quietschen und Scheppern",
+      "desc": "Die Rüstung quietscht unerträglich: Schaden im Umkreis, Gegner sind 3 s verlangsamt."
+    },
+    "rustKick": {
+      "name": "Rosttritt",
+      "desc": "Ein Tritt, der Rost abblättern lässt: Schaden, Rückstoß und 6 s weniger Rüstung beim Ziel."
+    },
+    "rustGrease": {
+      "name": "Rostlöser-Fett",
+      "desc": "Frisch geölt: 6 s lang viel schneller, 30 % weniger Schaden, Verlangsamungen fallen ab."
+    },
+    "loadingStop": {
+      "name": "Totaler Ladestopp (Ultimate)",
+      "desc": "Die Rüstung klemmt: 6 s lang steht Lancelot fest, nimmt kaum Schaden, zwingt alle Gegner im Umkreis ihn anzugreifen und stößt jede Sekunde Rostwolken aus."
+    },
+    "weedKiller": {
+      "name": "Unkrautvernichter",
+      "desc": "Eine Giftphiole: das Ziel und Gegner daneben werden 5 s vergiftet."
+    },
+    "fertilizerBlast": {
+      "name": "Düngerexplosion",
+      "desc": "Nach 1 s explodiert ein Düngersack: hoher Flächenschaden und Rückstoß."
+    },
+    "corrosiveFog": {
+      "name": "Ätzender Nebel",
+      "desc": "Ein Giftnebel für 6 s: Schaden über Zeit, Gegner darin verlieren Rüstung."
+    },
+    "clearCutting": {
+      "name": "Kahlschlag 2.0 (Ultimate)",
+      "desc": "Ein riesiges Giftfeld für 8 s mit steigendem Schaden. Normale Gegner unter 15 % Leben sterben sofort."
+    },
+    "bagThrow": {
+      "name": "Klingelbeutel-Wurf",
+      "desc": "Der Klingelbeutel springt zu bis zu 3 Gegnern, macht Schaden und kassiert bei jedem Treffer Gold."
+    },
+    "indulgenceShield": {
+      "name": "Ablass-Schild",
+      "desc": "Kostet 15 Gold: alle Verbündeten in der Nähe erhalten 6 s lang einen dicken Schild."
+    },
+    "greedAura": {
+      "name": "Aura der Gier",
+      "desc": "10 s lang erhalten Helden in der Nähe des Papstes 30 % mehr Gold pro Kill und greifen schneller an."
+    },
+    "greatAbsolution": {
+      "name": "Die große Absolution (Ultimate)",
+      "desc": "Normale Gegner unter 40 % Leben im großen Umkreis werden erlöst (sterben, Beute an den Papst), alle anderen nehmen Schaden. Verbündete werden um 25 % geheilt."
+    },
+    "offKey": {
+      "name": "Schiefes c-Moll",
+      "desc": "Eine schiefe Schallwelle im Kegel: Schaden, getroffene Gegner können 2,5 s nicht angreifen."
+    },
+    "snappedString": {
+      "name": "Gerissene Saite",
+      "desc": "Die Saite peitscht das Ziel und springt zu bis zu 3 weiteren Gegnern, jeder wird kurz betäubt."
+    },
+    "escapeBallad": {
+      "name": "Fluchtballade",
+      "desc": "Barde und Verbündete in der Nähe sind 4 s viel schneller; Gegner verlieren den Barden aus den Augen."
+    },
+    "concert": {
+      "name": "Unerträgliches Konzert (Ultimate)",
+      "desc": "6 s Konzert am Standort: Gegner im Umkreis sind verlangsamt, nehmen jede Sekunde Schaden und fliehen alle 2 s in Panik."
+    },
+    "teddySlap": {
+      "name": "Teddy-Klaps",
+      "desc": "Ein harter Klaps: Schaden, kurze Betäubung, das Ziel macht 4 s lang 30 % weniger Schaden."
+    },
+    "bearHug": {
+      "name": "Bärenumarmung",
+      "desc": "Zieht das Ziel heran und hält es 2,5 s fest (Bosse 1 s), mit Schaden jede halbe Sekunde."
+    },
+    "fluffyArmor": {
+      "name": "Flauschrüstung",
+      "desc": "6 s lang ein Schild in Höhe von 25 % des Lebens; wer Kuschelbaer schlägt, wird verlangsamt."
+    },
+    "deadlyLove": {
+      "name": "Tödliche Liebe (Ultimate)",
+      "desc": "Markiert das Ziel 6 s: es nimmt 50 % mehr Schaden von allen. Am Ende platzt die Liebe für ein Viertel des erlittenen Schadens; Kuschelbaer heilt sich davon."
+    },
+    "maceSmash": {
+      "name": "Keulenhieb",
+      "desc": "Ein Schlag mit der Stierkopfkeule nach vorn: Schaden und Verlangsamung im Fächer."
+    },
+    "rakhshKick": {
+      "name": "Rachsch, hilf!",
+      "desc": "Sein Pferd tritt aus: Gegner im Umkreis nehmen Schaden und fliegen zurück."
+    },
+    "leopardHide": {
+      "name": "Leopardenfell",
+      "desc": "Das Fell hält was aus: viel Rüstung für 6 s."
+    },
+    "tooHardStomp": {
+      "name": "Zu fest aufgetreten",
+      "desc": "Er stampft: alle Gegner im großen Umkreis nehmen Schaden und sind 2,5 s betäubt. Rostam steckt danach 1 s im Boden."
+    },
+    "hammerThrow": {
+      "name": "Hammerwurf",
+      "desc": "Wirft den Schmiedehammer: Schaden und kurz betäubt."
+    },
+    "apronBanner": {
+      "name": "Schurzenbanner",
+      "desc": "Die Lederschürze als Fahne: Verbündete in der Nähe bekommen 6 s lang Rüstung."
+    },
+    "anvilDrop": {
+      "name": "Amboss",
+      "desc": "Ein Amboss fällt nach 1 s vom Himmel: großer Schaden und betäubt."
+    },
+    "uprising": {
+      "name": "Volksaufstand",
+      "desc": "Fünf wütende Bauern kämpfen 12 s lang mit, Verbündete in der Nähe werden schneller."
+    },
+    "anchorHook": {
+      "name": "Ankerwurf",
+      "desc": "Der Anker zieht einen Gegner heran, Schaden und kurz betäubt."
+    },
+    "seaLegs": {
+      "name": "Seebeine",
+      "desc": "Er schwankt so sehr, dass vieles danebengeht: 45 % weniger Schaden und schneller für 4 s."
+    },
+    "shipwreck": {
+      "name": "Schiffbruch",
+      "desc": "Eine Welle rollt über die Stelle: Schaden, Rückstoß und Verlangsamung."
+    },
+    "rocAttack": {
+      "name": "Vogel Roch",
+      "desc": "Der Riesenvogel lässt drei Felsbrocken auf eine Zone fallen; der erste betäubt."
+    },
+    "pickpocket": {
+      "name": "Griff in die Tasche",
+      "desc": "Ein Schlag, der Gold mitgehen lässt; von Helden echtes Gold."
+    },
+    "oilJar": {
+      "name": "Ölkrug",
+      "desc": "Versteckt sich 4 s unsichtbar im Krug, heilt etwas; der erste Schlag danach sitzt."
+    },
+    "openSesame": {
+      "name": "Sesam, öffne dich",
+      "desc": "Springt durch die Felswand an den Zielpunkt und trifft alle dort."
+    },
+    "fortyThieves": {
+      "name": "Die 40 Räuber",
+      "desc": "Sechs Räuber (fast vierzig) kämpfen 10 s lang mit, Gegner im Umkreis werden langsamer."
+    },
+    "mockingVerse": {
+      "name": "Spottvers",
+      "desc": "Ein Pfeil mit Gedicht: Schaden, ein getroffener Held ist 2 s stumm."
+    },
+    "selfPraise": {
+      "name": "Loblied auf mich",
+      "desc": "Er besingt sich selbst: schneller und schnellere Angriffe für 6 s."
+    },
+    "camelLeap": {
+      "name": "Kamelsprung",
+      "desc": "Springt vom Ziel weg und schießt auf den nächsten Gegner dort."
+    },
+    "victoryOde": {
+      "name": "Ode an den Sieg",
+      "desc": "Ein Pfeil über die ganze Karte: trifft den ersten gegnerischen Helden auf der Linie und betäubt ihn."
+    },
+    "honeyDraught": {
+      "name": "Honigtrank",
+      "desc": "Heilt den schwächsten verbündeten Helden in der Nähe."
+    },
+    "bloodletting": {
+      "name": "Aderlass",
+      "desc": "Schaden am Ziel, Ibn Sina heilt sich mit einem Teil davon."
+    },
+    "canonThrow": {
+      "name": "Kanon der Medizin",
+      "desc": "Wirft das dicke Buch: Schaden und betäubt."
+    },
+    "grandRounds": {
+      "name": "Große Visite",
+      "desc": "5 s lang heilt er alle Verbündeten im großen Umkreis und weckt Betäubte auf."
+    },
+    "literalWish": {
+      "name": "Falsch verstanden",
+      "desc": "Der Wunsch wird wörtlich erfüllt: das Ziel steht als Ziege 1,8 s still und nimmt mehr Schaden."
+    },
+    "smokeCloud": {
+      "name": "Rauchwolke",
+      "desc": "Gegner in der Wolke treffen schlecht und nehmen Schaden."
+    },
+    "backToLamp": {
+      "name": "Zurück in die Lampe",
+      "desc": "Lässt die Lampe stehen, rast los und wird nach 4 s zurückgesaugt, etwas geheilt."
+    },
+    "threeWishes": {
+      "name": "Drei Wünsche",
+      "desc": "Jeder Wunsch trifft die Gegner ringsum; dazu zufällig einer von drei: Feuerregen, Heilung für alle in der Nähe oder ein riesiger, zäher Dschinn."
+    },
+    "waterPump": {
+      "name": "Wasserpumpe",
+      "desc": "Ein Wasserstrahl: Schaden und Rückstoß in einer schmalen Linie."
+    },
+    "automaton": {
+      "name": "Mechanischer Diener",
+      "desc": "Ein Automat bewacht 40 s lang eine Stelle und deckt sie auf."
+    },
+    "gearTrap": {
+      "name": "Zahnradfalle",
+      "desc": "Die Falle schnappt beim ersten Gegner zu: Schaden und 2 s festgehalten."
+    },
+    "elephantClock": {
+      "name": "Elefantenuhr",
+      "desc": "Die Riesenuhr tickt 2 s (Gegner verlangsamt), dann schlägt sie: großer Schaden und betäubt."
+    },
+    "goldPurse": {
+      "name": "Goldbeutel",
+      "desc": "Wirft einen schweren Geldbeutel: Schaden und verlangsamt."
+    },
+    "disguise": {
+      "name": "Verkleidung",
+      "desc": "5 s unsichtbar und schneller, bis ihn jemand erkennt."
+    },
+    "caliphGrace": {
+      "name": "Gnade des Kalifen",
+      "desc": "Verbündete in der Nähe werden schneller und bekommen je 20 Gold."
+    },
+    "treasury": {
+      "name": "Schatzkammer",
+      "desc": "Das ganze Team bekommt Gold und 8 s lang schnellere Angriffe."
+    },
+    "thrillingTale": {
+      "name": "Spannende Geschichte",
+      "desc": "Gegner im Umkreis nehmen leichten Schaden, bleiben stehen und hören zu; ein Treffer weckt sie."
+    },
+    "flyingCarpet": {
+      "name": "Fliegender Teppich",
+      "desc": "Fliegt ein Stück zum Zielpunkt."
+    },
+    "cliffhanger": {
+      "name": "Cliffhanger",
+      "desc": "Das Ziel ist 3 s verlangsamt, am Ende der Geschichte trifft es hart."
+    },
+    "thousandNights": {
+      "name": "Tausendundeine Nacht",
+      "desc": "Alle Gegner im großen Umkreis nehmen Schaden und schlafen 3,5 s ein; ein Treffer weckt sie."
+    }
+  },
+  "attr": {
+    "str": "STR",
+    "agi": "GES",
+    "int": "INT",
+    "strLong": "Stärke",
+    "agiLong": "Geschick",
+    "intLong": "Intelligenz"
+  },
+  "ab": {
+    "passive": "Passiv",
+    "mana": "Mana",
+    "cd": "Abklingzeit",
+    "ult": "Ultimate",
+    "rank": "Rang {r}/{m}"
+  },
+  "stat": {
+    "str": "+{v} Stärke",
+    "agi": "+{v} Geschick",
+    "int": "+{v} Intelligenz",
+    "dmg": "+{v} Schaden",
+    "armor": "+{v} Rüstung",
+    "hp": "+{v} Leben",
+    "hpRegen": "+{v} Leben/s",
+    "mpRegen": "+{v} Mana/s",
+    "speed": "+{v} Tempo",
+    "atkSpeed": "+{v} Angriffstempo",
+    "lifesteal": "{v} Lebensraub",
+    "chain": "{c} % Chance: Kettenblitz {d} Schaden, {j} Sprünge",
+    "spellAmp": "+{v} Fähigkeitenschaden",
+    "cdr": "-{v} Abklingzeit",
+    "heal": "Heilt {v} Leben",
+    "mana": "Füllt {v} Mana",
+    "stack": "stapelbar bis {v}",
+    "range": "+{v} Angriffsreichweite"
+  },
+  "diff": {
+    "easy": "Leicht",
+    "normal": "Normal",
+    "hard": "Schwer"
+  },
+  "fx": {
+    "level": "Stufe auf!"
+  },
+  "bless": {
+    "pack": {
+      "name": "Rudelsegen",
+      "d": "+{v} % Lauftempo"
+    },
+    "hunt": {
+      "name": "Wilderersegen",
+      "d": "+{v} % Angriffstempo"
+    },
+    "cave": {
+      "name": "Höhlensegen",
+      "d": "+{v} % Schaden"
+    }
+  },
+  "migrate": {
+    "title": "Der Gastgeber hat das Spiel verlassen",
+    "text": "Das Spiel wird an den nächsten Gastgeber übergeben. Bitte warten …"
+  },
+  "gm": {
+    "title": "Schlammschlacht",
+    "sub": "{hero}, Stufe {lvl} · {team}",
+    "time": "Zeit",
+    "score": "Stand",
+    "soloLeave": "Partie beenden",
+    "soloHint": "Die Partie endet hier, der Stand dieser Runde geht verloren.",
+    "groupLeave": "Partie beenden",
+    "groupHint": "Ein Bot übernimmt deinen Helden, die anderen spielen weiter.",
+    "touch": {
+      "tap": {
+        "k": "Tippen",
+        "d": "Bewegen, Gegner angreifen"
+      }
+    },
+    "keys": {
+      "click": {
+        "k": "Klick",
+        "d": "Bewegen, Gegner angreifen"
+      },
+      "amove": {
+        "k": "A, dann Klick",
+        "d": "Angriffsbewegung"
+      },
+      "abil": {
+        "k": "Q W E R",
+        "d": "Fähigkeiten (Shift: lernen)"
+      },
+      "item": {
+        "k": "1 – 6",
+        "d": "Gegenstand benutzen"
+      },
+      "stop": {
+        "k": "S / X",
+        "d": "Anhalten / Position halten"
+      },
+      "shop": {
+        "k": "B",
+        "d": "Laden"
+      },
+      "cam": {
+        "k": "Pfeile / Leertaste",
+        "d": "Kamera / Held zentrieren"
+      },
+      "score": {
+        "k": "Tab",
+        "d": "Tabelle (halten)"
+      },
+      "chat": {
+        "k": "Enter",
+        "d": "Chat ans Team"
+      },
+      "help": {
+        "k": "H",
+        "d": "Hilfe"
+      },
+      "snd": {
+        "k": "M / N",
+        "d": "Ton / Musik"
+      },
+      "esc": {
+        "k": "Esc",
+        "d": "Menü, Pause allein"
+      }
+    }
+  }
+}

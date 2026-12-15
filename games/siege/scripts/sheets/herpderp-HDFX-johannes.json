@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-johannes.",
+ "all": true,
+ "drop": [
+  "fx_bagThrow",
+  "fx_greatAbsolution",
+  "fx_greedAura",
+  "fx_indulgenceShield"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.env
+# sprite atlases are build output (npm run atlas / Pages workflow)
+client/assets/*/atlas.json
+client/assets/*/atlas-*.png
+client/assets/*/atlas-*.webp
+# zoom-step variants are build output too (npm run sprites:lod / Pages workflow)
+client/assets/*/*@*.png
+client/assets/*/manifest.lod.json
+__pycache__/
+# HerpDerp v6 source sheets (~190 MB, from feudal-siege/sprites/sheets/herpderp/roh3)
+art/sheets/roh3/

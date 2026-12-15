@@ -1,0 +1,173 @@
+{
+ "_comment": "Buildings and HUD sheet. Boxes measured at 1/1.72 of the sheet size.",
+ "coord_scale": 1.72,
+ "default_size": 0.4,
+ "boxes": {
+  "keep": [
+   50,
+   5,
+   660,
+   650
+  ],
+  "house_a": [
+   690,
+   40,
+   1090,
+   340
+  ],
+  "house_b": [
+   1115,
+   25,
+   1565,
+   335
+  ],
+  "house_c": [
+   690,
+   345,
+   1090,
+   655
+  ],
+  "barracks": [
+   1115,
+   340,
+   1565,
+   655
+  ]
+ },
+ "size": {
+  "keep": 1.0
+ },
+ "min_component": {
+  "keep": 0.002,
+  "house_a": 0.01,
+  "house_b": 0.01,
+  "house_c": 0.01,
+  "barracks": 0.01
+ },
+ "anchor_abs": {
+  "house_a": [
+   880,
+   290
+  ],
+  "house_b": [
+   1330,
+   275
+  ],
+  "house_c": [
+   880,
+   590
+  ],
+  "barracks": [
+   1335,
+   590
+  ]
+ },
+ "meta": {
+  "keep": {
+   "ss": 1.4
+  },
+  "house_a": {
+   "ss": 2
+  },
+  "house_b": {
+   "ss": 2
+  },
+  "house_c": {
+   "ss": 2
+  },
+  "barracks": {
+   "ss": 2
+  },
+  "hud_frame": {
+   "tight": true,
+   "slice": 70,
+   "ss": 3
+  },
+  "portrait_frame": {
+   "tight": true,
+   "slice": 80,
+   "ss": 4
+  },
+  "bar_hp_frame": {
+   "tight": true,
+   "slice": "22 72",
+   "ss": 5.7
+  },
+  "bar_mp_frame": {
+   "tight": true,
+   "slice": "22 72",
+   "ss": 5.7
+  },
+  "slot_frame": {
+   "tight": true,
+   "slice": 24,
+   "ss": 2.1
+  },
+  "button_frame": {
+   "tight": true,
+   "slice": 24,
+   "ss": 2.6
+  },
+  "minimap_frame": {
+   "tight": true,
+   "slice": 52,
+   "ss": 2.2
+  }
+ },
+ "rects": {
+  "hud_frame": [
+   45,
+   685,
+   420,
+   870
+  ],
+  "portrait_frame": [
+   435,
+   685,
+   615,
+   870
+  ],
+  "bar_hp_frame": [
+   630,
+   705,
+   915,
+   785
+  ],
+  "bar_mp_frame": [
+   630,
+   785,
+   915,
+   855
+  ],
+  "slot_frame": [
+   1125,
+   700,
+   1205,
+   780
+  ],
+  "button_frame": [
+   1125,
+   785,
+   1290,
+   865
+  ],
+  "minimap_frame": [
+   1295,
+   680,
+   1570,
+   875
+  ]
+ },
+ "reuse": {
+  "topbar_frame": {
+   "of": "hud_frame",
+   "ss": 6
+  }
+ },
+ "anchor": {
+  "keep": [
+   0.5,
+   0.71
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 5 (re-keyed, replaces earlier rounds): 44-set-goose.",
+ "all": true,
+ "drop": [
+  "goose"
+ ]
+}

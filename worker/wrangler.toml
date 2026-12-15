@@ -1,0 +1,45 @@
+# Deployed by .github/workflows/chronik.yml; the workflow fills in database_id.
+name = "puddlehold-chronik"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "puddlehold-chronik"
+database_id = "__D1_ID__"
+
+# Per-IP limit shared by the isolates of a Cloudflare location: 10 reports per minute.
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Room list heartbeats (every ~20 s per hosting tab) get their own, wider limit.
+[[unsafe.bindings]]
+name = "ROOM_LIMITER"
+type = "ratelimit"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+# Lobby chat lines per IP (unified lobby): 12 per minute.
+[[unsafe.bindings]]
+name = "CHAT_LIMITER"
+type = "ratelimit"
+namespace_id = "1004"
+simple = { limit = 12, period = 60 }
+
+# Raid accounts and cloud saves (sign-in, list, load, save) per IP.
+[[unsafe.bindings]]
+name = "ACCT_LIMITER"
+type = "ratelimit"
+namespace_id = "1003"
+simple = { limit = 30, period = 60 }
+
+# Hourly clean-up, so expired chat lines, rooms and tickets are deleted, not just hidden.
+[triggers]
+crons = ["17 * * * *"]
+
+[observability]
+enabled = false

@@ -1,0 +1,100 @@
+Raid heroes, EMPTY FIST, 4 directional views - ChatGPT image generation, 2026-11-02
+===================================================================================
+
+Output: <hero>_<view>.png = untouched ChatGPT download (1536x1024 RGBA PNG, transparent, not scaled).
+Views: s = front (facing viewer), se = front 3/4 facing down-right, ne = back 3/4 facing up-right, n = back.
+       The game mirrors se/ne for sw/nw. Side view = ../heroes-empty/<hero>.png.
+raw/<hero>_<view>_<try>.png = every attempt.
+Grid in every final: 3 rows, 8/2/4 frames (walk / hit / idle).
+
+One new ChatGPT chat per sheet (corrections as a follow-up in the same chat). Attachments:
+  1. sprites/sheets/herpderp/roh3/hd5-<hero>-dir-a.png (s, se) or -dir-b.png (ne, n)
+     NOTE: the brief named hd5-<hero>.png, but that file is the SIDE sheet; the directional
+     HerpDerp views are in -dir-a (rows 1-2 front, rows 3-4 front 3/4 down-right) and
+     -dir-b (rows 1-2 back 3/4 up-right, rows 3-4 back). Jeanne uses the newer fixed
+     -dir-a2 / -dir-b2 (2026-10-24).
+  2. art/chatgpt-raid/heroes-empty/<hero>.png (empty-fist side sheet)
+
+Fist side: the fist is the hero's OWN RIGHT hand, as in the HerpDerp dir sheets and the side
+sheet (near arm when facing right). So it is on the LEFT of the image in s/se and on the RIGHT
+of the image in ne/n. (The brief said "right-hand side as seen from the viewer"; I read that as
+the hero's right hand, because Lancelot's shield is on his left arm and the reference sheets
+carry the weapon in the right hand.)
+
+Prompt (one paragraph; ${...} filled per hero/view)
+---------------------------------------------------
+Create an image. The first attached image is the raw pixel-art sprite sheet of the hero ${name} (${desc}) seen from different directions: ${rows of the dir sheet}. The second attached image is the same hero from the side with an EMPTY FIST and no props: copy the empty fist and the missing props from it. Draw THIS identical character: same size, same proportions (big squat head, small body), same colours, same thick dark-brown outline, same chunky low-detail pixel texture, same face and big round eyes, same hat/hair, clothes and emblems, in EXACTLY the same HerpDerp pixel style as the references. Do not redesign, do not add detail. Output: ONE sprite sheet 1536x1024, FULLY TRANSPARENT background (alpha 0; no white, no checkerboard, no haze), no ground, no shadow, no text, no grid lines. All frames ${view}. Copy the look of rows ${1-2|3-4} of the first image. Exactly 3 rows, frames evenly spaced, the figure about 150 px tall (the same size as in the second attached image) and the same size in every frame, feet on one line per row: Row 1 WALK: exactly 8 frames of a walk cycle (legs alternate). Row 2 HIT: exactly 2 frames recoiling from a hit. Row 3 IDLE: exactly 4 frames of standing with subtle breathing. The empty fist is the hero's own RIGHT hand, ${fist position}: a chunky closed fist with the same thick outline, hanging at hip height at the side of the body, the same hand in every frame. IMPORTANT: BOTH hands hold NOTHING: ${props}, no stick, no weapon, no tool, no prop. A weapon will be drawn into the fist later. ${keep}
+
+${rows of the dir sheet}:
+  dir-a: rows 1-2 facing the viewer (front view), rows 3-4 front three-quarter view facing down-right
+  dir-b: rows 1-2 back three-quarter view facing up-right, rows 3-4 back view facing away from the viewer
+${view}:
+  s : facing the viewer (FRONT view): the body faces straight toward the camera, we see the face
+  se: in FRONT THREE-QUARTER view facing DOWN-RIGHT (toward the viewer and toward the right edge of the image): we see the face and the front
+  ne: in BACK THREE-QUARTER view facing UP-RIGHT (away from the viewer and toward the right edge of the image): we see the BACK and the back of the head, the face is not visible
+  n : in BACK view facing straight AWAY from the viewer: we see only the BACK and the back of the head, no face
+${fist position}:
+  s : on the LEFT side of the image (the viewer's left), clearly visible next to the body
+  se: on the LEFT/front side of the body as seen in the image, clearly visible
+  ne/n: on the RIGHT side of the image; it may be partly hidden by the body but must still show at the side
+(Lancelot all views and Jeanne s/se/ne were sent with "the hands hold NOTHING" without "no stick";
+ "BOTH hands ... no stick" was added after jeanne_ne try 1 had a stick in the left hand.
+ Lancelot s try 1 also lacked the "about 150 px tall" clause.)
+
+Per hero values: desc / props / keep as in ../heroes-empty/notes.txt (Jeanne desc says "golden emblem"
+instead of "golden cross"; Lancelot keep: "He may keep his round shield strapped on his LEFT arm
+(the other arm), but never in the fist hand.").
+
+Results (try used / quirks)
+---------------------------
+lancelot_s  try 2 (try 1: idle row had 5 frames + figures ~225 px; correction asked 4 idle + ~150 px -> figures ~180 px). 8/2/4.
+lancelot_se try 1. 8/2/4. Figures ~197 px. Walk frame 6 has a greyish shin plate.
+lancelot_ne try 1. 8/2/4. Shield on left arm (left of image), fist right.
+lancelot_n  try 1. 8/2/4. Shield on left side, fist right.
+jeanne_s    try 1 (ref: hd5-jeanne-dir-a2.png = newer fixed sheet). 8/2/4. Both fists visible.
+jeanne_se   try 1. 8/2/4. Turned rather far to the right (near-profile 3/4); fist in front of the body on the right of the image.
+jeanne_ne   try 2 (ref dir-b2). Try 1 had a brown stick (banner pole stub) in the left hand -> removed on correction. 8/2/4.
+jeanne_n    try 1. 8/2/4. Fleur-de-lis on the back of the tabard too; hit frame 2 has '!' strokes.
+robin_s     try 1. 8/2/4. Quiver fletchings stick out over his right shoulder (left of image).
+robin_se    try 1. 8/2/4. Fist in front of the belly.
+robin_ne    try 1. 8/2/4. Quiver diagonal on the back.
+robin_n     try 1. 8/2/4. Quiver diagonal across the back.
+hildegard_s try 1. 8/2/4. Figures ~222 px (largest so far).
+hildegard_se try 1. 8/2/4. Fist in front of the apron.
+hildegard_ne try 1. 8/2/4. Apron bow visible on the back.
+hildegard_n try 1. 8/2/4. Faint background haze in the lower-right area (alpha up to ~20 there, ~19k px between 11-128): alpha > 128 mask removes it.
+karl_s      try 1. 8/2/4. Fists small, at the robe sides.
+karl_se     try 2. Try 1 was an A/B choice: 1a opaque grey background + broken grid, 1b 8/2/4 but grey-white haze over the background (alpha up to ~46). Picked 1b, asked for a fully transparent background -> try 2 = same figures, clean alpha. 8/2/4.
+karl_ne     try 1. 8/2/4. Turned close to profile (back of the head + ear visible, no face); fist at the front hip.
+karl_n      try 1. 8/2/4. Small fists at both sides of the robe.
+barde_s     try 1. 8/2/4.
+barde_se    try 1. 8/2/4.
+barde_ne    try 1. 8/2/4.
+barde_n     try 1. 8/2/4. Only the right fist shows (left hand hidden behind the body).
+nostradamus_s try 1. 8/2/4. Figures ~240 px incl. hat; fists at both sides of the beard.
+nostradamus_se try 1. 8/2/4. Fist in front of the belly left of the beard.
+nostradamus_ne try 1. 8/2/4. White hair/beard seen from behind.
+nostradamus_n try 1. 8/2/4. White hair visible below the hat at the back.
+papst_s     try 1. 8/2/4. Figures ~245 px incl. mitre (largest); idle row sits close to the bottom edge (feet y~980).
+papst_se    try 1. 8/2/4. Fist in front of the belly.
+papst_ne    try 1. 8/2/4. Red stole hangs down the back.
+papst_n     try 1. 8/2/4. Mitre lappets hang down the back; small fists at both sides.
+glyphosat_s try 1. 8/2/4. Green flasks on the back peek out at both sides; hands empty.
+glyphosat_se try 2. Try 1 had an opaque grey-white textured background (alpha ~255 everywhere) -> correction 'fully transparent' -> same figures with clean alpha. 8/2/4. Flasks on the back visible behind him.
+glyphosat_ne try 1. 8/2/4. Flask pack strapped on the back; hands empty.
+glyphosat_n try 1. 8/2/4. Two flasks strapped on the back; one goggle lens peeks out at the right.
+kuschelbaer_s try 1. 8/2/4. Big bare fists at both sides.
+kuschelbaer_se try 1. 8/2/4.
+kuschelbaer_ne try 1. 8/2/4. One eye peeks out at the hood edge (near-profile back 3/4); belt seen from behind.
+kuschelbaer_n try 1. 8/2/4. Hood covers the whole head from behind; belt buckle is drawn on the back too.
+
+General quirks
+--------------
+- Figures came out ~175-245 px tall (tall hats/mitres at the top end) although ~150 px was asked
+  (side sheets are ~150 px). Size also differs between the 4 views of one hero: normalise per view when cutting.
+- 45 raw files = 44 generations (karl_se_1a/1b were one A/B answer). No usage limit was hit.
+- Retries: lancelot_s (5 idle frames), jeanne_ne (stick in hand), karl_se (A/B: opaque bg / haze),
+  glyphosat_se (opaque grey background). Everything else is try 1.
+- Figure pixels alpha ~250; faint haze alpha 11-128 (a few thousand px) around the figures: use alpha > 128 as the mask.
+- Frames are not on an exact grid: segment by row band, then blobs per row (all finals segment to 8/2/4).
+- Hit frame 2 often has small "!" strokes above the head.

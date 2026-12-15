@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Rucksack-Rumpel</title>
+  <meta name="description" content="Kauf Krempel, pack ihn klug in den Rucksack und lass ihn von allein kämpfen.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/rumpel/">
+  <meta property="og:title" content="Puddlehold: Rucksack-Rumpel">
+  <meta property="og:description" content="Kauf Krempel, pack ihn klug in den Rucksack und lass ihn von allein kämpfen.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-rumpel.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="rumpel.css">
+</head>
+<body>
+  <div id="atmosphere"></div>
+  <div id="hurt-edge"></div>
+  <div id="app">
+    <div id="rtop"></div>
+
+    <section id="shop-screen" class="screen-part" hidden>
+      <div class="foe-line" id="foe-line"></div>
+      <div class="bagwrap"><div class="grid" id="bag"></div></div>
+      <div class="bag-stats" id="bag-stats"></div>
+      <div class="bench-row">
+        <span class="lbl" id="bench-lbl"></span>
+        <div class="bench" id="bench"></div>
+      </div>
+      <div class="info" id="info"></div>
+      <div class="shop" id="shop"></div>
+      <div class="actions">
+        <button class="btn" id="reroll"></button>
+        <button class="btn big" id="fight"></button>
+      </div>
+    </section>
+
+    <section id="battle-screen" class="screen-part" hidden>
+      <div class="bagwrap fight"><div class="grid mini" id="mini-1"></div></div>
+      <div class="arena-wrap">
+        <canvas id="arena"></canvas>
+        <div class="fbar left" id="fbar-0"></div>
+        <div class="fbar right" id="fbar-1"></div>
+      </div>
+      <div class="bagwrap fight"><div class="grid mini" id="mini-0"></div></div>
+      <div class="actions">
+        <button class="btn" id="speed"></button>
+        <button class="btn" id="skip"></button>
+      </div>
+    </section>
+
+    <div id="overlay" class="screen" hidden><div class="panel hpanel" id="ov"></div></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

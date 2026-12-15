@@ -1,0 +1,24 @@
+{
+  "name": "sturm-auf-burg-mumpitz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lobby:import": "node scripts/import-lobby.js ../..",
+    "hud:import": "node scripts/import-hud.js ../.."
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.5",
+    "typescript": "5.9.3",
+    "vite": "8.3.4",
+    "vitest": "5.0.4"
+  },
+  "dependencies": {
+    "peerjs": "1.5.5"
+  }
+}

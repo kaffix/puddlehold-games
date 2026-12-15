@@ -1,0 +1,37 @@
+{
+ "_comment": "Cleaned ChatGPT sheet 08-geschosse: frame name -> asset key.",
+ "map": {
+  "arrow": "proj_arrow",
+  "arrow_gold": "proj_taxArrow",
+  "boulder": "proj_boulder",
+  "bottle": "proj_bottle",
+  "scroll": "proj_scroll",
+  "coin": "proj_coin"
+ },
+ "anchor": {
+  "proj_arrow": [
+   0.5,
+   0.5
+  ],
+  "proj_taxArrow": [
+   0.5,
+   0.5
+  ],
+  "proj_boulder": [
+   0.5,
+   0.5
+  ],
+  "proj_bottle": [
+   0.5,
+   0.5
+  ],
+  "proj_scroll": [
+   0.5,
+   0.5
+  ],
+  "proj_coin": [
+   0.5,
+   0.5
+  ]
+ }
+}

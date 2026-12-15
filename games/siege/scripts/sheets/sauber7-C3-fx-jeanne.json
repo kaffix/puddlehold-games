@@ -1,0 +1,108 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C3-fx-jeanne.",
+ "map": {
+  "fx_holyAura_0": "fx_holyAura_0",
+  "fx_holyAura_1": "fx_holyAura_1",
+  "fx_holyAura_2": "fx_holyAura_2",
+  "fx_holyAura_3": "fx_holyAura_3",
+  "fx_holyAura_4": "fx_holyAura_4",
+  "fx_divineShield_0": "fx_divineShield_0",
+  "fx_divineShield_1": "fx_divineShield_1",
+  "fx_divineShield_2": "fx_divineShield_2",
+  "fx_divineShield_3": "fx_divineShield_3",
+  "fx_divineShield_4": "fx_divineShield_4",
+  "fx_bannerCharge_0": "fx_bannerCharge_0",
+  "fx_bannerCharge_1": "fx_bannerCharge_1",
+  "fx_bannerCharge_2": "fx_bannerCharge_2",
+  "fx_bannerCharge_3": "fx_bannerCharge_3",
+  "fx_bannerCharge_4": "fx_bannerCharge_4",
+  "fx_blazingFaith_0": "fx_blazingFaith_0",
+  "fx_blazingFaith_1": "fx_blazingFaith_1",
+  "fx_blazingFaith_2": "fx_blazingFaith_2",
+  "fx_blazingFaith_3": "fx_blazingFaith_3",
+  "fx_blazingFaith_4": "fx_blazingFaith_4"
+ },
+ "drop": [],
+ "anchor": {
+  "fx_holyAura_0": [
+   0.5,
+   0.75
+  ],
+  "fx_holyAura_1": [
+   0.5,
+   0.75
+  ],
+  "fx_holyAura_2": [
+   0.5,
+   0.75
+  ],
+  "fx_holyAura_3": [
+   0.5,
+   0.75
+  ],
+  "fx_holyAura_4": [
+   0.5,
+   0.75
+  ],
+  "fx_divineShield_0": [
+   0.5,
+   0.75
+  ],
+  "fx_divineShield_1": [
+   0.5,
+   0.75
+  ],
+  "fx_divineShield_2": [
+   0.5,
+   0.75
+  ],
+  "fx_divineShield_3": [
+   0.5,
+   0.75
+  ],
+  "fx_divineShield_4": [
+   0.5,
+   0.75
+  ],
+  "fx_bannerCharge_0": [
+   0.5,
+   0.75
+  ],
+  "fx_bannerCharge_1": [
+   0.5,
+   0.75
+  ],
+  "fx_bannerCharge_2": [
+   0.5,
+   0.75
+  ],
+  "fx_bannerCharge_3": [
+   0.5,
+   0.75
+  ],
+  "fx_bannerCharge_4": [
+   0.5,
+   0.75
+  ],
+  "fx_blazingFaith_0": [
+   0.5,
+   0.75
+  ],
+  "fx_blazingFaith_1": [
+   0.5,
+   0.75
+  ],
+  "fx_blazingFaith_2": [
+   0.5,
+   0.75
+  ],
+  "fx_blazingFaith_3": [
+   0.5,
+   0.75
+  ],
+  "fx_blazingFaith_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

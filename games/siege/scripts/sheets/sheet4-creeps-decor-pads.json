@@ -1,0 +1,270 @@
+{
+ "_comment": "Creeps, garden bosses, scenery, village animals and zone pads. Boxes at 1/1.72 of the sheet size.",
+ "coord_scale": 1.72,
+ "default_size": 0.3,
+ "boxes": {
+  "monk_idle": [
+   60,
+   70,
+   250,
+   285
+  ],
+  "rat_idle": [
+   280,
+   130,
+   520,
+   285
+  ],
+  "catapult_idle": [
+   555,
+   60,
+   880,
+   285
+  ],
+  "oxram_idle": [
+   905,
+   60,
+   1225,
+   285
+  ],
+  "barracks_ruin": [
+   1255,
+   40,
+   1580,
+   285
+  ],
+  "chicken_idle": [
+   55,
+   395,
+   265,
+   585
+  ],
+  "goose_idle": [
+   285,
+   395,
+   540,
+   585
+  ],
+  "pig_idle": [
+   570,
+   395,
+   850,
+   585
+  ],
+  "pillar": [
+   955,
+   410,
+   1030,
+   580
+  ],
+  "statue": [
+   1080,
+   405,
+   1185,
+   580
+  ],
+  "brazier": [
+   1215,
+   445,
+   1320,
+   580
+  ],
+  "hen": [
+   1360,
+   480,
+   1450,
+   580
+  ],
+  "sheep": [
+   1470,
+   475,
+   1570,
+   580
+  ],
+  "pine": [
+   40,
+   640,
+   165,
+   830
+  ],
+  "oak": [
+   175,
+   645,
+   310,
+   830
+  ],
+  "bush": [
+   325,
+   720,
+   430,
+   830
+  ],
+  "boulder": [
+   440,
+   720,
+   540,
+   830
+  ],
+  "woodpile": [
+   555,
+   715,
+   690,
+   830
+  ],
+  "fence": [
+   705,
+   700,
+   820,
+   830
+  ],
+  "pad_portal": [
+   865,
+   690,
+   1035,
+   830
+  ],
+  "pad_guild": [
+   1050,
+   715,
+   1205,
+   830
+  ],
+  "pad_farm": [
+   1215,
+   735,
+   1385,
+   830
+  ],
+  "pad_castle": [
+   1395,
+   720,
+   1570,
+   830
+  ]
+ },
+ "size": {
+  "catapult_idle": 0.36,
+  "oxram_idle": 0.36,
+  "barracks_ruin": 0.45,
+  "pig_idle": 0.32,
+  "statue": 0.32,
+  "hen": 0.2,
+  "sheep": 0.22,
+  "pine": 1.0,
+  "oak": 1.0,
+  "bush": 0.5,
+  "boulder": 0.6,
+  "woodpile": 0.4,
+  "fence": 0.45,
+  "pad_portal": 0.9,
+  "pad_guild": 0.95,
+  "pad_farm": 0.9,
+  "pad_castle": 0.85
+ },
+ "anchor": {
+  "rat_idle": [
+   0.5,
+   0.9
+  ],
+  "catapult_idle": [
+   0.5,
+   0.86
+  ],
+  "oxram_idle": [
+   0.5,
+   0.86
+  ],
+  "barracks_ruin": [
+   0.5,
+   0.8
+  ],
+  "chicken_idle": [
+   0.5,
+   0.93
+  ],
+  "goose_idle": [
+   0.5,
+   0.93
+  ],
+  "pig_idle": [
+   0.5,
+   0.92
+  ],
+  "pillar": [
+   0.5,
+   0.93
+  ],
+  "statue": [
+   0.5,
+   0.93
+  ],
+  "brazier": [
+   0.5,
+   0.93
+  ],
+  "hen": [
+   0.5,
+   0.93
+  ],
+  "sheep": [
+   0.5,
+   0.93
+  ],
+  "pine": [
+   0.5,
+   0.94
+  ],
+  "oak": [
+   0.5,
+   0.94
+  ],
+  "bush": [
+   0.5,
+   0.9
+  ],
+  "boulder": [
+   0.5,
+   0.9
+  ],
+  "woodpile": [
+   0.5,
+   0.9
+  ],
+  "fence": [
+   0.5,
+   0.9
+  ],
+  "pad_portal": [
+   0.5,
+   0.86
+  ],
+  "pad_guild": [
+   0.5,
+   0.62
+  ],
+  "pad_farm": [
+   0.5,
+   0.62
+  ],
+  "pad_castle": [
+   0.5,
+   0.62
+  ]
+ },
+ "min_component": {
+  "catapult_idle": 0.02,
+  "oxram_idle": 0.02,
+  "barracks_ruin": 0.01,
+  "brazier": 0.02,
+  "fence": 0.02,
+  "pad_portal": 0.02
+ },
+ "meta": {
+  "pine": {
+   "ss": 2
+  },
+  "oak": {
+   "ss": 2
+  }
+ }
+}

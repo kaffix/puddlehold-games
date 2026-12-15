@@ -1,0 +1,108 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (effects and projectiles, centred anchors): C0-fx-karl.",
+ "map": {
+  "fx_roar_0": "fx_roar_0",
+  "fx_roar_1": "fx_roar_1",
+  "fx_roar_2": "fx_roar_2",
+  "fx_roar_3": "fx_roar_3",
+  "fx_roar_4": "fx_roar_4",
+  "fx_crownSmash_0": "fx_crownSmash_0",
+  "fx_crownSmash_1": "fx_crownSmash_1",
+  "fx_crownSmash_2": "fx_crownSmash_2",
+  "fx_crownSmash_3": "fx_crownSmash_3",
+  "fx_crownSmash_4": "fx_crownSmash_4",
+  "fx_baldGleam_0": "fx_baldGleam_0",
+  "fx_baldGleam_1": "fx_baldGleam_1",
+  "fx_baldGleam_2": "fx_baldGleam_2",
+  "fx_baldGleam_3": "fx_baldGleam_3",
+  "fx_baldGleam_4": "fx_baldGleam_4",
+  "fx_baldRage_0": "fx_baldRage_0",
+  "fx_baldRage_1": "fx_baldRage_1",
+  "fx_baldRage_2": "fx_baldRage_2",
+  "fx_baldRage_3": "fx_baldRage_3",
+  "fx_baldRage_4": "fx_baldRage_4"
+ },
+ "drop": [],
+ "anchor": {
+  "fx_roar_0": [
+   0.5,
+   0.75
+  ],
+  "fx_roar_1": [
+   0.5,
+   0.75
+  ],
+  "fx_roar_2": [
+   0.5,
+   0.75
+  ],
+  "fx_roar_3": [
+   0.5,
+   0.75
+  ],
+  "fx_roar_4": [
+   0.5,
+   0.75
+  ],
+  "fx_crownSmash_0": [
+   0.5,
+   0.75
+  ],
+  "fx_crownSmash_1": [
+   0.5,
+   0.75
+  ],
+  "fx_crownSmash_2": [
+   0.5,
+   0.75
+  ],
+  "fx_crownSmash_3": [
+   0.5,
+   0.75
+  ],
+  "fx_crownSmash_4": [
+   0.5,
+   0.75
+  ],
+  "fx_baldGleam_0": [
+   0.5,
+   0.75
+  ],
+  "fx_baldGleam_1": [
+   0.5,
+   0.75
+  ],
+  "fx_baldGleam_2": [
+   0.5,
+   0.75
+  ],
+  "fx_baldGleam_3": [
+   0.5,
+   0.75
+  ],
+  "fx_baldGleam_4": [
+   0.5,
+   0.75
+  ],
+  "fx_baldRage_0": [
+   0.5,
+   0.75
+  ],
+  "fx_baldRage_1": [
+   0.5,
+   0.75
+  ],
+  "fx_baldRage_2": [
+   0.5,
+   0.75
+  ],
+  "fx_baldRage_3": [
+   0.5,
+   0.75
+  ],
+  "fx_baldRage_4": [
+   0.5,
+   0.75
+  ]
+ }
+}

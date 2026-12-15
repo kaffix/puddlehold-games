@@ -1,0 +1,7 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 5 (re-keyed, replaces earlier rounds): 53-set-relicguard.",
+ "all": true,
+ "drop": [
+  "relicGuard"
+ ]
+}

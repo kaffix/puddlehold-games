@@ -1,0 +1,45 @@
+name: HerpDerp v6 sheets
+
+# Mirrors the figure sheets every Puddlehold game shares to /v6/ (see .github/scripts/v6-mirror.mjs)
+# and commits them, so the branch deploy publishes them at puddlehold.com/v6/.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scripts/v6-mirror.mjs', '.github/workflows/v6.yml']
+
+concurrency: v6
+
+permissions:
+  contents: write
+  # to start the Pages deploy after a commit (see the last step)
+  actions: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/v6-mirror.mjs
+      - name: Commit
+        id: commit
+        run: |
+          git add v6
+          if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(v6): update shared figure sheets'
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      # A push with the workflow token starts no push workflow, so the deploy is started here,
+      # and only when the sheets really changed (C1: an unchanged run used to deploy too).
+      - name: Deploy the new sheets
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main

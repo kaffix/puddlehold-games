@@ -1,0 +1,10 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-tele1.",
+ "all": true,
+ "drop": [
+  "fx_tele_danger",
+  "fx_tele_fire",
+  "fx_tele_heal",
+  "fx_tele_poison"
+ ]
+}

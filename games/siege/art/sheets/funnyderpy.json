@@ -1,0 +1,69 @@
+{
+ "_comment": "Sheets in art/sheets/raw/funnyderpy for scripts/funnyderpy-import.py. layout: unit (6 x 12 rows, default), diag (se, ne rows), views (side, front, back idle), props (objects left to right, keys in order), sideset (hero: <key>-idle-walk, -attack-cast, -hit-dead), creepset (<key>-idle-walk, -attack-dead). key defaults to the file name up to the first underscore; ref/height/factor (and rowfactor per row) and width override the HerpDerp size reference.",
+ "karl": {
+  "layout": "sideset"
+ },
+ "robin": {
+  "layout": "sideset"
+ },
+ "kuschelbaer": {
+  "layout": "sideset"
+ },
+ "hildegard": {
+  "layout": "sideset"
+ },
+ "jeanne": {
+  "layout": "sideset"
+ },
+ "lancelot": {
+  "layout": "sideset"
+ },
+ "nostradamus": {
+  "layout": "sideset"
+ },
+ "papst": {
+  "layout": "sideset"
+ },
+ "barde": {
+  "layout": "sideset"
+ },
+ "glyphosat": {
+  "layout": "sideset"
+ },
+ "landsknecht": {
+  "layout": "creepset"
+ },
+ "raubritter": {
+  "layout": "creepset"
+ },
+ "peasant": {
+  "layout": "creepset"
+ },
+ "poacher": {
+  "layout": "creepset"
+ },
+ "monk": {
+  "layout": "creepset"
+ },
+ "wolf": {
+  "layout": "creepset"
+ },
+ "pig": {
+  "layout": "creepset"
+ },
+ "rat": {
+  "layout": "creepset"
+ },
+ "catapult": {
+  "layout": "creepset"
+ },
+ "oxram": {
+  "layout": "creepset"
+ },
+ "keep": {
+  "layout": "props",
+  "keys": [
+   "keep"
+  ]
+ }
+}

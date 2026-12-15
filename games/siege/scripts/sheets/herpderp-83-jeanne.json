@@ -1,0 +1,11 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-83-jeanne.",
+ "all": true,
+ "drop": [
+  "jeanne"
+ ],
+ "trim": [
+  "jeanne_dead1",
+  "jeanne_hit1"
+ ]
+}

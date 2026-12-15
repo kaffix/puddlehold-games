@@ -1,0 +1,443 @@
+{
+  "menu": {
+    "loading": "Loading sprites …",
+    "defaultName": "Lord",
+    "nameHint": "Your name in rooms and chat, visible to others. Please don't use your real name.",
+    "touchNote": "Lords needs a mouse and keyboard. It cannot be controlled on a phone or tablet.",
+    "faction": "Faction",
+    "connecting": "Connecting …",
+    "howto": "Controls",
+    "howtoText": "Left click/drag: select · Shift: add · Double click/Ctrl+click: all of that type\nRight click: move, attack, gather, help build, rally point\nShift+right click: queue orders\nA attack-move · M move · S stop · H hold position · G gather · B build\nCtrl+1–9 save group (number on units) · 1–9 select group (twice = camera)\n. or F1: idle worker · F2: whole army · Space: last alert\nArrow keys/screen edge: camera · Mouse wheel: zoom · Esc: menu/cancel\nF9: sound on/off · Enter: chat (Shift+Enter: team)",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "chatRules": "Chat rules",
+    "k": {
+      "mouseL": "Mouse L",
+      "mouseR": "Mouse R",
+      "A": "A",
+      "M": "M",
+      "S": "S",
+      "H": "H",
+      "GB": "G B",
+      "num": "1–9",
+      "F1F2": "F1 F2",
+      "arrows": "Arrows",
+      "Esc": "Esc",
+      "F9": "F9",
+      "select": "Select (drag a box)",
+      "order": "Move, attack, gather, rally point",
+      "attack": "Attack-move",
+      "move": "Move",
+      "stop": "Stop",
+      "hold": "Hold position",
+      "gatherBuild": "Gather · Build",
+      "groups": "Select group (Ctrl: save)",
+      "idleArmy": "Idle worker · Whole army",
+      "camera": "Camera (also screen edge)",
+      "esc": "Menu · Cancel",
+      "sound": "Sound on/off"
+    },
+    "s": {
+      "time": "Time",
+      "kills": "Kills",
+      "supply": "Supply"
+    }
+  },
+  "fac": {
+    "kingdom": {
+      "name": "Kingdom",
+      "desc": "Knights, monks and catapults from Castle Mumpitz"
+    },
+    "sultanate": {
+      "name": "Sultanate",
+      "desc": "Palace guards, quack healers and camel rams from the Orient"
+    },
+    "shogunate": {
+      "name": "Shogunate",
+      "desc": "Ashigaru, tea masters and cannons from the land of the rising sun"
+    }
+  },
+  "lobby": {
+    "startIn": "Game starts in {n} …",
+    "title": "Waiting room",
+    "addAi": "Add AI",
+    "leave": "Leave",
+    "start": "Let’s go",
+    "you": "you",
+    "host": "Host",
+    "team": "Team",
+    "remove": "remove",
+    "waitHost": "Waiting for the host …",
+    "local": "Against AI",
+    "back": "‹ Back",
+    "hostHint": "Pick teams freely; same number = allies.",
+    "full": "The room is full ({n} seats).",
+    "oneTeam": "Everyone is on the same team. Split into at least two teams.",
+    "hostNote": "The host's browser runs the battle. If the host leaves, it ends for everyone; your own kills still count.",
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "waitReady": "Waiting until everyone is ready …",
+    "readyHint": "Pick faction and team, then press “Ready”.",
+    "invite": "Copy invite link",
+    "copied": "Invite link for “{name}” copied.",
+    "isReady": "ready",
+    "renamed": "That game name is not allowed. Your game is now called “{name}”."
+  },
+  "ai": {
+    "easy": "AI easy",
+    "normal": "AI normal",
+    "hard": "AI hard"
+  },
+  "unit": {
+    "kingdom": {
+      "worker": "Peasant",
+      "footman": "Landsknecht",
+      "archer": "Poacher",
+      "healer": "Monk",
+      "knight": "Robber Knight",
+      "siege": "Catapult"
+    },
+    "sultanate": {
+      "worker": "Porter",
+      "footman": "Palace Guard",
+      "archer": "Bazaar Archer",
+      "healer": "Quack Healer",
+      "knight": "Emir",
+      "siege": "Camel Ram"
+    },
+    "desc": {
+      "worker": "Gathers gold and wood and constructs buildings.",
+      "footman": "Sturdy melee fighter for the front line. Strong against riders.",
+      "archer": "Ranged fighter, lightly armoured. Strong against foot soldiers.",
+      "healer": "Heals nearby allied units.",
+      "knight": "Heavily armoured elite fighter. Strong against archers, healers and siege.",
+      "siege": "Siege engine, strong against buildings."
+    },
+    "shogunate": {
+      "worker": "Rice Farmer",
+      "footman": "Ashigaru",
+      "archer": "Longbow Archer",
+      "healer": "Tea Master",
+      "knight": "Samurai General",
+      "siege": "Ōzutsu cannon"
+    }
+  },
+  "bld": {
+    "kingdom": {
+      "hall": "Castle",
+      "farm": "Farmstead",
+      "barracks": "Barracks",
+      "workshop": "Workshop",
+      "tower": "Watchtower"
+    },
+    "sultanate": {
+      "hall": "Palace",
+      "farm": "Homestead",
+      "barracks": "Ribat",
+      "workshop": "Bazaar Workshop",
+      "tower": "Defence Tower"
+    },
+    "desc": {
+      "hall": "Trains workers, accepts gold and wood, shoots weakly at attackers, +10 supply.",
+      "farm": "+8 supply.",
+      "barracks": "Trains infantry, archers and healers.",
+      "workshop": "Elite and siege units, weapon and armour smithing. Requires barracks.",
+      "tower": "Shoots at enemies in range. Requires barracks."
+    },
+    "shogunate": {
+      "hall": "Tenshu castle",
+      "farm": "Rice farm",
+      "barracks": "Dōjō",
+      "workshop": "Forge",
+      "tower": "Yagura tower"
+    }
+  },
+  "up": {
+    "weapons": {
+      "name": "Sharpened Blades",
+      "desc": "+2 damage for all combat units, +10 % for siege engines."
+    },
+    "armor": {
+      "name": "Riveted Armour",
+      "desc": "+2 armour for all combat units."
+    }
+  },
+  "cmd": {
+    "move": "Move",
+    "stop": "Stop",
+    "hold": "Hold position",
+    "attack": "Attack-move",
+    "gather": "Gather",
+    "build": "Build",
+    "back": "Back",
+    "cancel": "Cancel",
+    "cancelBuild": "Cancel construction (full refund, 75 % once work has begun)",
+    "repair": "Repair",
+    "repairDesc": "Right click a damaged own building or an own ruin. A full repair costs {pct}% of the build price, paid as it goes; rebuilding {rpct}% up front."
+  },
+  "hud": {
+    "inGroup": "Group {n}",
+    "groupHint": "Ctrl+1–9: save group · 1–9: select group. Its units then show the number.",
+    "quit": "Main menu",
+    "hp": "HP",
+    "dmg": "Damage",
+    "armor": "Armour",
+    "range": "Range",
+    "speed": "Speed",
+    "heal": "Healing",
+    "carry": "carries {n} {res|res}",
+    "building": "Under construction",
+    "supply": "Supply",
+    "time": "Time",
+    "queue": "Queue (click: cancel)",
+    "rally": "Right click: set rally point",
+    "level": "Level {n}",
+    "mine": "Gold mine",
+    "gold": "Gold",
+    "tree": "Tree",
+    "wood": "Wood",
+    "enemy": "Enemy",
+    "ally": "Allied",
+    "provides": "+{n} supply",
+    "requires": "Requires: {b}",
+    "maxed": "Fully upgraded",
+    "unitCount": "{n} units",
+    "spectate": "You were defeated and are spectating.",
+    "help": "Shortcuts",
+    "close": "Close",
+    "players": "Players",
+    "team": "Team {n}",
+    "defeated": "Defeated",
+    "alive": "Active",
+    "ai": "AI",
+    "tips": "Tips",
+    "leaveSolo": "The match ends and cannot be resumed.",
+    "leaveMulti": "You leave the match. It ends for you right away.",
+    "leaveYes": "End match",
+    "lockOn": "Keep mouse in window",
+    "lockOff": "Release mouse",
+    "mouseLocked": "Mouse confined to the window (Esc releases it).",
+    "mouseFree": "Mouse released.",
+    "mouseLockFailed": "Mouse lock not available.",
+    "chatEmpty": "No messages yet.",
+    "tipNow": "NOW",
+    "idleWorkers": "Idle workers",
+    "idleWorkersDesc": "Selects the next idle worker and centres the camera on it. Shift+click selects all.",
+    "tip": {
+      "chest": "Treasure chests on the map give gold or wood.",
+      "camp": "Capture camps: defeat the guards, then stand in the circle for 8 s – bonus for your fighters (damage, armour, speed, regeneration).",
+      "gather": "Right click a gold mine or tree to send workers gathering. More workers mean more income.",
+      "repair": "Damaged buildings: select workers and right click the building. Repairs cost gold and wood. A worker sent to a ruin rebuilds it for half the price.",
+      "supply": "Supply is full: build a {farm}, or you cannot train more units.",
+      "groups": "Ctrl+1–9 saves a group and its units show the number. 1–9 selects it, press twice to jump the camera there.",
+      "minimap": "Minimap: left click moves the camera, right click sends the selection there.",
+      "idle": "Period or F1 selects the next idle worker, F2 the whole army.",
+      "shift": "Shift+right click queues orders; Shift+click on a training icon trains five at once.",
+      "upgrade": "Research (weapons, armour) strengthens all your fighters.",
+      "rally": "Right click with a building selected sets the rally point for new units.",
+      "alert": "Space jumps to the latest attack.",
+      "idleworker": "Your worker is idle: right click a gold mine or tree.",
+      "heal": "Healers restore the health of nearby allies."
+    },
+    "neutral": "Neutral",
+    "player": "Player",
+    "roomTip": "Click to copy the invite link",
+    "leaveMultiBtn": "Leave match"
+  },
+  "res": {
+    "gold": "gold",
+    "wood": "wood"
+  },
+  "err": {
+    "gold": "Not enough gold.",
+    "wood": "Not enough wood.",
+    "supply": "Not enough supply – build a {farm}.",
+    "place": "Cannot build here.",
+    "req": "Requirement missing.",
+    "queue": "Queue is full.",
+    "connect": "Connection failed.",
+    "room": "Invalid room code.",
+    "roomFull": "Room is full.",
+    "running": "A battle is already running in this room.",
+    "crash": "Game error – room closed.",
+    "hostLeft": "The host left the game.",
+    "lost": "Lost the connection to the room.",
+    "closed": "Connection lost.",
+    "rejoin": "Cannot rejoin: the battle is no longer running.",
+    "password": "Wrong password.",
+    "gone": "That game is gone.",
+    "oneTeam": "Everyone is on the same team. Split into at least two teams.",
+    "version": "Your version differs from the host's. Reload the page; if that does not help, the host has to reload."
+  },
+  "msg": {
+    "attacked": "We are under attack!",
+    "built": "{b} completed.",
+    "trained": "{u} ready.",
+    "researched": "{r} researched.",
+    "defeat": "{name} has been defeated.",
+    "mineout": "A gold mine is depleted.",
+    "repaired": "{b} repaired.",
+    "found": "Treasure found: +{n} {res}",
+    "campWon": "Camp captured! {b}",
+    "campLost": "Camp lost. {b} is gone.",
+    "revealed": "{name} lost their {hall}. Their buildings are visible to everyone.",
+    "revealedMe": "Without your {hall} your buildings are visible to all enemies.",
+    "rejoining": "Connection lost. Rejoining the battle …"
+  },
+  "result": {
+    "win": "Victory!",
+    "lose": "Defeat",
+    "over": "Battle over",
+    "player": "Player",
+    "time": "Duration {t}",
+    "rank": "Rank {rank} on the high score list as {name}.",
+    "record": "New record! Place {rank} in the high score list.",
+    "enter": "Enter",
+    "nickHint": "Nickname, 3–10 characters. No real name: the entry is public on puddlehold.com.",
+    "nickBad": "Nickname invalid or not allowed.",
+    "nickExpired": "Too late, the place has been taken.",
+    "nickNetwork": "The chronicle cannot be reached right now.",
+    "g": {
+      "units": "Units",
+      "buildings": "Buildings",
+      "res": "Resources",
+      "camps": "Camps"
+    },
+    "k": {
+      "trained": "trained",
+      "lost": "lost",
+      "unitKills": "killed",
+      "built": "built",
+      "bLost": "lost",
+      "bKills": "razed",
+      "gold": "Gold",
+      "wood": "Wood",
+      "camps": "taken"
+    },
+    "draw": "Draw"
+  },
+  "opt": {
+    "map": "Map",
+    "mapNormal": "Normal",
+    "mapLarge": "Large",
+    "mapHuge": "Huge",
+    "res": "Starting resources",
+    "resLow": "Scarce",
+    "resNormal": "Normal",
+    "resHigh": "Plenty"
+  },
+  "chat": {
+    "placeholder": "Message …",
+    "send": "Send",
+    "all": "All",
+    "team": "Team",
+    "hint": "Enter: chat to all · Shift+Enter: team chat"
+  },
+  "creep": {
+    "guard": "Camp guard",
+    "wolf": "Wolf"
+  },
+  "camp": {
+    "name": "Bandit camp",
+    "guarded": "Guarded by {n} guards. Defeat them!",
+    "capturing": "Capturing {p}",
+    "free": "Free: keep units in the circle for 8 s to capture it.",
+    "held": "Captured. Enemies can take it from you.",
+    "bonus": {
+      "dmg": "Bonus: +{n} damage for your fighters",
+      "armor": "Bonus: +{n} armour for your fighters",
+      "speed": "Bonus: +{n} speed for your fighters",
+      "regen": "Bonus: +{n} HP/s regeneration for your fighters"
+    }
+  },
+  "chest": {
+    "name": "Treasure chest",
+    "desc": "Holds {n} {res}. Send any unit to it."
+  },
+  "key": {
+    "or": "or",
+    "lmb": "Left click",
+    "rmb": "Right click",
+    "mmb": "Middle mouse",
+    "drag": "Drag",
+    "dbl": "Double click",
+    "shift": "Shift",
+    "ctrl": "Ctrl",
+    "esc": "Esc",
+    "enter": "Enter",
+    "space": "Space",
+    "arrows": "Arrow keys",
+    "edge": "Screen edge",
+    "wheel": "Mouse wheel",
+    "home": "Home",
+    "backspace": "Backspace",
+    "minimap": "Minimap",
+    "idleBtn": "Worker button",
+    "portrait": "Portrait",
+    "lockBtn": "Lock button",
+    "key": "Key"
+  },
+  "keys": {
+    "select": {
+      "title": "Selection",
+      "pick": "Select a unit or building, drag a box for several",
+      "add": "Add to or remove from the selection",
+      "type": "All own units of that type on screen",
+      "army": "Whole army (all combat units)",
+      "idle": "Next idle worker, camera follows",
+      "idleAll": "All idle workers at once",
+      "portrait": "Remove a unit from the selection"
+    },
+    "orders": {
+      "title": "Orders",
+      "smart": "Move, attack, gather, help build, repair; on buildings: rally point",
+      "queue": "Queue the order (waypoints)",
+      "attack": "Attack-move, then click the target",
+      "move": "Move, then click the target",
+      "stop": "Stop",
+      "hold": "Hold position",
+      "gather": "Gather (workers), then click the target",
+      "build": "Build menu (workers)",
+      "repair": "Repair (workers), then click a building",
+      "placeMore": "While placing: keep placing more buildings",
+      "cancel": "Cancel mode or placement"
+    },
+    "build": {
+      "title": "Build menu",
+      "open": "Open the build menu (worker selected)",
+      "back": "Back"
+    },
+    "train": {
+      "title": "Train and research",
+      "unit": "{u} ({b})",
+      "research": "{r} ({b})",
+      "five": "Queue 5 at once",
+      "cancel": "Cancel the queue or construction"
+    },
+    "groups": {
+      "title": "Groups",
+      "save": "Save the selection as a group (number shown on units)",
+      "select": "Select the group",
+      "center": "Twice quickly: camera to the group",
+      "add": "Add the group to the selection"
+    },
+    "camera": {
+      "title": "Camera",
+      "scroll": "Scroll the map",
+      "zoom": "Zoom",
+      "pan": "Pan the map",
+      "alert": "Jump to the last attack, otherwise to the selection",
+      "hall": "Jump to the main building",
+      "minimapLook": "Camera there (drag works too)",
+      "minimapOrder": "Order or rally point there"
+    },
+    "misc": {
+      "title": "Other",
+      "chat": "Chat to all (multiplayer)",
+      "chatTeam": "Chat to the team",
+      "mute": "Sound on/off",
+      "menu": "Menu, pause",
+      "lock": "Keep the mouse in the window (Esc releases it)"
+    }
+  }
+}

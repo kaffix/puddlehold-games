@@ -1,0 +1,51 @@
+gpt-raid - HerpDerp weapon + swing FX sprites for Raid (ChatGPT image gen, 2026-11-02)
+=====================================================================================
+
+Style references attached to the first prompt:
+  sprites/sheets/herpderp/roh3/hd5-lancelot.png  (rusty knight sheet)
+  sprites/sheets/herpderp/referenz.jpg           (HerpDerp reference sheet)
+ChatGPT chat: "Create Pixel Weapon Sheet" (https://chatgpt.com/c/6ae84ce5-ff64-83eb-8ffc-bcefd66af9d2)
+ChatGPT returned transparent backgrounds (no magenta needed).
+
+FILES (top level = 1x game pixels, transparent PNG)
+  weapon_sword.png   35x11   grip left, blade right
+  weapon_axe.png     38x13
+  weapon_hammer.png  43x13
+  weapon_dagger.png  21x8
+  weapon_spear.png   56x6
+  weapon_scythe.png  46x13
+  fx_arc.png     290x20   5 frames, cell 58x20
+  fx_thrust.png  250x15   5 frames, cell 50x15
+  fx_slam.png    335x37   5 frames, cell 67x37 (ground line near cell bottom)
+  fx_spin.png    420x48   5 frames, cell 84x48 (empty centre for the hero)
+  lancelot_idle_empty.png 212x69  4 idle frames, cell 53x69, figure 66 px tall like the existing idle; empty fist at the front
+  2x/  = same files scaled 2x with nearest neighbour
+  hd/  = full-resolution cut-outs from ChatGPT (same frame layout), for re-scaling
+  raw/ = untouched ChatGPT images + proc.py (cutting/scaling script)
+FX frames were aligned to the peak frame (arc/spin: 2D overlap, thrust: horizontal only, slam: centred)
+so they can be played in place. Downscaling uses the median colour per block (keeps hard pixel edges).
+
+PROMPTS (final ones used)
+-------------------------
+1) Weapons (sword, hammer, dagger, spear, scythe taken from this; same chat, refs attached):
+Create an image: a pixel-art weapon sprite sheet in EXACTLY the same style as the attached knight sprites (image 1, the rusty orange knight Lancelot) and the HerpDerp reference sheet (image 2). Same chunky low-detail 4-bit look, same thick dark-brown outline (#2b1a0e, about 2-3 sprite pixels wide), flat colours with ONE darker shade band and ONE small highlight, hard pixel edges, slightly rusty hand-painted grit texture like the knight's sword. Chunky and readable, NOT realistic, no fine detail. Background: flat pure magenta #FF00FF everywhere, no shadows, no ground, no text, no labels. Six separate weapons, one per row, each lying perfectly HORIZONTAL with the grip/handle at the LEFT and the blade/head pointing RIGHT, all left-aligned, generous magenta gap between them. Keep their relative lengths to each other (relative to the knight who is 62 units tall): 1) sword 34 long (like the knight's own sword: grey rusty blade, brown grip, small crossguard, round pommel), 2) axe 38 long (wooden haft, one big rusty crescent axe head at the right end), 3) war hammer 42 long (wooden haft, BIG rectangular iron block head at the right end), 4) dagger 20 long (short wide blade, small guard), 5) spear 56 long (long thin wooden shaft, leaf-shaped iron tip at the right), 6) scythe 46 long (wooden snath, big curved blade at the right end curving downward). Draw them big and crisp so each weapon fills the width proportionally (the spear nearly the full image width).
+
+2) Axe redo (first axe looked like a notched shovel):
+Great style, keep it exactly. Now create a new image with ONLY the axe redrawn, same scale, same outline thickness, same rusty texture and transparent background: horizontal wooden haft with round pommel at the LEFT, and at the RIGHT end a classic chunky single-bladed battle axe head mounted ON the haft: a wide fan/bearded blade that sticks out DOWNWARD below the haft (big convex curved cutting edge facing down-right, with a lighter steel edge band), a small square back (poll) sticking a bit up above the haft, and the haft tip poking out 1-2 pixels on the right. No notch, no shovel shape, nothing else in the picture.
+
+3) Arc (2nd try; 1st looked like moons). First prompt set the FX style:
+"a weapon swing EFFECT animation strip in the same HerpDerp pixel style (thick dark-brown #2b1a0e outline, hard pixel edges, chunky, flat colours: white core, very light pale-yellow/cream body, one light grey-blue shade band). Transparent background, nothing else, no text, no weapon, no character. 5 frames in ONE horizontal row, left to right, each frame in an equal-sized square cell, centred in its cell, same scale in all cells, clear empty gap between cells."
+then:
+Good colours and outline, but it reads as moons, not a slash. Redraw the same 5-frame ARC strip (same cells, transparent background) as a real sword-swing SMEAR: a wide flat swoosh arc lying horizontally (wider than tall, about 3:1), sweeping left to right over the top. The LEADING end (right) is thick, bright white and ends in a sharp point; the trailing end (left) tapers into a thin tail that breaks into 2-3 short streak lines. Add 2-3 short parallel speed lines inside/behind the arc. Frame 1: short thin streak at the left. Frame 2: arc half-way, thicker. Frame 3: full wide swoosh (peak, thickest). Frame 4: same arc but hollowed out / thinner with the tail dissolving into streaks. Frame 5: only 2-3 thin fading streak fragments at the right end. Same thick #2b1a0e outline, chunky pixels, low detail.
+
+4) Thrust:
+Excellent, this is the right look. Now the same kind of 5-frame strip (same style, colours, outline, cell layout, transparent background) for THRUST = a straight horizontal stab streak pointing RIGHT, like a spear/dagger thrust. Frame 1: short thin streak at the left of the cell. Frame 2: longer streak shooting right, pointed white tip, 2 thin speed lines above and below. Frame 3: full-length thick streak (peak) with a sharp bright white arrow-like tip at the right and a small 4-point impact star/sparkle at the tip. Frame 4: streak thinning and breaking into 3 parallel dashed speed lines, small star fading. Frame 5: only 2-3 short thin fading dashes at the right. Low detail, chunky.
+
+5) Slam:
+Great. Now the same kind of 5-frame strip (same style, thick #2b1a0e outline, cell layout, transparent background) for SLAM = a heavy hammer ground impact seen from the side, everything sitting on an invisible ground line near the bottom of each cell. Colours: white/cream impact flash, sandy light-brown dust clouds (#c9a46a with one darker band), dark-brown ground cracks. Frame 1: small bright white impact star flash on the ground line. Frame 2: big jagged white flash burst plus 2 dust puffs starting left and right, short dark cracks in the ground. Frame 3 (peak): wide flat dust cloud ring spreading to both sides, chunky rock chips flying up, longer zigzag cracks on the ground. Frame 4: dust clouds bigger but thinner and lower, chips falling, cracks remain. Frame 5: only small fading dust puffs at both sides and the cracks. Chunky, cartoony, low detail, wider than tall.
+
+6) Spin:
+Very good. Last effect, same style, colours (white core, cream body, light grey-blue shade band, thick #2b1a0e outline) as the ARC swoosh, transparent background: SPIN = a full circular whirlwind slash ring around an EMPTY centre (a character will stand in the middle), seen slightly from above so the ring is an ellipse about 2:1 wide. 5 frames in one row, equal square cells, same ellipse size in all frames: Frame 1: swoosh covering a quarter of the ellipse (sharp white leading tip). Frame 2: half of the ellipse. Frame 3: three quarters. Frame 4 (peak): full closed ring, thickest, with 3-4 short speed lines along it. Frame 5: ring broken into 3-4 thin fading arc fragments. The swoosh always rotates clockwise, thick bright leading end, thin tapering tail. Chunky, low detail, nothing in the centre.
+
+7) Lancelot idle without shield:
+Thanks, all effects done. Final image: go back to the FIRST attached image (the rusty orange knight Lancelot sprite sheet). Redraw ONLY his top row = the 4 idle frames, identical character, identical size, proportions, colours, red plume, eyes, outline and pixel style, facing right, same flat magenta #FF00FF background, 4 frames in one row with even spacing. The ONLY change: he has NO shield and holds nothing. Where the shield was (his front arm on the right side of the body) draw his arm hanging relaxed with a clenched empty FIST, the fist slightly forward at hip height, the fist outlined clearly so a weapon can later be drawn into it. No shield, no sword, no props, no scenery, no text. Keep the subtle idle breathing motion between the 4 frames.

@@ -1,0 +1,70 @@
+gpt-raid/heroes - hero combat poses without props (ChatGPT image gen, 2026-11-02)
+==========================================================================
+
+Goal: heroes in Raid really hold the equipped weapon. Each file = 3 poses side by side
+(3 equally wide cells, 724 px each), side view facing RIGHT, empty clenched fist:
+  cell 1 READY   fist in front of the chest
+  cell 2 WIND-UP fist raised high above/behind the head
+  cell 3 STRIKE  arm forward and down, fist low in front of the body (hip height)
+
+Files
+  <hero>_combat.png  2172x724 RGBA, full ChatGPT resolution (not scaled)
+  raw/<hero>_<n>.png untouched ChatGPT outputs (n = attempt; the highest n is the one used)
+
+Reference per hero (attached to a NEW ChatGPT chat each): sprites/sheets/herpderp/roh3/hd5-<hero>.png (raw sheet, 1536x1024)
+
+Post-processing (local, no scaling): ChatGPT returned transparent PNGs, but with a faint white haze
+(alpha 1-127) in the background -> every pixel with alpha < 128 set to 0, then isolated specks < 400 px removed.
+Lancelot attempt 2 came back on opaque white -> border-connected white keyed out.
+
+Per hero (attempt used, what was corrected)
+  lancelot     try 2  try 1: fist on the shield arm, wind-up too low. Shield kept on the far arm (as in the raw sheet).
+  jeanne       try 2  try 1: fleur-de-lis instead of her cross, fist switched arms.
+  robin        try 2  try 1: wind-up fist beside the hat. Quiver kept on his back.
+  hildegard    try 2  try 1: wind-up/strike too timid.
+  karl         try 2  try 1: fist hidden against the belly, wind-up too low.
+  barde        try 1
+  nostradamus  try 2  try 1: wind-up fist only at hat-brim height.
+  papst        try 1  (wind-up fist behind the mitre, at mid-mitre height)
+  glyphosat    try 1  (flasks on his back stay, hands empty)
+  kuschelbaer  try 1
+
+Known quirks
+  - The wind-up arm is sometimes drawn from the far shoulder (papst, glyphosat, kuschelbaer), the other two poses use the near arm.
+  - Figures fill most of the cell height; exact figure size varies a little per cell (ChatGPT), feet are on one line.
+
+PROMPTS
+-------
+Base prompt (final version; ${name}, ${desc}, ${props}, ${keep} filled per hero):
+
+Create an image. The attached image is the raw pixel-art sprite sheet of the hero ${name} (${desc}). Draw THIS identical character: same size, same proportions (big squat head, small body), same colours, same thick dark-brown outline thickness, same chunky low-detail pixel texture, same face and big round eyes, same hat/hair, clothes and emblems, in EXACTLY the same pixel style as the reference. Do not redesign, do not add detail.
+
+Output: ONE wide image with a FULLY TRANSPARENT background (alpha 0, no white, no colour, no checkerboard, no haze), no ground, no shadow, no text, no labels, no grid lines. Exactly 3 poses side by side in 3 equally wide cells, side view facing RIGHT, the figure centred in each cell, the same size in every cell, feet on the same ground line in all 3 cells.
+The FIST ARM is the arm nearest to the viewer. Use the SAME fist arm in all 3 poses; the other arm stays relaxed at the side of the body in all 3 poses. The fist is a clear chunky closed fist with visible knuckles and the same thick outline.
+1. READY: the fist arm bent, the EMPTY fist held in front of the chest and pushed forward so it sticks out beyond the body outline.
+2. WIND-UP: the fist arm stretched straight up and slightly back, the empty fist high up at least at the height of the top of the hat/hair (much higher than the face), just behind the head, like raising a hammer for a big overhead blow.
+3. STRIKE: the fist arm stretched forward and angled down, the empty fist OUTSIDE the body outline, low in front of the body below the belt, body leaning slightly into the blow.
+
+IMPORTANT: the hands hold NOTHING. Remove every hand-held item from the reference: ${props}, no weapon, no tool, no prop of any kind. The empty fist must be fully visible (nothing covers it), a weapon will be drawn into it later. ${keep}
+
+(The base prompt was tightened over the run: Lancelot/Jeanne/Robin/Hildegard/Karl started with an earlier version that only said "front arm ... fist in front of the chest / above and behind the head / at hip height"; the extra wording about same arm, knuckles, outside the body outline and hat height came from their corrections.)
+
+Per-hero values
+  lancelot     desc "a small rusty orange armoured knight with a red plume"; props "no sword, no lance"; keep "He may keep his round shield strapped on his BACK arm (the arm behind the body), but nothing in the front hand."
+  jeanne       desc "a small blonde girl knight in grey armour with a blue tabard with a golden cross"; props "no flag, no banner, no banner pole, no sword"
+  robin        desc "a small archer in a green tunic with a green feathered hat with a red feather, brown hair"; props "no bow, no arrow, no bowstring"; keep "He keeps his quiver with arrows on his BACK (it may stick out behind his shoulder), but nothing in his hands."
+  hildegard    desc "a small herbalist nun with a white wimple/head cloth, brown hair, a green dress with a cream apron"; props "no shepherd staff / crozier, no herb basket, no plants"
+  karl         desc "a small chubby king with a golden crown, rosy face, a red robe with a white ermine fur collar and trim"; props "no sceptre, no orb"
+  barde        desc "a small bard with a big floppy red hat with a white feather, brown hair, beard and moustache, a red-and-yellow doublet"; props "no lute, no instrument, no music notes"
+  nostradamus  desc "a small old wizard with a tall blue pointed hat with yellow stars and a moon, a long white beard, a blue robe with yellow stars"; props "no staff, no magic orb, no wand, no sparkles"
+  papst        desc "a small chubby pope with a tall golden-cream mitre with a cross, cream and gold robes with a red stole"; props "no cross staff, no money bag, no coins"
+  glyphosat    desc "a small mad alchemist with wild white hair, green goggles on his forehead, a brown leather coat and apron, green flasks on his belt/back"; props "no flask, no potion bottle, no shield, no green liquid in the hands"; keep "The flasks hanging on his belt or back may stay, but nothing in his hands."
+  kuschelbaer  desc "a small burly man in a dark grey hooded cloak, brown beard, brown tunic and boots"; props "no pink teddy bear, no plush toy, no stuffed animal"
+
+Correction prompts (same chat)
+  lancelot: "Good style, keep it exactly (...). Two corrections: 1. Use the SWORD ARM of the reference for the fist: the arm nearest to the viewer, the one that swings the sword in the reference attack row. The shield stays exactly where it is in the reference (on the far arm, on the right side of the body, behind the fist) and must NOT cover the fist. The fist must be fully visible in all 3 poses. 2. WIND-UP: the fist clearly ABOVE the top of the helmet (arm stretched up high, slightly behind the head), not beside the face. READY: fist in front of the chest, slightly forward, clear of the shield. STRIKE: arm stretched forward and down, fist low in front of the body at hip height, in front of the shield. Hands still hold nothing."
+  jeanne: "Good, keep the style, size, transparent background and layout exactly. Corrections: 1. Her tabard must show the same yellow CROSS emblem as in the reference (a cross, not a fleur-de-lis). Keep her face, eyes and blonde hair like in the reference. 2. Use the SAME arm for the fist in all 3 poses: the arm nearest to the viewer (the sword arm in the reference attack row). The other arm stays relaxed at her side in all 3 poses. 3. WIND-UP: that arm stretched straight up, the fist clearly ABOVE the top of her head, slightly behind it. READY: fist in front of the chest, slightly forward. STRIKE: arm stretched forward and down, fist low in front of the body at hip height. No flag, no sword, hands hold nothing."
+  robin: "Very good, keep everything exactly (character, size, quiver, transparent background, layout, poses 1 and 3). Only fix pose 2 WIND-UP: the arm stretched straight up so the empty fist is clearly ABOVE the top of his hat (higher than the hat tip), slightly behind the head, like raising a hammer for a big overhead blow. Also make pose 3 STRIKE a bit lower: fist further down, below the belt, arm angled downward. Hands hold nothing."
+  hildegard: same as robin, "above the top of her head cloth", "below the belt / apron hem".
+  karl: "Good character, keep him exactly (size, crown, robe, face, outline, transparent background, layout). Make the arm poses much clearer, always the arm nearest to the viewer, the fist drawn as a clear chunky closed fist with visible knuckles and thick outline: 1. READY: fist held clearly IN FRONT of the chest, pushed forward beyond the belly outline so it sticks out in front of the body. 2. WIND-UP: arm stretched straight up, the fist clearly ABOVE the top of the crown (well higher than the crown points), slightly behind the head. 3. STRIKE: arm stretched forward and angled down, the fist OUTSIDE the body outline, low in front of the belly below the belt, clearly visible against the background. Hands hold nothing."
+  nostradamus: "Very good, keep everything exactly (character, size, transparent background, layout, poses 1 and 3). Only fix pose 2 WIND-UP: the arm stretched straight up and slightly back, so the empty fist is high up at the height of the hat tip (much higher than the hat brim), just behind/next to the tall hat, like raising a hammer for a big overhead blow. Hands hold nothing."

@@ -1,0 +1,23 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 5 (re-keyed, replaces earlier rounds): 22-tiere-belagerung.",
+ "all": true,
+ "drop": [
+  "chicken",
+  "goose",
+  "pig",
+  "catapult",
+  "oxram"
+ ],
+ "map": {
+  "chicken_walk": "chicken_walk1",
+  "goose_walk": "goose_walk1",
+  "pig_walk": "pig_walk1",
+  "catapult_walk": "catapult_walk1",
+  "oxram_walk": "oxram_walk1"
+ },
+ "fit": {
+  "goose_idle": 3,
+  "goose_walk1": 3,
+  "goose_attack": 3
+ }
+}

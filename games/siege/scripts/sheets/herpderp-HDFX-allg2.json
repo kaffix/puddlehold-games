@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-allg2.",
+ "all": true,
+ "drop": [
+  "fx_meteorHit",
+  "fx_shield",
+  "fx_slam",
+  "fx_smash"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

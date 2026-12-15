@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Sortierstall</title>
+  <meta name="description" content="Bring Ordnung in den Stall: Am Ende stehen in jedem Stall vier gleiche Tiere.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/sort/">
+  <meta property="og:title" content="Puddlehold: Sortierstall">
+  <meta property="og:description" content="Bring Ordnung in den Stall: Am Ende stehen in jedem Stall vier gleiche Tiere.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-sort.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="sort.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <span class="tb"><span id="levelLbl"></span> <b id="levelNum">1</b></span>
+      <span class="tb"><img class="ico" src="sprites/icon_moves.png" alt=""> <b id="movesNum">0</b><span id="parLbl"></span></span>
+      <span class="tb" id="starRow"><img alt=""><img alt=""><img alt=""></span>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+    <div id="bottom">
+      <button id="btnUndo" class="slot w tool" type="button"><img class="icon" src="sprites/icon_undo.png" alt=""><i id="undoNum">5</i></button>
+      <button id="btnPen" class="slot w tool" type="button"><img class="icon" src="sprites/icon_pen.png" alt=""><i id="penNum">1</i></button>
+      <button id="btnRestart" class="slot w tool" type="button"><img class="icon" src="sprites/icon_restart.png" alt=""></button>
+    </div>
+  </div>
+  <div id="start" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="startTitle"></h2>
+      <p id="startSub" class="hsub"></p>
+      <div class="hscroll">
+        <div id="startArt" class="hart"></div>
+        <p id="startHow" class="hhow"></p>
+      </div>
+      <div class="hbtns"><button id="btnGo" class="phm-btn phm-big" type="button"></button></div>
+    </div>
+  </div>
+  <div id="result" class="screen hidden">
+    <div class="panel hpanel">
+      <h2 id="resTitle"></h2>
+      <div class="hscroll">
+        <div id="resStars" class="hstars"><img alt=""><img alt=""><img alt=""></div>
+        <p id="resBody" class="hsub"></p>
+      </div>
+      <div class="hbtns">
+        <button id="btnNext" class="phm-btn phm-big" type="button"></button>
+        <button id="btnAgain" class="phm-btn phm-quiet" type="button"></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="sort.js"></script>
+</body>
+</html>

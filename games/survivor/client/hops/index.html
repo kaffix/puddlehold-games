@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Pfützenhüpfer</title>
+  <meta name="description" content="Halten, zielen, loslassen: hüpf von Pfütze zu Pfütze, bevor die Zeit abläuft.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/hops/">
+  <meta property="og:title" content="Puddlehold: Pfützenhüpfer">
+  <meta property="og:description" content="Halten, zielen, loslassen: hüpf von Pfütze zu Pfütze, bevor die Zeit abläuft.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-hops.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <style>
+    @font-face { font-family: 'Jersey 10'; src: url(/assets/Jersey10.woff2) format('woff2'), url(../assets/herpderp/ui/fonts/Jersey10.ttf) format('truetype'); font-display: swap; }
+    html, body { margin: 0; height: 100%; background: #3a2210; overflow: hidden; }
+    body { --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; --title: 'Jersey 10', sans-serif; font-family: var(--font); font-weight: 600; -webkit-font-smoothing: antialiased; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    /* dense screens render at a whole fraction of the device ratio (js/dpr.js); the browser's
+       upscale must not blur it */
+    canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; image-rendering: pixelated; }
+    /* HerpDerp v6 layers, same as Survivor (client/css/style.css) */
+    #atmosphere {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(206,214,222,.14) 0%, rgba(206,214,222,.05) 18%, rgba(206,214,222,0) 36%),
+        radial-gradient(ellipse 78% 72% at 50% 55%, rgba(20,12,4,0) 60%, rgba(20,12,4,.26) 100%),
+        linear-gradient(rgba(255,186,96,.06), rgba(255,186,96,.06));
+    }
+    #hurt-edge { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, rgba(200,20,10,0) 40%, rgba(200,20,10,.7) 78%, rgba(120,0,0,.95) 100%); }
+    /* start and result windows: css/phone.css (.hpanel); here only the overlay and the list rows */
+    .hops-card { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 12px; }
+    .hops-card[hidden] { display: none; }
+    .hops-card .phm-btn:disabled { filter: grayscale(.6) brightness(.85); cursor: default; }
+    .hcard .hops-best { list-style: none; padding: 0; }
+    .hops-best li { display: grid; grid-template-columns: 2.2em 1fr auto; align-items: baseline; line-height: 1.15; }
+    .hops-best li.me { color: #a3420e; }
+    .hops-best small { color: var(--phm-brown); }
+    .hops-dev { margin: 2px 0 0; text-align: center; color: var(--phm-brown); }
+    /* round HUD: wood tab hanging from the top edge, numbers in gold (as in Turmstapler and Stall-Merge) */
+    #topbar {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+      background: var(--phm-wood); border: 3px solid var(--phm-ink); border-top: 0; border-radius: 0 0 22px 22px;
+      padding: calc(4px + env(safe-area-inset-top, 0px)) 16px 6px; pointer-events: none;
+      box-shadow: 0 6px 0 rgba(0,0,0,.28), inset 0 2px 0 #8f5a2c; text-shadow: var(--phm-outline);
+      font-size: 16px; font-weight: 600; color: var(--phm-muted);
+    }
+    #topbar[hidden] { display: none; }
+    #topbar b { color: var(--phm-gold); font-weight: 700; font-size: 28px; }
+    #topbar b.low { color: #ff9a6a; }
+    #topbar .tb[hidden] { display: none; }
+    #topbar .tb { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+    /* phones: left-aligned, so a long score stays clear of the menu button */
+    @media (max-width: 520px) { #topbar { left: 6px; transform: none; max-width: calc(100vw - 72px); gap: 8px; padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 6px; } }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="atmosphere"></div>
+  <div id="hurt-edge" aria-hidden="true"></div>
+  <div id="topbar" hidden>
+    <span class="tb"><span id="hud-score-l"></span><b id="hud-score"></b></span>
+    <span class="tb"><b id="hud-time"></b><span>s</span></span>
+    <span class="tb" id="hud-streak-w" hidden><span id="hud-streak-l"></span><b id="hud-streak"></b></span>
+  </div>
+  <script type="module" src="hops.js"></script>
+</body>
+</html>

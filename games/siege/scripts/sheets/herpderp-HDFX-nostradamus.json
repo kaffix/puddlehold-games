@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (effects and projectiles, centred anchors): HDFX-nostradamus.",
+ "all": true,
+ "drop": [
+  "fx_astroShield",
+  "fx_doomMeteor",
+  "fx_endOfDays",
+  "fx_plagueProphecy"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

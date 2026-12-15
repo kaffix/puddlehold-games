@@ -1,0 +1,6 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 7 (magenta, full frame sets): A3-relicguard.",
+ "all": true,
+ "trim": true,
+ "drop": ["relicGuard"]
+}

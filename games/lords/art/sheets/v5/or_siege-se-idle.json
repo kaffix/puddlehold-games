@@ -1,0 +1,42 @@
+﻿{
+    "source":  "HD3-lords-or_siege-se-idle",
+    "scale":  "1x = Spielpixel; 2x = nearest neighbor (ss 2)",
+    "frames":  [
+                   {
+                       "name":  "or_siege_se_idle1",
+                       "x":  6,
+                       "y":  7,
+                       "w":  82,
+                       "h":  69,
+                       "ax":  41,
+                       "ay":  67
+                   },
+                   {
+                       "name":  "or_siege_se_idle2",
+                       "x":  94,
+                       "y":  7,
+                       "w":  82,
+                       "h":  69,
+                       "ax":  41,
+                       "ay":  67
+                   },
+                   {
+                       "name":  "or_siege_se_idle3",
+                       "x":  182,
+                       "y":  7,
+                       "w":  82,
+                       "h":  69,
+                       "ax":  41,
+                       "ay":  67
+                   },
+                   {
+                       "name":  "or_siege_se_idle4",
+                       "x":  270,
+                       "y":  7,
+                       "w":  82,
+                       "h":  69,
+                       "ax":  41,
+                       "ay":  67
+                   }
+               ]
+}

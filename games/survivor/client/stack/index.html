@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://puddlehold-chronik.puddlehold.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3a2210">
+  <title>Puddlehold: Turmstapler</title>
+  <meta name="description" content="Tippen, und der Kran lässt los: stapel den Burgturm so hoch, wie er hält.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puddlehold">
+  <meta property="og:url" content="https://puddlehold.com/stack/">
+  <meta property="og:title" content="Puddlehold: Turmstapler">
+  <meta property="og:description" content="Tippen, und der Kran lässt los: stapel den Burgturm so hoch, wie er hält.">
+  <meta property="og:image" content="https://puddlehold.com/assets/phone-stack.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="390">
+  <meta property="og:image:height" content="520">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="../vendor/puddlehold-hud/menu.css">
+  <link rel="stylesheet" href="../css/phone.css">
+  <link rel="stylesheet" href="stack.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="atmosphere"></div>
+<div id="hurt-edge" aria-hidden="true"></div>
+
+<div id="topbar" class="hidden">
+  <span class="hearts" id="hearts"></span>
+  <span class="stat"><img class="ico" src="sprites/icon_floors.png" alt="" data-ico="icon_floors"><b id="hud-floors">0</b></span>
+  <span class="stat"><img class="ico" src="sprites/icon_points.png" alt="" data-ico="icon_points"><b id="hud-score">0</b></span>
+</div>
+
+<!-- Start and result windows: shared window parts (css/phone.css), own overlay -->
+<div id="menu" class="ts-screen">
+  <div class="phm-panel hpanel ts-panel">
+    <h2 data-t="title"></h2>
+    <div class="hscroll">
+      <p class="hhow" data-t="howto"></p>
+      <div class="hcard ts-board"><h3 data-t="best"></h3><ol id="board-menu"></ol><p class="dev" data-dev></p></div>
+    </div>
+    <div class="hbtns"><button class="phm-btn phm-big" type="button" id="play" data-t="play"></button></div>
+  </div>
+</div>
+
+<div id="over" class="ts-screen hidden">
+  <div class="phm-panel hpanel ts-panel">
+    <h2 id="over-title"></h2>
+    <p id="over-sub" class="hsub"></p>
+    <div class="hscroll">
+      <div class="phm-stats" style="--n:3">
+        <div class="phm-stat"><small data-t="points"></small><b id="over-score"></b></div>
+        <div class="phm-stat"><small data-t="peakShort"></small><b id="over-floors"></b></div>
+        <div class="phm-stat"><small data-t="perfectShort"></small><b id="over-perfect"></b></div>
+      </div>
+      <div id="name-row" class="ts-name hidden">
+        <label for="name" data-t="enterName"></label>
+        <input id="name" maxlength="16" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="hcard ts-board"><h3 data-t="best"></h3><ol id="board-over"></ol><p class="dev" data-dev></p></div>
+    </div>
+    <div class="hbtns">
+      <button class="phm-btn phm-big" type="button" id="again" data-t="again"></button>
+      <button class="phm-btn phm-quiet" type="button" id="tomenu" data-t="menu"></button>
+    </div>
+  </div>
+</div>
+<script type="module" src="stack.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "_comment": "HerpDerp sheet (cartoony doodle style): HD-C3-gebaeude.",
+ "all": true,
+ "drop": [
+  "house_a",
+  "house_b",
+  "house_c",
+  "well",
+  "barracks",
+  "barracks_ruin",
+  "shop",
+  "stall"
+ ]
+}

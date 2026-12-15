@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puddlehold</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<script>
+// Old game paths (before the repo renames) forward to the new ones, keeping the rest of the URL.
+(function () {
+  var map = { '/feudal-siege/': '/siege/', '/irrgarten-wacht/': '/zaun/', '/maze/': '/zaun/', '/feudal-rts/': '/lords/', '/dotp/': '/moba/' };
+  var p = location.pathname, lp = p.toLowerCase();
+  for (var k in map) if (lp.indexOf(k) === 0) { location.replace(map[k] + p.slice(k.length) + location.search + location.hash); return; }
+})();
+</script>
+</head><body>
+<div class="wrap"><main class="panel doc">
+<h1>404</h1>
+<p>Diese Seite gibt es nicht. / This page does not exist.</p>
+<p><a href="/">puddlehold.com</a></p>
+</main></div>
+</body></html>

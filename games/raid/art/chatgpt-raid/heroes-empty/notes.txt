@@ -1,0 +1,60 @@
+Raid heroes WITHOUT anything in the hands (empty fist) - ChatGPT image generation, 2026-11-02
+=========================================================================================
+
+Output: <hero>.png = untouched ChatGPT download (1536x1024 RGBA PNG, not scaled, not recompressed).
+raw/<hero>_<try>.png = every attempt (barde_2a/2b = A/B choice ChatGPT offered on try 2).
+One new ChatGPT chat per hero. Attachments per chat:
+  1. sprites/sheets/herpderp/roh3/hd5-<hero>.png (raw HerpDerp sheet)
+  2. art/chatgpt-raid/raider.png (target grid layout only)
+
+Grid in every final sheet: 5 rows, 8/6/2/4/4 frames (walk / attack punch / hit / idle / dead), facing right.
+
+Prompt (sent as one paragraph; ${...} filled per hero)
+-----------------------------------------------------
+Create an image. The first attached image is the raw pixel-art sprite sheet of the hero ${name} (${desc}). The second attached image only shows the target grid layout of the output sheet (do not copy its character). Draw THIS identical character: same size, same proportions (big squat head, small body), same colours, same thick dark-brown outline, same chunky low-detail pixel texture, same face and big round eyes, same hat/hair, clothes and emblems, in EXACTLY the same HerpDerp pixel style as the reference. Do not redesign, do not add detail. Output: ONE sprite sheet 1536x1024, FULLY TRANSPARENT background (no white, no checkerboard, no haze), no ground, no shadow, no text, no grid lines. Side view facing RIGHT. 5 rows, frames evenly spaced, the figure the same size in every frame, feet on one line per row: Row 1 WALK: 8 frames of a walk cycle. Row 2 ATTACK: 6 frames of a punch with the empty fist (wind-up, strike, recover). Row 3 HIT: 2 frames recoiling from a hit. Row 4 IDLE: 4 frames of standing with subtle breathing. Row 5 DEAD: 4 frames of falling over backwards and lying on the ground. The FIST ARM is the arm nearest to the viewer, the same arm in every frame; in walk and idle the empty fist hangs/swings at hip height slightly in front of the body, clearly visible, a chunky closed fist with the same thick outline. IMPORTANT: the hands hold NOTHING: ${props}, no weapon, no tool, no prop. A weapon will be drawn into the fist later. ${keep}
+
+Per hero values
+---------------
+lancelot    desc: a small rusty orange armoured knight with a red plume
+            props: no sword, no lance
+            keep: He may keep his round shield strapped on his BACK arm (the arm further from the viewer), but never in the fist hand.
+jeanne      desc: a small blonde girl knight in grey armour with a blue tabard with a golden cross
+            props: no flag, no banner, no banner pole, no sword
+robin       desc: a small archer in a green tunic with a green feathered hat with a red feather, brown hair
+            props: no bow, no arrow, no bowstring       keep: He keeps his quiver on his BACK.
+hildegard   desc: a small herbalist nun with a white wimple, brown hair, a green dress with a cream apron
+            props: no crozier, no staff, no herb basket, no plants
+karl        desc: a small chubby king with a golden crown, rosy face, red robe with white ermine trim
+            props: no sceptre, no orb
+barde       desc: a small bard with a big floppy red hat with a white feather, brown hair, beard and moustache, red-and-yellow doublet
+            props: no lute, no instrument, no music notes
+nostradamus desc: a small old wizard with a tall blue pointed hat with yellow stars and a moon, long white beard, blue robe with yellow stars
+            props: no staff, no orb, no wand, no sparkles
+papst       desc: a small chubby pope with a tall golden-cream mitre with a cross, cream and gold robes, red stole
+            props: no cross staff, no money bag, no coins
+glyphosat   desc (from his sheet): a small mad scientist with wild white hair, a bushy white moustache, round green goggles on his forehead, a brown coat with a tan leather apron, brown boots, green flasks strapped on his back
+            props: no potion flask, no bottle, no green liquid, no splashes, no bubbles
+            keep: The green flasks strapped on his BACK may stay.
+kuschelbaer desc (from his sheet): a small burly rogue in a dark grey hood, short brown beard, brown leather tunic with a belt, brown boots
+            props: no pink teddy bear, no plush toy, no hearts, no stars
+
+Results (try used / quirks)
+---------------------------
+lancelot    try 1. Clean 8/6/2/4/4. Shield stays on the back arm. Very faint alpha noise (max 20) in empty bottom-right. Dead row falls more sideways than backwards. Hit frame 2 has small "!" strokes above the head (all heroes have these).
+jeanne      try 1. Clean. Tabard emblem is a golden fleur-de-lis (matches her HerpDerp reference, not a cross).
+robin       try 1. Clean. Quiver with white fletchings on his back. Last dead frame has X eyes.
+hildegard   try 1 (used). Figures clean, BUT a faint white haze in the empty lower-right area (alpha up to 94; figures are alpha 250+), so an alpha threshold (~>128) or border-connected keying removes it.
+            try 2 (correction "make background fully transparent"): came back as RGB with a flat BLACK background, no alpha -> rejected. Stopped there to keep try 1.
+karl        try 2 (used). Try 1 had 5 dead frames; correction asked for exactly 4 -> fixed, rest identical. Dead frames have X eyes.
+barde       try 3 (used). Try 1: attack row had 7 frames. Try 2 = A/B choice: 2a style degraded + 5 attack frames + punch frames in walk; 2b attack fixed but dead row had 5 frames and a lute lying on the ground. Picked 2b in ChatGPT, try 3 asked for 4 dead frames and no object -> clean 8/6/2/4/4.
+nostradamus try 1. Clean. Faint alpha noise (max 14) bottom-right, negligible. Long beard partly covers the fist in walk, fist still visible.
+papst       try 1. Clean. In walk/idle the fist sits at the back hip (behind the belly) rather than in front, still visible.
+glyphosat   try 1. Clean. Flasks only on his back, hands empty.
+kuschelbaer try 1. Clean. No teddy, big bare fists.
+
+General quirks
+--------------
+- Figure pixels are alpha 249-254, not 255 (ChatGPT export); background is alpha 0-6. Use alpha > 128 as the mask.
+- Frames are not on an exact grid: segment by row band, then by blobs per row (all finals segment to 8/6/2/4/4 with a simple column-gap scan).
+- Frame width is roughly 110-140 px for upright frames, dead frames up to ~200 px wide.
+- No usage limit was hit (14 image generations in total).

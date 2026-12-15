@@ -1,0 +1,154 @@
+name: Deploy to GitHub Pages
+
+# Publishes puddlehold.com from this repo: the landing page at the root and every game
+# from games/<name>/ at /<name>/. Each game is tested and built with the steps of its
+# former repo (scripts/build-game.sh); an unchanged game comes from the cache.
+# Needs Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  # also started by v6.yml after it committed new sheets (its token starts no push workflow)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  game:
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [survivor, siege, lords, moba, raid, maze, cards, gaul]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # QUE-23: games/<game>/art holds the raw sprite sheets (up to 280 MB), sources for the
+          # import scripts that no build reads; leave them out of the checkout
+          sparse-checkout: |
+            /*
+            !/*/
+            /games/${{ matrix.game }}/
+            !/games/${{ matrix.game }}/art/
+            /scripts/
+            /v6/
+            /assets/
+          sparse-checkout-cone-mode: false
+      # Restore and save are separate steps, so only a build that passed is ever cached.
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: games/${{ matrix.game }}/dist
+          # The atlas builders read v6/figures.json, so it is part of the key; a new smoke test applies to every game once.
+          key: dist-${{ matrix.game }}-${{ hashFiles(format('games/{0}/**', matrix.game), 'v6/figures.json', 'scripts/build-game.sh', 'scripts/stamp-modules.mjs', 'scripts/smoke.mjs', 'scripts/smoke-ci.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: build
+        if: steps.cache.outputs.cache-hit != 'true'
+        # QUE-21: one broken game must not stop the deploy of all others (see the fallback below)
+        continue-on-error: true
+        # QUE-20: the browser smoke test counts like a failed build for this game only (not for a cached dist)
+        run: |
+          scripts/build-game.sh ${{ matrix.game }}
+          [ "${{ matrix.game }}" = cards ] || scripts/smoke-ci.sh ${{ matrix.game }}
+        env:
+          MUMPITZ_SAVE_SECRET: ${{ matrix.game == 'raid' && secrets.MUMPITZ_SAVE_SECRET || '' }}
+      - if: steps.build.outcome == 'success' && hashFiles(format('games/{0}/dist/**', matrix.game)) != ''
+        uses: actions/cache/save@v4
+        with:
+          path: games/${{ matrix.game }}/dist
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      # A game whose tests, build or smoke test fail keeps its last good build on the site; without one the
+      # job fails and nothing is deployed, so a game never disappears from puddlehold.com.
+      - if: steps.build.outcome == 'failure'
+        run: rm -rf games/${{ matrix.game }}/dist
+      - id: fallback
+        if: steps.build.outcome == 'failure'
+        uses: actions/cache/restore@v4
+        with:
+          path: games/${{ matrix.game }}/dist
+          key: dist-${{ matrix.game }}-none
+          restore-keys: dist-${{ matrix.game }}-
+      - if: steps.build.outcome == 'failure'
+        run: |
+          if [ -z "${{ steps.fallback.outputs.cache-matched-key }}" ]; then
+            echo "::error::${{ matrix.game }}: build or smoke test failed and there is no earlier good build, nothing is deployed"
+            exit 1
+          fi
+          echo "::error::${{ matrix.game }}: build or smoke test failed, the site keeps its last good build (${{ steps.fallback.outputs.cache-matched-key }})"
+          echo "${{ matrix.game }}: build or smoke test failed, deployed the last good build" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.game }}
+          path: games/${{ matrix.game }}/dist
+          retention-days: 1
+          # raid has no dist while its save secret is missing (see scripts/build-game.sh)
+          if-no-files-found: ${{ matrix.game == 'raid' && 'ignore' || 'error' }}
+
+  deploy:
+    needs: game
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/games/
+          sparse-checkout-cone-mode: false
+      - name: Landing page (only what belongs on the site)
+        # An allow list, not an exclude list: worker source, READMEs, demos and other repo files
+        # must never go public by accident. A new file for the site has to be added here.
+        run: |
+          mkdir _site
+          cp index.html impressum.html datenschutz.html chatregeln.html credits.html 404.html \
+             style.css lang.js live.js chronik.js scene.js chronik.json CNAME robots.txt sitemap.xml \
+             sw.js offline.js manifest.webmanifest _site/
+          cp -r assets v6 _site/
+          # old addresses that forward to the new ones (the /maze/ one also clears the old service worker)
+          cp -r Feudal-RTS dotp feudal-siege irrgarten-wacht maze _site/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: _dist
+      - name: Games at /<name>/
+        env:
+          # Unlisted address of the private card game; kept in a secret so the public repo does not reveal it.
+          CARDS_PATH: ${{ secrets.CARDS_PATH }}
+        run: |
+          for d in _dist/dist-*; do
+            name="${d#_dist/dist-}"
+            # games/maze is Zaunwacht now and lives at /zaun/; the root folder maze/ forwards there
+            dest="$name"; [ "$name" = maze ] && dest=zaun
+            # The card game is not public (11.11.2026): only an unlisted address, skipped without the secret.
+            if [ "$name" = cards ]; then [ -n "$CARDS_PATH" ] || continue; dest="$CARDS_PATH"; fi
+            rm -rf "_site/$dest"
+            cp -r "$d" "_site/$dest"
+          done
+          du -sh _site
+      - name: Phone games at /<name>/ (code stays in games/survivor)
+        run: scripts/phone-games.sh _site
+      - name: Lande unter at /landeunter/ (built from games/raid; /raid/ and /wanderjahre/ redirect)
+        run: scripts/lande-unter.sh _site
+      - name: File lists for offline play (/offline/, read by /sw.js)
+        run: node scripts/offline-manifest.mjs _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

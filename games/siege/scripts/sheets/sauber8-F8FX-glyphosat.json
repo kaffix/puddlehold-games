@@ -1,0 +1,14 @@
+{
+ "_comment": "Cleaned ChatGPT sheet, round 8 (effects and projectiles, centred anchors): F8FX-glyphosat.",
+ "all": true,
+ "drop": [
+  "fx_clearCutting",
+  "fx_corrosiveFog",
+  "fx_fertilizerBlast",
+  "fx_weedKiller"
+ ],
+ "anchor_all": [
+  0.5,
+  0.75
+ ]
+}

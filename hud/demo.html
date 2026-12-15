@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puddlehold-Menü Demo</title>
+<link rel="stylesheet" href="menu.css">
+<style>body{margin:0;min-height:100vh;background:#3d6b2a;font-family:'Jersey 10','Trebuchet MS',sans-serif;color:#fff6dc}p{padding:60px 16px}</style>
+</head><body><p id="msg"></p><p>ESC oder ☰ oben rechts öffnet das Menü. <label><input type="checkbox" id="grp"> Gruppe</label></p>
+<script type="module">
+import { mountMenu, mountSysButtons } from './menu.js';
+let lang = 'de', music = true, muted = false; const vol = { master: .8, music: .6, sfx: .7 };
+const v = (k) => ({ get: () => vol[k], set: (x) => { vol[k] = x; } });
+const menu = mountMenu(document.body, {
+  lang: () => lang, setLang: (l) => { lang = l; sys.refresh(); },
+  group: () => document.getElementById('grp').checked,
+  title: () => 'Survivor', subtitle: () => 'Nacht 3 · Hexe, Stufe 14',
+  stats: () => [['Zeit', '12:04'], ['Kills', '312'], ['Bosse', '2']],
+  audio: { master: v('master'), music: v('music'), sfx: v('sfx'), muted: () => muted, toggleMute: () => { muted = !muted; sys.refresh(); } },
+  keys: () => [['WASD', 'Laufen'], ['Esc', 'Pause'], ['1 2 3', 'Karte wählen'], ['Enter', 'Chat'], ['M', 'Ton'], ['N', 'Musik']],
+  leave: () => ({ label: 'Aufgeben', hint: 'Die Nacht endet als Niederlage.' }),
+  onLeave: () => { document.getElementById('msg').textContent = 'Verlassen.'; },
+});
+const sys = mountSysButtons(document.body, {
+  lang: () => lang, chat: { show: () => document.getElementById('grp').checked, onClick: () => {} },
+  music: { on: () => music, toggle: () => { music = !music; } }, sound: { on: () => !muted, toggle: () => { muted = !muted; } },
+  menu: { onClick: () => menu.open() },
+});
+document.getElementById('grp').onchange = () => sys.refresh();
+addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.toggle(); });
+window.__menu = menu;
+</script></body></html>
